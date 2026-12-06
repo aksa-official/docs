@@ -1,0 +1,70 @@
+---
+title: context.get
+tab: bridge
+group: Core Methods
+order: 21
+pitch: Tells your app where it was opened from and, with consent, who the person is to your app.
+generated: true
+---
+
+Returns the app id and, when your app was opened from an Action or a Room, which one. The per-app `userId` is included only after the person has granted `profile.basic`.
+
+| Property | Value |
+|---|---|
+| Scope | None (open method) |
+| Who can use it | Any developer |
+| Status | Available |
+
+## Parameters
+
+None. Send no `params`, or an empty object.
+
+## Result
+
+| Field | Type | Description |
+|---|---|---|
+| `v` | number | The bridge version. |
+| `appId` | string | Your app id. |
+| `userId` | string or null | A stable pseudonym for this person in your app only. `null` until `profile.basic` is granted. That scope is not open to developer apps yet, so for now it is always `null`. |
+| `actionId` | string | Present only when the app was opened from an Action. |
+| `roomId` | string | Present only when the app was opened from a Room. |
+
+## Errors
+
+| Code | When |
+|---|---|
+| `4290` | More than 30 requests in 10 seconds. |
+
+See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
+
+## Example
+
+```js
+const ctx = await window.aksa.request({ method: "context.get" });
+if (ctx.actionId) {
+  // Opened from an Action: no need to ask the person to link one.
+}
+```
+
+## Notes
+
+- `userId` is the pseudonym, so it leaves the phone only after consent. Without `profile.basic` it is always `null`, and that is not an error. `profile.basic` is not open to developer apps yet.
+- The `userId` differs for every app. It means nothing anywhere else. See [User Identity And Email](/docs/mini-apps/reference/user-identity-and-email).
+
+## Used By
+
+- [Bible Daily](/docs/mini-apps/examples/bible-daily)
+- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
+- [Daily Steps](/docs/mini-apps/examples/daily-steps)
+- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- [Focus Timer](/docs/mini-apps/examples/focus-timer)
+- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
+- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
+- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
+- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
+- [Reading Log](/docs/mini-apps/examples/reading-log)
+- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
+- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
+- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
+- [Water Intake](/docs/mini-apps/examples/water-intake)
+- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)

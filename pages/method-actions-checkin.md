@@ -1,0 +1,91 @@
+---
+title: actions.checkIn
+tab: bridge
+group: Actions And Identity
+order: 30
+pitch: Reports a finished activity to the Action or Room your app was opened from.
+generated: true
+---
+
+Posts a check-in to the Action's Room, with an optional score, summary and proof data. This is how a mini app completes the habit it belongs to.
+
+| Property | Value |
+|---|---|
+| Scope | `actions.checkin` |
+| Who can use it | Any developer |
+| Status | Available |
+
+## Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `actionId` | string | No | Up to 128 characters. Usually taken from `context.get`. |
+| `roomId` | string | No | Ignored. The check-in always goes to the Room the app was opened from; a `roomId` you send is dropped, so an app cannot post into any other Room. |
+| `title` | string | No | Up to 120 characters. Defaults to the Action's title, then the app's name. |
+| `score` | number | No | A whole number from 0 to 1,000,000. Other values are rounded and clamped. |
+| `summary` | string | No | Up to 280 characters. |
+| `proofData` | object | No | A plain object of your own fields. Arrays are ignored. |
+
+## Result
+
+| Field | Type | Description |
+|---|---|---|
+| `ok` | boolean | `true` when the check-in was posted, or when there was no Room to post to. |
+| `messageId` | string | The Room message, when one was posted. |
+| `roomId` | string | The Room it went to. |
+| `score` | number or null | The score you sent. |
+| `summary` | string or null | The summary you sent. |
+| `error` | string | Present only with `ok: false`. |
+
+## Errors
+
+| Code | When |
+|---|---|
+| `4001` | The person said no, now or earlier. |
+| `4200` | The phone cannot offer it, the scope is gated, or the app has no live listing. |
+| `4290` | More than 30 requests in 10 seconds. |
+
+See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
+
+## Example
+
+```js
+const ctx = await window.aksa.request({ method: "context.get" });
+const r = await window.aksa.request({
+  method: "actions.checkIn",
+  params: { actionId: ctx.actionId, score: 12, summary: "Finished the daily puzzle" },
+});
+if (!r.ok) toast("Could not check in");
+```
+
+### With AksaMini
+
+If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper:
+
+```js
+await AksaMini.checkIn({ actionId: ctx.actionId, score: 12, summary: "Finished the daily puzzle" });
+```
+
+## Notes
+
+- Declare the `actions.checkin` scope in your manifest. It is a basic scope, so any developer can use it.
+- The host posts a completion message to the Room. Keep `summary` short and meaningful to the people reading it.
+- Outside a Room the call returns `ok: true` without posting anything. A `roomId` in `params` never changes that: the Room comes only from how the person opened your app.
+
+## Used By
+
+- [Bible Daily](/docs/mini-apps/examples/bible-daily)
+- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
+- [Daily Steps](/docs/mini-apps/examples/daily-steps)
+- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- [Focus Timer](/docs/mini-apps/examples/focus-timer)
+- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
+- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
+- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
+- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
+- [Reading Log](/docs/mini-apps/examples/reading-log)
+- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
+- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
+- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
+- [Water Intake](/docs/mini-apps/examples/water-intake)
+- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
