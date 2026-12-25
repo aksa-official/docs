@@ -32,6 +32,12 @@ The guides take you from the idea of a mini app to one that real people open. Re
 - [Review And Publishing](/docs/mini-apps/guides/review-and-publishing): what happens between Submit and Live.
 - [Production Readiness](/docs/mini-apps/guides/production-readiness): a checklist to run before you submit a version people will open.
 
+## AI Agents
+
+- [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview): connect ChatGPT, Claude, Grok Bot, Cursor or any MCP client to your Aksa account.
+- [Authentication](/docs/mini-apps/guides/authentication): OAuth 2.1 for 1-click clients, or a Personal Access Key for Cursor, Codex and scripts.
+- [Grok Bot](/docs/mini-apps/guides/grok-bot), [ChatGPT](/docs/mini-apps/guides/chatgpt), [Claude](/docs/mini-apps/guides/claude), [Cursor](/docs/mini-apps/guides/cursor), [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients).
+
 ## Looking For Something Else?
 
-The calls your page can make are in the [Bridge SDK](/docs/mini-apps/bridge/bridge-methods) section, every field and rule is in the [Reference](/docs/mini-apps/reference/manifest), and what you may earn is in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).
+The calls your page can make are in the [Bridge SDK](/docs/mini-apps/bridge/bridge-methods) section, every field and rule is in the [Reference](/docs/mini-apps/reference/manifest), MCP tools are in [MCP Tools](/docs/mini-apps/reference/mcp-tools), and what you may earn is in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).
