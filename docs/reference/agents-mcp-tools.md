@@ -3,10 +3,10 @@ title: MCP Tools
 tab: reference
 group: Aksa MCP
 order: 60
-pitch: Exact reference for all 30 Aksa MCP tools, confirmation rules, notification tiers, URLs, and Undo eligibility.
+pitch: Exact reference for all 31 Aksa MCP tools, confirmation rules, notification tiers, URLs, shortlinks, and Undo eligibility.
 ---
 
-Aksa MCP exposes **30 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
+Aksa MCP exposes **31 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
 
 - **Tier 1 (`push_and_in_app`):** Mobile push + in-app notification + `agentActivity`.
 - **Tier 2 (`in_app_only`):** In-app notification + `agentActivity` (no push buzz; never mentions "undo").
@@ -20,7 +20,7 @@ All read tools are Tier 3 (`activity_only`), never require `confirmed`, and neve
 | --- | --- | --- |
 | `get_me` | none | Return the Aksa account connected to this MCP session. |
 | `get_profile` | none | Display name, streak, computed player stats, Rooms joined, and standalone Actions created. |
-| `list_actions` | none | List the signed-in user's standalone Actions. |
+| `list_actions` | none | List the signed-in user's standalone Actions, including `proofType`, `proofFamily`, `requiresApp`, `completionMode`, and `proofSummary`. Call `get_action_link` to mint the curated `/a/<CODE>` shortlink for any Action. |
 | `list_posts` | `limit?` (1-50) | List the signed-in user's recent posts. |
 | `list_rooms` | none | List Action Rooms where the caller holds an active seat, with member count, role, and active Actions summary. |
 | `get_room` | `roomId` (required) | Details for one Room (requires active seat): title, members (display names), active Actions, `lastActivityAtMs`. |
@@ -39,12 +39,13 @@ Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 | `get_mini_app_analytics` | `appId` (required), `from?`, `to?` (`YYYY-MM-DD`) | Aggregate analytics over the date range (defaults to last 30 days WIB). |
 | `check_mini_app_live` | `appId` (required) | Run live readiness and bundle inspection checks before or after submitting. |
 
-## Write Tools — Actions & Posts (4)
+## Write Tools — Actions & Posts (5)
 
 | Tool | Parameters | Confirmation | Tier | Undo / Links |
 | --- | --- | --- | --- | --- |
-| `create_action` | `title` (required), `description?`, `visibility?` (`private`, `friends`, `public`), `proofType?` (`link`, `photo`, `video`, `note`, `text`, `self_confirm`, `question`), `type?`, `cadence?`, `frequency?`, `days?`, `durationDays?`, `linkedRoomIds?`, `deadline?`, `requireCamera?`, `source?` (`all`, `camera`), `confirmed?` | **1-step immediate** (`confirmed` accepted harmlessly) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns `https://aksaspace.com/action/<id>` |
-| `submit` | `caption` (required), `actionId?`, `goalTitle?`, `primitiveType?`, `note?`, `visibility?` (`private`, `public`), `url?`, `photoUrl?`, `timeZone?`, `dayKey?` | **1-step immediate** (replaces removed `create_post`) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns `https://aksaspace.com/post/<id>` |
+| `get_action_link` | `actionId` (required) | Direct / idempotent | Tier 3 (`activity_only`) | Mints or returns curated `shortUrl` (`https://aksaspace.com/a/<CODE>`) plus `requiresApp`, `completionMode`, `proofType`, `proofFamily`, and `proofSummary`. Always share `shortUrl` when an Action needs the Aksa app. |
+| `create_action` | `title` (required), `description?`, `visibility?` (`private`, `friends`, `public`), `proofType?` (all 24 proof types: `photo`, `video`, `voice_note`, `link`, `web`, `mini_app`, `file`, `question`, `note`, `text`, `choice`, `ai_quiz`, `recite`, `counter`, `steps`, `reps`, `timer`, `stopwatch`, `focus_lock`, `screen_time`, `location`, `qr`, `self_confirm`, `friend_confirm`, `call`, `ai_agent`; plus aliases `article`, `pomodoro`, `gps`, `confirm`, `miniapp`, `voice`, `url`, `check_in`, `answer`), `type?`, `cadence?`, `frequency?`, `days?`, `durationDays?`, `linkedRoomIds?`, `deadline?`, `requireCamera?`, `source?` (`all`, `camera`), `webUrl?`, `webMinutes?` (1-30), `webTitle?`, `miniAppId?`, `durationMinutes?` (1-720), `maxMinutes?` (1-1440), `strict?`, `pomodoro?` (`workMinutes`, `restMinutes`, `rounds`), `target?`, `unit?`, `countMode?` (`target`, `sets`, `avoidance`), `sets?`, `repsPerSet?`, `exercise?`, `prompt?`, `minWords?`, `options?`, `multiple?`, `targetText?`, `minScore?`, `placeName?`, `requireGps?`, `behavior?` (`do`, `avoid`), `meetUrl?`, `confirmed?` | **1-step immediate** (`confirmed` accepted harmlessly) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns canonical `url` (`https://aksaspace.com/action/<id>`) plus curated `shortUrl` (`https://aksaspace.com/a/<CODE>`), `requiresApp`, `completionMode`, and `proofSummary` |
+| `submit` | `caption` (required), `actionId?`, `goalTitle?`, `primitiveType?` (`submit`, `answer`, `counter`, `timer`, `check_in`, `confirm`), `note?`, `visibility?` (`private`, `public`), `url?`, `photoUrl?`, `count?`, `value?`, `choice?`, `choices?`, `timeZone?`, `dayKey?` | **1-step immediate** (replaces removed `create_post`) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns `https://aksaspace.com/post/<id>` for direct MCP proof (`self_confirm`, `question`/`note`/`text`, `ai_agent`, `choice`, `counter`/`steps`/`reps`, `link`, non-camera-locked `photo`). For app-required proofs (`mini_app`, `web` 1-30 min timed reader, camera-locked `photo`, `video`, `voice_note`, `file`, `timer`, `stopwatch`, `focus_lock`, `screen_time`, GPS `location`, `qr`, `recite`, `ai_quiz`, `friend_confirm`, `call`), returns `{ ok: false, code: 'app_submission_required', shortUrl: 'https://aksaspace.com/a/<CODE>', ... }`. |
 | `edit_action` | `actionId` (required), `title?`, `description?`, `visibility?`, `deadline?`, `cadence?`, `frequency?`, `days?`, `durationDays?`, `linkedRoomIds?` | Direct mutation | Tier 2 (`in_app_only`) | No Undo copy; AI-check stays app-only |
 | `archive_action` | `actionId` (required), `confirmed?` | **409 confirmation_required** | Tier 2 (`in_app_only`) | Soft-archives without deleting history |
 
@@ -77,4 +78,4 @@ Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 | `report_problem` | `text` (required, 1-4000 chars) | Direct mutation | Tier 3 (`activity_only`) | Submits problem or feedback report to Aksa |
 
 > [!NOTE] Total Tool Count
-> 11 read + 2 diagnostics/analytics + 4 actions/posts + 4 mini apps + 5 rooms/social + 4 account/utility = **30 MCP tools**.
+> 11 read + 2 diagnostics/analytics + 5 actions/posts + 4 mini apps + 5 rooms/social + 4 account/utility = **31 MCP tools**.

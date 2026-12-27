@@ -39,10 +39,10 @@ For raw machine-readable docs outside MCP, use:
 
 ## What Your Agent Can Do
 
-Aksa MCP exposes **30 tools**, **5 resources**, and **4 guided prompts**:
+Aksa MCP exposes **31 tools**, **5 resources**, and **4 guided prompts**:
 
 - **Build & manage Mini Apps (8 tools):** `list_my_mini_apps`, `get_mini_app` (supports `includeBundle: true` and `version`), `get_mini_app_analytics`, `check_mini_app_live`, `create_mini_app`, `update_mini_app`, `upload_mini_app_bundle`, `submit_mini_app_for_review`.
-- **Track Actions & proofs:** `create_action` (1-step proactive, protected by 1-tap Undo), `list_actions`, `edit_action`, `archive_action`, `submit` (with or without `actionId`), `list_posts`.
+- **Track Actions & proofs (all 24 proof types):** `create_action` (1-step proactive, protected by 1-tap Undo, returns `/a/<CODE>` shortlink), `get_action_link` (mints curated `https://aksaspace.com/a/<CODE>` shortlink), `list_actions`, `edit_action`, `archive_action`, `submit` (with or without `actionId`; returns `app_submission_required` + `shortUrl` for app-required proofs), `list_posts`.
 - **Discover, Rooms & social:** `discover`, `list_rooms`, `get_room`, `join_room`, `leave_room`, `send_room_message`, `comment_post`, `react_post`.
 - **Account & settings:** `get_me`, `get_profile`, `update_profile`, `list_notifications`, `get_notification_settings`, `update_notification_settings`, `get_invite_link`, `report_problem`.
 
