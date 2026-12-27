@@ -6,7 +6,10 @@ order: 40
 pitch: Connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct to build Mini Apps and manage Aksa just by chatting.
 ---
 
-Connecting an AI agent to **Aksa MCP** is the fastest, easiest way to build, check, upload, and publish Aksa Mini Apps — **no coding needed**. Your agent reads Aksa's live docs, writes the app, runs validation, and returns clickable links to [Developer Studio](/developers/apps).
+Connecting an AI agent to **Aksa MCP** is the fastest way to build, check, upload, and publish Aksa Mini Apps with zero manual boilerplate. Your agent reads Aksa's live docs over MCP, writes the single-file bundle, runs automatic validation, and returns clickable links to [Developer Studio](/developers/apps).
+
+> [!CHECKPOINT] Fast Track
+> Every Aksa account can connect an AI agent directly from **Aksa mobile app -> Settings -> Connect Your Agent**. Basic Mini Apps can be created, validated, and submitted for review right away without waiting for publisher verification.
 
 ## Quick Setup (1 Minute)
 
@@ -21,6 +24,20 @@ Connecting an AI agent to **Aksa MCP** is the fastest, easiest way to build, che
 https://aksaspace.com/api/mcp
 ```
 
+Verify your Personal Access Key with a quick `tools/call` smoke test against `get_me`:
+
+```bash
+curl -sS https://aksaspace.com/api/mcp \
+  -H "Authorization: Bearer aksa_pat_your_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": { "name": "get_me", "arguments": {} }
+  }'
+```
+
 For raw machine-readable docs outside MCP, use:
 
 - Index: `/docs/mini-apps/llms.txt`
@@ -29,13 +46,16 @@ For raw machine-readable docs outside MCP, use:
 
 ## Pick Your Client Guide
 
-- [Authentication](/docs/mini-apps/guides/authentication): OAuth 2.1, Personal Access Keys (`aksa_pat_...`), and Instinct Vault.
-- [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients): full Codex CLI setup, `~/.codex/config.toml`, copy-paste prompts, and curl smoke test.
-- [Claude](/docs/mini-apps/guides/claude): Claude web connectors, Claude Desktop, and Claude Code.
-- [ChatGPT](/docs/mini-apps/guides/chatgpt): browser OAuth 2.1 connector setup.
-- [Cursor](/docs/mini-apps/guides/cursor): `.cursor/mcp.json` setup with your Personal Access Key.
-- [Grok Bot](/docs/mini-apps/guides/grok-bot): remote MCP server over OAuth 2.1.
-- [Instinct](/docs/mini-apps/guides/instinct): Vault connection, proactive 24-hour action tracking, instant auto-submit, and 1-tap Undo.
+| Client | Auth Method | Guide |
+|---|---|---|
+| Codex CLI / custom MCP | Personal Access Key (`aksa_pat_...`) | [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients) |
+| Claude (Web, Desktop, Code) | OAuth 2.1 or Personal Access Key | [Claude](/docs/mini-apps/guides/claude) |
+| ChatGPT | OAuth 2.1 browser connector | [ChatGPT](/docs/mini-apps/guides/chatgpt) |
+| Cursor | Personal Access Key (`.cursor/mcp.json`) | [Cursor](/docs/mini-apps/guides/cursor) |
+| Grok Bot | OAuth 2.1 remote MCP | [Grok Bot](/docs/mini-apps/guides/grok-bot) |
+| Instinct | Vault connection | [Instinct](/docs/mini-apps/guides/instinct) |
+
+See [Authentication](/docs/mini-apps/guides/authentication) for a side-by-side comparison of OAuth 2.1, Personal Access Keys, and Vault tokens.
 
 ## What Your Agent Can Do
 
