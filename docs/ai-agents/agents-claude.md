@@ -6,7 +6,13 @@ order: 43
 pitch: Connect Claude web, Claude Desktop, or Claude Code to Aksa MCP with OAuth 2.1 or a Personal Access Key.
 ---
 
-Connect Claude to build Aksa Mini Apps by chatting, review your Actions, and submit updates without writing code.
+Claude connects to Aksa MCP over Streamable HTTP so you can build Mini Apps, inspect Actions, and review feedback directly from Claude Web, Claude Desktop, or Claude Code.
+
+| Client | Recommended Auth | Server URL |
+| --- | --- | --- |
+| Claude Web | OAuth 2.1 | `https://aksaspace.com/api/mcp` |
+| Claude Desktop | OAuth 2.1 | `https://aksaspace.com/api/mcp` |
+| Claude Code (CLI) | OAuth 2.1 or Personal Access Key | `https://aksaspace.com/api/mcp` |
 
 ## Claude Web & Claude Desktop (OAuth 2.1)
 
@@ -38,6 +44,9 @@ claude mcp add --transport http aksa https://aksaspace.com/api/mcp \
   --header "Authorization: Bearer aksa_pat_YOUR_KEY"
 ```
 
+> [!WARNING] Keep Your Key Out Of Git
+> Never paste `aksa_pat_...` into committed project files or shared chats. Revoke anytime in **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.
+
 ## Starter Prompt
 
 ```text
@@ -45,3 +54,9 @@ Run Aksa's build_mini_app prompt. Help me design and build a simple Mini App in 
 ```
 
 See [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts) for all available prompts.
+
+## Related
+
+- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools)
+- [Agent Security](/docs/mini-apps/reference/agents-security)
