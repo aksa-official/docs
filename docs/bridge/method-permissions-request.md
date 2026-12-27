@@ -102,12 +102,16 @@ const { supported, results } = await AksaMini.requestPermissions(["actions.check
 > [!TIP] Ask At The Moment Of Need
 > Wait until the person taps the feature that needs a scope before calling `permissions.request`. Requesting related scopes together in one prompt reduces interruptions and improves grant rates.
 
+> [!CHECKPOINT] Handle Partial Grants
+> Users can approve one scope and deny another in the same prompt. Always check `results[scope]` individually rather than assuming the entire batch succeeded.
+
 ## Notes
 
 - `denied` is remembered. The person can only change it in Settings > Connected Apps, so do not ask again in a loop.
 - `unavailable` means the phone cannot offer that scope (for example an iOS-restricted native scope). No sheet is shown.
 - Only scopes in your manifest's `bridge.scopes` can come back `granted`.
 - A host that does not know this method answers `-32601`. `AksaMini.requestPermissions` turns that into `supported: false`.
+- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), [context.get](/docs/mini-apps/bridge/method-context-get), and [Error Codes](/docs/mini-apps/reference/error-codes).
 
 ## Used By
 
