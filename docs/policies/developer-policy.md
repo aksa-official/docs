@@ -6,7 +6,12 @@ order: 1
 pitch: What every mini app must and must not do, and what Aksa checks for you.
 ---
 
-This is the plain-language rule list for anyone who publishes a mini app. The automatic checks enforce what they can. A reviewer reads the rest.
+This is the plain-language rule list for anyone publishing an Aksa Mini App. Automatic checks enforce everything measurable on upload; a human reviewer evaluates content, accuracy, and intent.
+
+> [!CHECKPOINT] Quick Policy Checklist
+> - Self-contained `index.html` (≤ 2 MB) with a valid `manifest.json` and honest `ageRating`.
+> - Only declared scopes requested—no inline handlers, external assets, or `eval`.
+> - No third-party payment/ad code and no fake or automated check-ins.
 
 ## What Your App Must Do
 
