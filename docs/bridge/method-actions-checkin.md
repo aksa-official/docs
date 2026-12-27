@@ -99,6 +99,19 @@ Response:
 }
 ```
 
+### Error Envelope (User Denied)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+    "code": 4001,
+    "message": "User denied scope actions.checkin"
+  }
+}
+```
+
 ### With AksaMini
 
 If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper:
