@@ -58,7 +58,17 @@ async function addReminderToCalendar() {
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "calendar.addEvent"
+}
+```
+
+### JSON-RPC Error Envelope
 
 ```json
 {
