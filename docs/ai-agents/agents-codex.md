@@ -1,8 +1,9 @@
 ---
-title: Codex And Other Clients
+title: Other Clients
+slug: codex-and-other-clients
 tab: guides
 group: AI Agents
-order: 42
+order: 47
 pitch: Complete OpenAI Codex setup, ~/.codex/config.toml, end-to-end Mini App build loop, copy-paste prompts, and curl smoke test.
 ---
 

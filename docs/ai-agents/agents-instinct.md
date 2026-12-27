@@ -2,7 +2,7 @@
 title: Instinct
 tab: guides
 group: AI Agents
-order: 47
+order: 45
 pitch: Connect Instinct via Vault for proactive 24-hour action tracking, instant auto-submit, and 1-tap Undo.
 ---
 

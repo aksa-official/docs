@@ -2,7 +2,7 @@
 title: Cursor
 tab: guides
 group: AI Agents
-order: 45
+order: 46
 pitch: Add Aksa MCP to Cursor with .cursor/mcp.json and iterate on Mini Apps directly inside your editor.
 ---
 
