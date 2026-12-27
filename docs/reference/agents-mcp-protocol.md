@@ -127,7 +127,29 @@ Every MCP **read** and **write** call is recorded into `agentActivity` for **90 
 
 ## Error Codes & Rate Limits
 
-- HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="https://aksaspace.com/.well-known/oauth-protected-resource"` when unauthenticated.
-- JSON-RPC `-32602` for invalid parameters or schema validation errors.
-- Per-tool social rate limits: `comment_post` (`20/min`), `react_post` (`60/min`).
-- Mini App bundle upload enforces 2 MB maximum size, allowed v1 Bridge Scopes, non-verbatim starter template checks, and strict CSP compliance.
+| Code / Limit | When | Recommended action |
+| --- | --- | --- |
+| HTTP `401` | Missing, expired, or revoked Bearer token. Includes `WWW-Authenticate: Bearer resource_metadata="https://aksaspace.com/.well-known/oauth-protected-resource"`. | Prompt the user to re-authenticate or rotate the Personal Access Key. |
+| JSON-RPC `-32602` | Invalid parameters or schema validation failure on a tool call. | Fix the tool arguments to match the schema before retrying. |
+| `comment_post` (`20/min`) | More than 20 comments in a rolling minute. | Back off and avoid burst-commenting. |
+| `react_post` (`60/min`) | More than 60 reactions in a rolling minute. | Batch or throttle automated reactions. |
+| Mini App bundle upload | Exceeds 2 MB, uses disallowed v1 Bridge Scopes, matches a starter template verbatim, or violates CSP. | Trim bundle size, remove disallowed scopes, and customize the template before uploading. |
+
+### JSON-RPC Error Envelope (`-32602`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params: missing required field 'actionId'"
+  }
+}
+```
+
+## See Also
+
+- [Authentication](/docs/mini-apps/ai-agents/agents-authentication) — Personal Access Keys (`aksa_pat_`) and OAuth 2.1 tokens (`aksa_oat_`).
+- [MCP Tools](/docs/mini-apps/reference/agents-mcp-tools) — Complete catalog of available MCP tools and schemas.
+- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model, confirmation handshakes, and revocation.
