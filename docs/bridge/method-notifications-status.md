@@ -7,51 +7,66 @@ pitch: Reads whether notifications are on.
 generated: true
 ---
 
-Reports the notification state for your app.
+`notifications.status` reports whether the signed-in user has enabled notifications for your mini app. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
-> The `notifications` scope is not open to developer apps yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. A submission that declares it is rejected, and the phone refuses the method for developer apps with error `4200`. Opening soon.
+> The `notifications` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `notifications` are rejected, and calls on device return error `4200`.
 
 | Property | Value |
 |---|---|
 | Scope | `notifications` |
-| Who can use it | Not open yet (opening soon) |
-| Status | Not open yet: answers `4200` for developer apps |
+| Who can use it | Verified developers (when open) |
+| Status | Reserved: answers `4200` for developer apps |
 
 ## Parameters
 
-Not defined yet. The parameters are set when the method ships.
+Not yet finalized. Parameters will be published when the method ships.
 
 ## Result
 
-Not defined yet. The result is set when the method ships.
+Not yet finalized. Result fields will be published when the method ships.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | Always for developer apps today: the scope is not open yet. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `4001` | The person denied consent, now or earlier. | Treat notifications as disabled. |
+| `4200` | Scope is not open for developer apps today. | Catch `4200` and hide notification toggles. |
+| `4290` | More than 30 requests in 10 seconds. | Check status once on app launch. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-// Reserved: this answers 4200 today. Handle it so your app works either way.
+// Reserved: answers 4200 today. Handle it so your app degrades cleanly.
 try {
   await window.aksa.request({ method: "notifications.status" });
-} catch (e) {
-  if (e.code === 4200) useFallback();
+} catch (err) {
+  if (err.code === 4200) {
+    hideNotificationToggle();
+  }
+}
+```
+
+### Raw JSON-RPC Error (current behavior)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 22,
+  "error": {
+    "code": 4200,
+    "message": "notifications scope is not available for developer apps yet"
+  }
 }
 ```
 
 ## Notes
 
-- You can declare the scope in your manifest, and it is reviewed like any other. Do not make a feature depend on this method while it is reserved (`4200`); check [bridge.version](/docs/mini-apps/bridge/bridge-version) and handle `4200` gracefully.
-- When it ships, the first call opens a consent sheet and the person can revoke it in Settings > Connected Apps.
-- It needs a verified developer.
+- Check [bridge.version](/docs/mini-apps/bridge/method-bridge-version) and handle `4200` gracefully before showing notification UI.
+- When it ships, users can revoke permission anytime in **Settings > Connected Apps**.
+- Requires a verified developer account. See [notifications.subscribe](/docs/mini-apps/bridge/method-notifications-subscribe) and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
 
 ## Used By
 
