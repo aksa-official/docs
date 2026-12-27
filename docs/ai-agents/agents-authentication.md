@@ -69,11 +69,24 @@ Accept: application/json
 ```
 
 ```json
+// Request
 {
   "jsonrpc": "2.0",
   "id": 1,
   "method": "tools/list",
   "params": {}
+}
+
+// Response (200 OK)
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      { "name": "get_me", "description": "Return the authenticated Aksa profile." },
+      { "name": "list_actions", "description": "List Actions the user can access." }
+    ]
+  }
 }
 ```
 
