@@ -57,6 +57,17 @@ async function getUserLocation() {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "method": "location.getCurrent",
+  "params": {}
+}
+```
+
 ### Error Envelope Today
 
 ```json
