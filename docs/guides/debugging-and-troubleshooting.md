@@ -27,13 +27,29 @@ Start with the symptom tables below if you want to diagnose a problem directly. 
 
 ## A Bridge Call Fails
 
-| Code | Meaning | What to do |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `-32601` | The host does not know the method. | The person has an older Aksa. Feature-check and fall back. |
-| `-32602` | A parameter is wrong. | Check the types and limits on the method's page. |
+| `-32601` | The host does not know the method. | Feature-check and fall back for older Aksa versions. |
+| `-32602` | A parameter is wrong. | Check types, required fields, and limits on the method's page. |
 | `4001` | The person said no. | Hide the feature. Do not ask again in a loop. |
 | `4200` | Not available here. | Use a fallback. Reserved methods always answer this today. |
-| `4290` | Too many requests. | Save on change, and space calls out. |
+| `4290` | Too many requests. | Debounce saves and keep calls under 30 per 10 seconds. |
+
+### Example Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "error": {
+    "code": 4001,
+    "message": "User denied permission for actions.checkin"
+  }
+}
+```
+
+> [!NOTE] Catch Both Rejections And `ok: false`
+> Some methods (like `actions.checkIn` and `stars.spend`) resolve with `{ ok: false }` for expected user cancellations, while transport, parameter, and rate-limit failures reject with a JSON-RPC error object. See [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully).
 
 ## The Person Is Not In An Action
 
