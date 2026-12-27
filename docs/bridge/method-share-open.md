@@ -46,9 +46,21 @@ await window.aksa.request({
 });
 ```
 
+### JSON-RPC Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "ok": true
+  }
+}
+```
+
 ### With AksaMini
 
-If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper:
+If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper (which falls back to `navigator.share` and then clipboard copy outside Aksa):
 
 ```js
 await AksaMini.share("I read 4 pages of the Qur'an today on Aksa");
@@ -56,7 +68,11 @@ await AksaMini.share("I read 4 pages of the Qur'an today on Aksa");
 
 ## Notes
 
-- Share only what the person expects to share. Do not include personal data they did not enter.
+> [!NOTE] Privacy
+> Share only text the person expects to leave the app. Never silently include personal data they did not enter.
+
+- This is an open method: you do not need to declare any scope in `manifest.json`.
+- If the phone cannot open the share sheet right now (`4200`), show the text in a selectable box or fall back to [clipboard.write](/docs/mini-apps/bridge/clipboard-write).
 
 ## Used By
 
