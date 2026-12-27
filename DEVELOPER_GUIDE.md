@@ -1,6 +1,7 @@
 # Aksa Mini Apps: Developer Guide
 
-> Platform status: Stage 3 Mini Apps host (`https://apps.aksaspace.com`) and Stage 4 Stars are configured for production, with 15 official starter mini apps in `mini-apps/` and the shared runtime in `mini-apps/_shared/aksa-mini.js`.
+> [!NOTE] Platform Status
+> Stage 3 Mini Apps host (`https://apps.aksaspace.com`) and Stage 4 Stars are configured for production, with 15 official starter mini apps in `mini-apps/` and the shared runtime in `mini-apps/_shared/aksa-mini.js`.
 
 **Build Mini Apps Just By Chatting With Your AI Agent — No Coding Needed.** Connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct via **Aksa mobile app -> Settings -> Connect Your Agent**, describe your idea in plain English, and your agent builds, validates, checks live readiness, and submits your Mini App for you.
 
