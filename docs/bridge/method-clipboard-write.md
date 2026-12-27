@@ -60,9 +60,7 @@ async function copyText(shareLink) {
 }
 ```
 
-### JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -75,13 +73,26 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
   "jsonrpc": "2.0",
   "id": 12,
   "result": { "ok": true }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "error": {
+    "code": 4290,
+    "message": "Rate limit exceeded"
+  }
 }
 ```
 
