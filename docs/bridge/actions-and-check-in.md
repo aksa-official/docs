@@ -16,6 +16,17 @@ In Aksa, a mini app does its real work inside an **Action**—a recurring habit 
 
 Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read that context. It returns `v`, `appId`, `userId` (`null` until `profile.basic` opens), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, never ask the person to link an Action manually.
 
+```json
+// Response: context.get
+{
+  "v": 1,
+  "appId": "mini_waterlog",
+  "userId": null,
+  "actionId": "act_9k2mPq7",
+  "roomId": "room_3x8vLn2"
+}
+```
+
 ## Checking In
 
 [`actions.checkIn`](/docs/mini-apps/bridge/method-actions-checkin) posts a completion check-in to the Action's Room once the minimum minutes on the page have passed. It requires the `actions.checkin` scope (basic tier—available to every developer).
