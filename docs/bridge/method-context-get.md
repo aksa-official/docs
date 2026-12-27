@@ -50,6 +50,17 @@ if (ctx.actionId) {
 }
 ```
 
+### Raw JSON-RPC Request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "context.get",
+  "params": {}
+}
+```
+
 ### Raw JSON-RPC Response (Opened From A Room Action)
 
 ```json
