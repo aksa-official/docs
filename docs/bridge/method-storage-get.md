@@ -47,7 +47,22 @@ const { value } = await window.aksa.request({
 const glasses = value === null ? 0 : Number(value);
 ```
 
-### Raw JSON-RPC Response
+### Raw JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "storage.get",
+  "params": {
+    "key": "glasses"
+  }
+}
+```
+
+Response:
 
 ```json
 {
