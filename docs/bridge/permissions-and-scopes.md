@@ -44,6 +44,7 @@ Call `permissions.request` when you want to check or ask for a scope before the 
 
 ```js
 const res = await window.aksa.request({
+  id: "perm-1",
   method: "permissions.request",
   params: { scopes: ["actions.checkin", "calendar.write"] }
 });
