@@ -83,7 +83,7 @@ curl -sS https://aksaspace.com/api/mcp \
   -H "Accept: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}'
 
-# 2. List all 30 tools
+# 2. List all 31 tools
 curl -sS https://aksaspace.com/api/mcp \
   -H "Authorization: Bearer aksa_pat_YOUR_KEY" \
   -H "Content-Type: application/json" \
@@ -96,4 +96,4 @@ curl -sS https://aksaspace.com/api/mcp \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_me","arguments":{}}}'
 ```
 
-For all 30 tools and schemas, see [MCP Tools](/docs/mini-apps/reference/mcp-tools).
+For all 31 tools, 24 Aksa proof types, curated `/a/<CODE>` shortlinks, and schemas, see [MCP Tools](/docs/mini-apps/reference/mcp-tools).

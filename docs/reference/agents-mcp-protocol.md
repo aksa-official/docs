@@ -46,14 +46,34 @@ Notifications use category `"agent"` (enabled unless opted out via `"off:agent"`
 
 Deduplication is scoped per `(connection, tool, targetId)` over a rolling **60-second window** (`AGENT_NOTIFICATION_WINDOW_MS = 60_000`). Distinct tools or targets notify immediately (for example, `create_action` followed by `submit` both notify), while identical retries on the same target within 60 seconds are suppressed.
 
-### Deep-Link Targets
+### Deep-Link Targets & Curated Shortlinks
 
 - Posts, proofs, comments, reactions: `/post/<postId>`
-- Actions: `/action/<actionId>`
+- Actions: `/action/<actionId>` (canonical) and `/a/<CODE>` (curated shortlink minted via `get_action_link` or returned by `create_action`)
 - Profile updates: `/settings/agent-activity`
 - Notification settings: `/notification-settings`
 - Rooms: `/room/<roomId>`
 - Mini Apps: `/developers/apps/<appId>`
+
+### App-Required Submission Handoff (`app_submission_required`)
+
+When `submit` is called for an Action whose proof requires the Aksa app (such as `mini_app`, `web` 1-30 min timed article reading, camera-locked `photo`, `video`, `voice_note`, `file`, `timer`, `stopwatch`, `focus_lock`, `screen_time`, GPS `location`, `qr`, `recite`, `ai_quiz`, `friend_confirm`, or `call`), the server returns a structured handoff payload instead of creating a fake post:
+
+```json
+{
+  "ok": false,
+  "code": "app_submission_required",
+  "shortUrl": "https://aksaspace.com/a/<CODE>",
+  "proofType": "web",
+  "requiresApp": true,
+  "completionMode": "app_required"
+}
+```
+
+Always share `shortUrl` with the user:
+
+- **Mobile (iOS / Android):** Opens directly inside the Aksa app via Universal Link / App Link to complete the proof.
+- **Web / Laptop:** Displays a curated handoff page with a QR code to open on mobile, plus a timed-reading fallback for `web` articles (1-30 min).
 
 ## 90-Day Agent Activity Log
 

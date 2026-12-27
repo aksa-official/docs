@@ -20,8 +20,8 @@ Instinct is designed to keep your Aksa progress up to date without interrupting 
 
 1. Instinct scans your last 24 hours of completed activities.
 2. Before creating anything new, it benchmarks against `discover({ section: "actions", query })` (and `aksa://docs/action-templates`) and deduplicates against `list_actions`.
-3. It calls `create_action` in **1 step** (no `409 confirmation_required` gate) and immediately calls `submit` with `actionId` to record proof.
-4. Both calls return canonical clickable URLs (`https://aksaspace.com/action/<id>` and `https://aksaspace.com/post/<id>`).
+3. It calls `create_action` in **1 step** (no `409 confirmation_required` gate; supports all 24 Aksa proof types including `mini_app` and 1-30 min timed `web` articles) and immediately calls `submit` with `actionId` to record proof.
+4. Direct MCP proofs return canonical URLs (`https://aksaspace.com/action/<id>` and `https://aksaspace.com/post/<id>`). If a proof requires the Aksa app, `submit` returns `app_submission_required` with a curated `shortUrl` (`https://aksaspace.com/a/<CODE>`) — or call `get_action_link` anytime to mint it.
 
 ## Notifications & 1-Tap Undo
 
