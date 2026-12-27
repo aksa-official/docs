@@ -5,7 +5,7 @@ This repo contains the official Aksa for Developers documentation, which can be 
 ## We welcome your contributions!
 
 * **Issue tracker:** [Aksa Docs & API bugs](https://github.com/aksa-official/docs/issues)
-* **Discussions:** [Aksa feature and improvement requests](https://github.com/aksa-official/docs/discussions)
+* **Feature requests:** [Aksa feature and improvement requests](https://github.com/aksa-official/docs/issues/new/choose)
 * **Pull Requests:** See [CONTRIBUTING.md](https://github.com/aksa-official/docs/blob/main/CONTRIBUTING.md) for types of changes accepted and specific markdown syntax used in the documentation.
 
 ## Live Links & Endpoints
@@ -52,7 +52,7 @@ node scripts/validate-docs.mjs
 
 - Manage your apps and credentials in [Developer Studio](https://aksaspace.com/developers/apps).
 - Connect an AI agent from the Aksa mobile app via **Settings -> Connect Your Agent**.
-- Ask questions, share feedback, or propose improvements in [GitHub Discussions](https://github.com/aksa-official/docs/discussions) or report bugs in [GitHub Issues](https://github.com/aksa-official/docs/issues).
+- Ask questions, share feedback, propose improvements, or report bugs in [GitHub Issues](https://github.com/aksa-official/docs/issues).
 
 ## License
 
