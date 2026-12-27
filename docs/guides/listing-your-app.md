@@ -6,7 +6,10 @@ order: 20
 pitch: How people find your app, how the Public Catalog works, and how to edit your listing.
 ---
 
-A listing is how your app appears in Aksa and on the web. It is created when you submit your app, and becomes discoverable to users once an approved version is live.
+A listing controls how your Mini App appears inside Aksa, in the Public Catalog, and in shared links. Aksa creates the listing when you submit your first version, and makes it discoverable as soon as an approved version goes live.
+
+> [!NOTE] Always Share The Universal Link
+> Use `https://aksaspace.com/app/<id>` in marketing, Rooms, and chats. Never share `https://apps.aksaspace.com/app/<id>`, which is the isolated WebView serve origin.
 
 ## Where People Find You
 
