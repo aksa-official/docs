@@ -55,6 +55,22 @@ A valid key returns HTTP `200` with a JSON-RPC result envelope:
 }
 ```
 
+If the key is missing, revoked, or malformed, the endpoint returns HTTP `401 Unauthorized`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32001,
+    "message": "Invalid or expired Personal Access Key"
+  }
+}
+```
+
+> [!TIP] Rotating Keys
+> If you get `401`, generate a fresh Personal Access Key in **Settings -> Connect Your Agent** and update your client config. See [Authentication](/docs/mini-apps/guides/authentication) for token scopes and revocation.
+
 For raw machine-readable docs outside MCP, use:
 
 - Index: `/docs/mini-apps/llms.txt`
