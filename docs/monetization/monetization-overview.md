@@ -11,6 +11,16 @@ pitch: How a mini app earns, and how Stars become money.
 
 A mini app cannot take payments or show ads. The one way it earns is **Stars**: people give Stars to creators they want to thank, or your live app earns 1 Star each time a user completes at least 10 verified check-ins across 7 active days. Earned Stars land in your creator balance and can be cashed out from 1,000 Stars (Rp 10 per Star) in rupiah.
 
+## At A Glance
+
+| Topic | Rule |
+|---|---|
+| Direct payments & ads | Not allowed in mini apps |
+| Creator Stars (gifts) | Users send Stars from their purchase balance |
+| Usage milestone | 1 Star per user completing 10 verified check-ins across 7 distinct active days |
+| Holding period | 21-day rolling window before Stars become available |
+| Cashout minimum | 1,000 Stars (Rp 10 per Star, settled in IDR via BI-FAST) |
+
 ## Stars Economy
 
 - [Monetization And Stars](/docs/mini-apps/monetization/monetization-and-stars): Stars, the 21-day holding window and cashout in rupiah.
