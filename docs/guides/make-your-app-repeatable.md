@@ -6,9 +6,12 @@ order: 15
 pitch: Give your app a level and a next unit with the shared Loop, so every visit is new.
 ---
 
-Aksa is built on repetition: the same habit, again tomorrow. An app that shows the same screen every day gives the person no reason to come back. The **Loop** in `aksa-mini.js` gives every app a simple shape: a **round** is one finished unit of the habit, finishing a round unlocks the next one, and rounds add up to levels.
+Aksa habits are built to be repeated day after day. The shared **Loop** helper in `aksa-mini.js` gives any Mini App honest progression: one **round** equals one completed unit of the habit, finishing a round unlocks the next unit, and cumulative rounds map to levels.
 
-All the official starter apps use it. See the [Examples](/docs/mini-apps/examples/examples-overview).
+All official starter apps use this pattern. Browse working implementations in [Examples](/docs/mini-apps/examples/examples-overview).
+
+> [!CHECKPOINT] Level Thresholds
+> Default levels advance at `0`, `3`, `7`, `14`, `30`, `60`, `100`, and `200` completed rounds (`Seed`, `Sprout`, `Steady`, `Rooted`, `Grounded`, `Flourishing`, `Evergreen`, `Timeless`). Pass a `names` array of exactly 8 strings to customize them.
 
 ## The Idea
 
