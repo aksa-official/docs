@@ -43,6 +43,14 @@ for (const file of docs) {
       errors++;
     }
   }
+  const slugMatch = fm[1].match(/^slug:\s*(.+)$/m);
+  if (slugMatch) {
+    const slugVal = slugMatch[1].trim();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slugVal)) {
+      console.error("INVALID frontmatter slug (" + slugVal + "):", file);
+      errors++;
+    }
+  }
   const lower = content.toLowerCase();
   for (const phrase of forbidden) {
     if (lower.includes(phrase.toLowerCase())) {

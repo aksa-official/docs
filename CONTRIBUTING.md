@@ -13,6 +13,7 @@ tab: Guides
 group: Getting Started
 order: 1
 pitch: One-sentence summary shown in cards and navigation.
+slug: optional-custom-slug
 ---
 ```
 
@@ -21,6 +22,7 @@ pitch: One-sentence summary shown in cards and navigation.
 - **`group`**: Sidebar section group within the tab.
 - **`order`**: Numeric sort order within the group.
 - **`pitch`**: Brief description of what the reader will learn.
+- **`slug`** *(optional)*: Custom URL slug override in lowercase kebab-case when the route slug differs from `title`.
 
 ## Callout Syntax
 
