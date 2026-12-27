@@ -7,10 +7,10 @@ pitch: Adds an event to the calendar.
 generated: true
 ---
 
-Adds an event to the person's calendar.
+Requests permission to add an event to the user's device calendar.
 
 > [!WARNING] Reserved
-> This method is part of the contract but does not run in the Aksa app yet. Today it answers error `4200`. Handle that error so your app works either way.
+> This method is part of the bridge contract but does not have a live host handler in the Aksa app yet. Today it always responds with error `4200`. Handle `4200` gracefully so your app works cleanly now and when the handler ships.
 
 | Property | Value |
 |---|---|
@@ -20,37 +20,65 @@ Adds an event to the person's calendar.
 
 ## Parameters
 
-Not defined yet. The parameters are set when the method ships.
+Parameters are finalized when the host handler ships. Do not depend on undocumented fields while the method is reserved.
 
 ## Result
 
-Not defined yet. The result is set when the method ships.
+The response shape is finalized when the host handler ships.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | Always today: the Aksa app has no handler for this method yet. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `4001` | Consent denied | The user declined calendar access now or earlier. Offer a manual reminder or copy-to-clipboard fallback. |
+| `4200` | Not available | Returned on every call today while the handler is reserved. Show a graceful fallback (such as copying event details or downloading an `.ics` summary). |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Wait before retrying. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-// Reserved: this answers 4200 today. Handle it so your app works either way.
-try {
-  await window.aksa.request({ method: "calendar.addEvent" });
-} catch (e) {
-  if (e.code === 4200) useFallback();
+async function addReminderToCalendar() {
+  try {
+    await window.aksa.request({ method: "calendar.addEvent" });
+    showNotice("Event added to your calendar.");
+  } catch (err) {
+    if (err.code === 4200) {
+      // Reserved today: fall back to a copyable summary or in-app reminder.
+      showNotice("Calendar integration is not available yet. Copy details instead.");
+      return;
+    }
+    if (err.code === 4001) {
+      showNotice("Calendar permission was declined.");
+      return;
+    }
+    throw err;
+  }
+}
+```
+
+### Error Envelope Today
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "error": {
+    "code": 4200,
+    "message": "Method is not available on this host yet"
+  }
 }
 ```
 
 ## Notes
 
-- You can declare the scope in your manifest, and it is reviewed like any other. Do not make a feature depend on this method while it is reserved (`4200`); check [bridge.version](/docs/mini-apps/bridge/bridge-version) and handle `4200` gracefully.
-- When it ships, the first call opens a consent sheet and the person can revoke it in Settings > Connected Apps.
+- You can declare `calendar.write` in your manifest during review, but core app flows must not block on this method while it returns `4200`.
+- When the handler ships, the first call opens a consent sheet and users can revoke access anytime in Settings > Connected Apps.
+- Use [bridge.version](/docs/mini-apps/bridge/bridge-version) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) to keep reserved-method fallbacks resilient.
+
+> [!CHECKPOINT]
+> Verify that tapping your calendar action today shows a helpful fallback instead of an unhandled promise rejection.
 
 ## Used By
 
