@@ -18,14 +18,30 @@ generated: true
 
 ## What It Teaches
 
-A private log with a monthly total and a streak.
+The Sedekah Log starter app demonstrates a private personal ledger stored entirely on-device: users record an amount in Rupiah and an optional note, inspect the current month's total, and maintain a daily giving streak.
+
+> [!CHECKPOINT] No Payments Or External Transfers
+> Recording a sedekah entry is strictly local journaling. Never integrate payment SDKs, transfer links, or donation checkout flows; see [Payments And Ads](/docs/mini-apps/policies/payments-and-ads).
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with `oncePerDay: true` so logging multiple entries in one day advances the loop once. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, seed: legacySeed, names: LEVEL_NAMES });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  seed: legacySeed,
+  names: LEVEL_NAMES
+});
+```
+
+```json
+{
+  "entries": [
+    { "date": "2026-04-20", "amountIdr": 20000, "note": "Morning donation" }
+  ]
+}
 ```
 
 ## The Action It Is Built For
