@@ -53,9 +53,7 @@ try {
 }
 ```
 
-### Raw JSON-RPC Request & Response (When Granted)
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -66,7 +64,7 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -80,7 +78,7 @@ Response:
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Error Envelope
 
 ```json
 {
