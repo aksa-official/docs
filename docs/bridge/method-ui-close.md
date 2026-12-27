@@ -89,7 +89,11 @@ AksaMini.close();
 > [!CHECKPOINT] Save Before Closing
 > Flush any pending writes with [storage.set](/docs/mini-apps/bridge/method-storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
 
+> [!TIP] Guard Against Double Taps
+> Disable your Done or Close button as soon as `ui.close` is called so rapid taps do not queue duplicate requests or trigger rate-limit error `4290`.
+
 - Calling `ui.close` outside Aksa is a no-op with `AksaMini.close()`, or rejects with `code: "no_host"` when using `window.aksa.request` directly.
+- See [storage.set](/docs/mini-apps/bridge/method-storage-set), [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin), and [Error Codes](/docs/mini-apps/reference/error-codes).
 
 ## Used By
 
