@@ -46,7 +46,22 @@ await window.aksa.request({
 });
 ```
 
-### Raw JSON-RPC Response
+### Raw JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "method": "storage.remove",
+  "params": {
+    "key": "draft"
+  }
+}
+```
+
+Response:
 
 ```json
 {
