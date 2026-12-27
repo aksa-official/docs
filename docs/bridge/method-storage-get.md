@@ -7,7 +7,7 @@ pitch: Reads one value from your app's own storage on the phone.
 generated: true
 ---
 
-Reads a text value by key. Storage is per app and per account on the device: another app cannot read it.
+`storage.get` reads a single text value by key from your app's isolated on-device store. Storage is scoped to your app and the signed-in account, so other mini apps cannot read or overwrite your keys.
 
 | Property | Value |
 |---|---|
@@ -19,7 +19,7 @@ Reads a text value by key. Storage is per app and per account on the device: ano
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `key` | string | Yes | A key is 1 to 128 characters: letters, digits and `. _ : -`. |
+| `key` | string | Yes | 1 to 128 characters using letters, digits, and `. _ : -`. |
 
 ## Result
 
@@ -29,33 +29,64 @@ Reads a text value by key. Storage is per app and per account on the device: ano
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | A parameter is missing, has the wrong type or is over its limit. |
-| `4200` | Storage cannot be written: there is no signed-in account, or the device store failed. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `-32602` | A parameter is missing, has the wrong type, or exceeds its limit. | Validate `key` format before calling. |
+| `4200` | Storage is unavailable (no signed-in account or device store error). | Fall back to in-memory defaults. |
+| `4290` | More than 30 requests in 10 seconds. | Debounce reads and cache state in memory. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-const { value } = await window.aksa.request({ method: "storage.get", params: { key: "glasses" } });
+const { value } = await window.aksa.request({
+  method: "storage.get",
+  params: { key: "glasses" },
+});
 const glasses = value === null ? 0 : Number(value);
+```
+
+### Raw JSON-RPC Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "value": "4"
+  }
+}
+```
+
+When the key has never been written, `result.value` is `null` rather than an error:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "result": {
+    "value": null
+  }
+}
 ```
 
 ### With AksaMini
 
-If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper:
+If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its JSON helper:
 
 ```js
 const state = await AksaMini.store.getJSON("state", { glasses: 0 });
 ```
 
+> [!CHECKPOINT] Always Handle `null`
+> A missing key returns `{ value: null }`, not an error. Always parse defensively with a default value when initializing app state.
+
 ## Notes
 
-- Store text. Turn numbers and objects into text yourself (`JSON.stringify`, `JSON.parse`).
-- A key nobody has set is not an error: you get `value: null`.
+- Storage holds text only. Serialize numbers and objects with `JSON.stringify` and `JSON.parse`.
+- Prefer `storage.get` over `localStorage` because served mini apps run in a sandbox where DOM storage may be unavailable or cleared.
+- See [storage.set](/docs/mini-apps/bridge/method-storage-set), [storage.remove](/docs/mini-apps/bridge/method-storage-remove), and [Storage And Context](/docs/mini-apps/bridge/storage-and-context).
 
 ## Used By
 
