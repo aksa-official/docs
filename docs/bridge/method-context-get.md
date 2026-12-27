@@ -34,9 +34,9 @@ None. Send no `params`, or an empty object.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `4290` | More than 30 requests in 10 seconds. | Call once at startup and cache the context object in memory. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -50,27 +50,38 @@ if (ctx.actionId) {
 }
 ```
 
-### Example Response (Opened From A Room Action)
+### Raw JSON-RPC Response (Opened From A Room Action)
 
 ```json
 {
-  "v": 1,
-  "appId": "glass-counter",
-  "userId": null,
-  "actionId": "act_water_8_glasses",
-  "roomId": "room_morning_habits"
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "v": 1,
+    "appId": "glass-counter",
+    "userId": null,
+    "actionId": "act_water_8_glasses",
+    "roomId": "room_morning_habits"
+  }
 }
 ```
 
-### Example Response (Standalone Launch)
+### Raw JSON-RPC Response (Standalone Launch)
 
 ```json
 {
-  "v": 1,
-  "appId": "glass-counter",
-  "userId": null
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "v": 1,
+    "appId": "glass-counter",
+    "userId": null
+  }
 }
 ```
+
+> [!CHECKPOINT] Guard Optional Fields
+> Always check `if (ctx.actionId)` before calling [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin). Treat `userId: null` as the normal case while `profile.basic` is closed.
 
 ## Notes
 
