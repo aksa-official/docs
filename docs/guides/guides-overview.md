@@ -8,6 +8,13 @@ pitch: Start by chatting with your AI agent — no coding needed — or follow t
 
 Build Aksa Mini Apps by chatting with your AI agent in plain English—no coding or build toolchain required. Connect once via **Aksa mobile app -> Settings -> Connect Your Agent**, or follow the step-by-step manual guides below if you prefer writing `index.html` and `manifest.json` yourself.
 
+## Choose Your Path
+
+| Path | Best For | What You Need | Start With |
+|---|---|---|---|
+| **AI Agent (Recommended)** | Non-developers, rapid prototyping, zero setup | Aksa mobile app + Claude, ChatGPT, Cursor, or Codex | [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview) |
+| **Manual Web Build** | Developers who want full control over HTML/CSS/JS | One `index.html` (`<= 2 MB`) and `manifest.json` | [Build Your First App](/docs/mini-apps/guides/build-your-first-app) |
+
 > [!CHECKPOINT] Recommended Path
 > New to Aksa Mini Apps? Start with [What Is A Mini App](/docs/mini-apps/guides/what-is-a-mini-app), then connect your agent in [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview), and verify your live bundle with [Local Testing](/docs/mini-apps/guides/local-testing).
 
