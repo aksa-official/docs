@@ -28,6 +28,32 @@ Every Aksa mini app runs inside a strict sandbox so it stays fast on every phone
 
 ## Example: Handling Quota Full
 
+### JSON-RPC Response Envelope (Soft Quota)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "ok": false,
+    "reason": "quota"
+  }
+}
+```
+
+### JSON-RPC Error Envelope (Hard Limit Exceeded)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params"
+  }
+}
+```
+
 ```js
 const result = await window.aksa.request({
   method: "storage.set",
