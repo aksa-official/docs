@@ -29,9 +29,23 @@ A mini app cannot take payments or show ads. The one way it earns is **Stars**: 
 
 ## Payouts
 
-- [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts): when Stars can be cashed out, what a payout pays, and how a request is made.
-- [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests): which banks work, what is checked, and how the account is shown and kept.
-- [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds): what Pending, Processing, Paid and Failed mean, and when Stars come back.
+| Guide | What You Learn |
+|---|---|
+| [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts) | When Stars can be cashed out, what a payout pays, and how a request is made. |
+| [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests) | Which banks work, what is checked, and how the account is shown and kept. |
+| [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds) | What Pending, Processing, Paid and Failed mean, and when Stars come back. |
+
+## Preview: Requesting Stars In Your App
+
+When Stars launch, your page requests a tip or unlock with [`stars.spend`](/docs/mini-apps/bridge/method-stars-spend)—Aksa always shows a native confirmation sheet before charging the person:
+
+```js
+const res = await window.aksa.request({
+  method: "stars.spend",
+  params: { amount: 10, reason: "Support this mini app" },
+});
+// res => { ok: true, amount: 10 } or { ok: false, reason: "cancelled" }
+```
 
 ## Related Rules
 
