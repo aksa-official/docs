@@ -6,34 +6,44 @@ order: 21
 pitch: Which banks work, what is checked, and how the account is shown and kept.
 ---
 
-> [!WARNING] Coming Soon
-> Earnings and payouts are not available yet. You cannot earn or cash out Stars from a mini app today. This page describes how we plan for them to work, and that plan can change.
+Creator Star payouts are sent by **BI-FAST** to an Indonesian bank account held in your own legal name.
 
-Payouts go to an Indonesian bank account in your own name, by BI-FAST.
+> [!WARNING] Coming Soon
+> Earnings and payouts are not available yet. You cannot earn or cash out Stars from a mini app today. This page describes how bank account verification and payout requests are designed to work, and details can change before launch.
 
 ## Supported Banks
 
-BCA, Bank Mandiri, BRI and BNI.
+Aksa supports the four major Indonesian banks via BI-FAST:
 
-## What You Enter
+| Bank | Code / Notes |
+|---|---|
+| BCA | Supported |
+| Bank Mandiri | Supported |
+| BRI | Supported |
+| BNI | Supported |
+
+## Required Fields
 
 | Field | Rule |
 |---|---|
-| Bank | One of the four above. |
-| Account number | 6 to 20 digits. Spaces and dashes are removed. |
-| Account holder name | 2 to 60 letters, as it appears on the bank account. |
+| Bank | Must be one of BCA, Bank Mandiri, BRI, or BNI. |
+| Account number | 6 to 20 digits. Spaces and dashes are stripped automatically. |
+| Account holder name | 2 to 60 letters, matching the name registered on the bank account. |
 
-The name must match the account exactly. A payout to a different name is refused.
+The account holder name must match the bank record exactly. A payout request sent to a mismatched name is rejected and returned to your balance.
 
-## How It Is Handled
+## How Bank Details Are Protected
 
-- It is saved by the server, which checks it again. Nothing in your browser writes it directly.
-- It is shown masked, with only the last four digits, and the form is never filled in for you.
-- You can change it at any time. A change shortly before a request is flagged for the reviewer.
-- Aksa does not verify the account with the bank. We check by hand who the account belongs to before we send a transfer.
-- The bank details are stored on your account and removed when you delete it. The copy attached to a payout request is a financial record and stays with that record.
+- **Server-side validation:** Your bank details are saved and re-validated by the server. The browser never writes them directly.
+- **Masked display:** Only the last four digits are displayed after saving, and the input form is never pre-filled.
+- **Change review:** You may update your bank account at any time. Changes made shortly before a payout request are flagged for manual review.
+- **Manual name check:** Aksa verifies the account holder before initiating each transfer.
+- **Retention:** Bank details on your profile are removed when you delete your account. The snapshot attached to a completed or pending payout request is a financial record and remains with that record.
+
+> [!CHECKPOINT] Before Requesting A Payout
+> Double-check that your account holder name matches your bank book or mobile banking app exactly to avoid a `Failed` transfer.
 
 > [!NOTE] Your Account Is Locked While You Delete It
-> While an account deletion is pending, Aksa does not accept a new payout request or a bank account change on that account.
+> While an account deletion is pending, Aksa does not accept new payout requests or bank account changes on that account.
 
-See [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) for how personal data is treated.
+See [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds) for what happens after you submit a request, and [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) for how personal data is handled.
