@@ -57,9 +57,7 @@ async function openReportSheet() {
 reportButton.addEventListener("click", openReportSheet);
 ```
 
-### JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -69,13 +67,28 @@ Request:
 }
 ```
 
-Response (cancelled by user):
+### JSON-RPC Response Envelope
 
 ```json
 {
   "jsonrpc": "2.0",
   "id": 21,
-  "result": { "ok": false }
+  "result": {
+    "ok": false
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 21,
+  "error": {
+    "code": 4200,
+    "message": "Could not open the report sheet right now"
+  }
 }
 ```
 
