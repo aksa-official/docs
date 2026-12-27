@@ -13,9 +13,27 @@ const forbidden = [
 
 let errors = 0;
 
+const seenFiles = new Set();
 for (const file of files) {
+  if (seenFiles.has(file)) {
+    console.error("DUPLICATE manifest file:", file);
+    errors++;
+  }
+  seenFiles.add(file);
   if (!fs.existsSync(file)) {
     console.error("MISSING manifest file:", file);
+    errors++;
+  }
+}
+
+for (const entry of fs.readdirSync("docs", { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const catDir = path.join("docs", entry.name);
+  const hasOverview = fs
+    .readdirSync(catDir)
+    .some((f) => f === `${entry.name}-overview.md` || f === "overview.md");
+  if (!hasOverview) {
+    console.error("MISSING overview file in category:", catDir);
     errors++;
   }
 }
@@ -30,6 +48,10 @@ function walk(dir) {
 
 const docs = walk("docs");
 for (const file of docs) {
+  if (!seenFiles.has(file)) {
+    console.error("ORPHAN doc file not in docs.json:", file);
+    errors++;
+  }
   const content = fs.readFileSync(file, "utf8");
   const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!fm) {
