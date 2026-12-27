@@ -108,6 +108,9 @@ const state = await AksaMini.store.getJSON("state", { glasses: 0 });
 > [!CHECKPOINT] Always Handle `null`
 > A missing key returns `{ value: null }`, not an error. Always parse defensively with a default value when initializing app state.
 
+> [!TIP] Cache Reads In Memory
+> Load your saved state once at startup and keep it in memory for UI renders. Repeated `storage.get` calls on every tap or frame waste bridge quota and trigger error `4290`.
+
 ## Notes
 
 - Storage holds text only. Serialize numbers and objects with `JSON.stringify` and `JSON.parse`.
