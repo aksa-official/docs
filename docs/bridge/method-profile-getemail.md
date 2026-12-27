@@ -54,7 +54,18 @@ try {
 }
 ```
 
-### Raw JSON-RPC Responses
+### Raw JSON-RPC Request & Responses
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "method": "profile.getEmail",
+  "params": {}
+}
+```
 
 Granted:
 
@@ -77,6 +88,19 @@ Withheld because developer verification is inactive:
   "result": {
     "email": null,
     "reason": "developer-not-verified"
+  }
+}
+```
+
+### Error Envelope Today
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "error": {
+    "code": 4200,
+    "message": "Scope profile.email is not open to developer apps"
   }
 }
 ```
