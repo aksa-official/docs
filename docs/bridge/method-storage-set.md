@@ -114,11 +114,14 @@ await AksaMini.store.setJSON("state", state);
 > [!WARNING] Quota Is Not An Exception
 > Always inspect `res.ok`. A full 256 KB store resolves normally with `{ ok: false, reason: "quota" }`. Prune old history entries before retrying.
 
+> [!TIP] Debounce Rapid Writes
+> When users tap quickly (for example in a counter or checklist), update in-memory state immediately and debounce `storage.set` by 250–500 ms so you stay well under the 30 requests per 10 seconds limit (`4290`).
+
 ## Notes
 
 - Use `storage.set` instead of `localStorage`; served mini apps run in a sandbox where direct DOM storage may not work.
 - With no signed-in account, the host answers `4200` for writes.
-- See [storage.get](/docs/mini-apps/bridge/method-storage-get), [storage.remove](/docs/mini-apps/bridge/method-storage-remove), and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+- See [storage.get](/docs/mini-apps/bridge/method-storage-get), [storage.remove](/docs/mini-apps/bridge/method-storage-remove), [Storage And Context](/docs/mini-apps/bridge/storage-and-context), and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
 
 ## Used By
 
