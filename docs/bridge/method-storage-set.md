@@ -51,7 +51,21 @@ if (!res.ok) {
 }
 ```
 
-### Raw JSON-RPC Responses
+### Raw JSON-RPC Request & Responses
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "method": "storage.set",
+  "params": {
+    "key": "state",
+    "value": "{\"glasses\":4}"
+  }
+}
+```
 
 Success:
 
