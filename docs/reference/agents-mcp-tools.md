@@ -79,3 +79,25 @@ Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 
 > [!NOTE] Total Tool Count
 > 11 read + 2 diagnostics/analytics + 5 actions/posts + 4 mini apps + 5 rooms/social + 4 account/utility = **31 MCP tools**.
+
+## Example `tools/call` (`get_action_link`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 21,
+  "method": "tools/call",
+  "params": {
+    "name": "get_action_link",
+    "arguments": {
+      "actionId": "act_morning_walk_01"
+    }
+  }
+}
+```
+
+## Related
+
+- [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
+- [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts)
+- [Agent Security](/docs/mini-apps/reference/agents-security)
