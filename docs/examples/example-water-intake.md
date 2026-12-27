@@ -18,19 +18,48 @@ generated: true
 
 ## What It Teaches
 
-The simplest counter against a daily target, with a weekly chart.
+The Water Intake starter app is the simplest counter-against-a-daily-target pattern in Aksa. It tracks glasses logged today, renders a 7-day bar chart, and advances a daily loop round only once the target is met.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with `oncePerDay: true` so logging extra glasses on the same day never inflates the user's level. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, names: ["Sip", "Trickle", "Brook", "Stream", "Current", "River", "Delta", "Ocean"], seed: loopSeed });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  names: ["Sip", "Trickle", "Brook", "Stream", "Current", "River", "Delta", "Ocean"],
+  seed: loopSeed
+});
+```
+
+> [!NOTE] Storage Shape
+> Store today's count alongside a 7-day history map keyed by local date (`YYYY-MM-DD`) so the chart renders immediately on open without network calls.
+
+```json
+{
+  "target": 8,
+  "days": {
+    "2026-04-19": 6,
+    "2026-04-20": 8
+  }
+}
 ```
 
 ## The Action It Is Built For
 
 The app is made for an Action like “drink 8 glasses of water” in a Room named “Hydration”, with a minimum of 1 minute on the page.
+
+```json manifest.json
+{
+  "action": {
+    "title": "Drink 8 glasses of water",
+    "minMinutes": 1,
+    "proof": "mini_app"
+  },
+  "data": { "network": "none" }
+}
+```
 
 ## Bridge Methods It Declares
 
