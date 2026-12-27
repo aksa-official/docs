@@ -10,11 +10,13 @@ This repo contains the official Aksa for Developers documentation, which can be 
 
 ## Live Links & Endpoints
 
-- **Documentation:** https://aksaspace.com/docs/mini-apps
-- **Developer Studio:** https://aksaspace.com/developers/apps
-- **LLM Index:** https://aksaspace.com/docs/mini-apps/llms.txt
-- **Full LLM Context:** https://aksaspace.com/docs/mini-apps/llms-full.txt
-- **Remote MCP Server:** https://aksaspace.com/api/mcp
+| Resource | URL |
+|---|---|
+| Documentation | https://aksaspace.com/docs/mini-apps |
+| Developer Studio | https://aksaspace.com/developers/apps |
+| LLM Index | https://aksaspace.com/docs/mini-apps/llms.txt |
+| Full LLM Context | https://aksaspace.com/docs/mini-apps/llms-full.txt |
+| Remote MCP Server | https://aksaspace.com/api/mcp |
 
 ## Repository Layout
 
