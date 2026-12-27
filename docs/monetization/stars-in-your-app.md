@@ -46,6 +46,44 @@ try {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "method": "stars.spend",
+  "params": {}
+}
+```
+
+### JSON-RPC Response Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "ok": true
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "error": {
+    "code": 4200,
+    "message": "Not available on this phone"
+  }
+}
+```
+
+For the full method specification, see [stars.spend](/docs/mini-apps/bridge/method-stars-spend).
+
 > [!NOTE] The Host Owns The Sheet
 > The page passes empty params and the host owns the confirmation sheet, the preset amounts, and the server call. Always keep your app fully usable when `stars.spend` returns `ok: false` or `4200`.
 
