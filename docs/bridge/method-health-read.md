@@ -57,6 +57,17 @@ async function readDailySteps() {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "method": "health.read",
+  "params": {}
+}
+```
+
 ### Error Envelope Today
 
 ```json
