@@ -54,9 +54,7 @@ const version = await getBridgeVersion();
 if (version < 1) showFallback();
 ```
 
-### JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -67,13 +65,28 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
   "jsonrpc": "2.0",
   "id": 1,
-  "result": { "v": 1 }
+  "result": {
+    "v": 1
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32601,
+    "message": "Method not found"
+  }
 }
 ```
 
