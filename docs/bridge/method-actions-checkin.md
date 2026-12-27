@@ -42,11 +42,11 @@ generated: true
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | The phone cannot offer it, the scope is gated, or the app has no live listing. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `4001` | The person said no, now or earlier. | Keep the local progress saved and avoid re-prompting in a loop. |
+| `4200` | The phone cannot offer it, the scope is gated, or the app has no live listing. | Fall back to local-only completion and let the user retry later. |
+| `4290` | More than 30 requests in 10 seconds. | Debounce check-in taps and disable the button while pending. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -66,19 +66,9 @@ const r = await window.aksa.request({
 if (!r.ok) toast("Could not check in");
 ```
 
-### Example Response
+### Raw JSON-RPC Request & Response
 
-```json
-{
-  "ok": true,
-  "messageId": "msg_01j8x2k9p4",
-  "roomId": "room_daily_puzzle",
-  "score": 12,
-  "summary": "Finished the daily puzzle"
-}
-```
-
-### JSON-RPC Envelope
+Request:
 
 ```json
 {
@@ -87,6 +77,22 @@ if (!r.ok) toast("Could not check in");
   "method": "actions.checkIn",
   "params": {
     "actionId": "act_daily_puzzle",
+    "score": 12,
+    "summary": "Finished the daily puzzle"
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "ok": true,
+    "messageId": "msg_01j8x2k9p4",
+    "roomId": "room_daily_puzzle",
     "score": 12,
     "summary": "Finished the daily puzzle"
   }
