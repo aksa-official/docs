@@ -8,7 +8,29 @@ pitch: Build an app that keeps working when a call is refused, unavailable or to
 
 A bridge call can fail, and most of the time that is normal: the person said no, the phone cannot do it, or an older Aksa does not know the method. An app that treats every failure as a crash feels broken. This guide builds a small notes app that answers each failure with a clear message and a fallback.
 
-Read [Error Codes](/docs/mini-apps/reference/error-codes) first if you have not. This guide uses the five codes you will meet most: `4001`, `4200`, `4290`, `-32601` and the `ok: false` result of `storage.set`.
+Read [Error Codes](/docs/mini-apps/reference/error-codes) first if you have not. This guide uses the five outcomes you will meet most:
+
+| Code / Result | Plain-Language Meaning | Recommended Fallback |
+| --- | --- | --- |
+| `4001` | The person denied permission. | Explain how to re-enable it in **Settings -> Connected Apps**. Never prompt in a loop. |
+| `4200` | The host cannot run this method yet. | Hide the feature or fall back to an open method (e.g. `clipboard.write`). |
+| `4290` | Rate limit reached (30 requests / 10 s). | Ask the person to wait a moment and retry. |
+| `-32601` | Unknown method on this host version. | Treat the same as `4200` so older apps stay usable. |
+| `ok: false` (`storage.set`) | Local storage quota is full. | Ask the person to shorten or delete saved items. |
+
+### Typical Bridge Error Envelope
+
+```json
+{
+  "error": {
+    "code": 4001,
+    "message": "Permission denied for scope actions.checkin"
+  }
+}
+```
+
+> [!NOTE] Never Display Raw Error Messages
+> Error strings can change across app versions. Match on numeric `code` values and show short, calm messages written for people.
 
 ## Step 1: The Manifest
 
