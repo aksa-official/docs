@@ -111,11 +111,14 @@ const state = await AksaMini.store.getJSON("state", { glasses: 0 });
 > [!TIP] Cache Reads In Memory
 > Load your saved state once at startup and keep it in memory for UI renders. Repeated `storage.get` calls on every tap or frame waste bridge quota and trigger error `4290`.
 
+> [!TIP] Version Your Keys
+> Include a short version prefix in your key names (for example `state.v1`) so future updates can migrate saved data cleanly without breaking older JSON shapes.
+
 ## Notes
 
 - Storage holds text only. Serialize numbers and objects with `JSON.stringify` and `JSON.parse`.
 - Prefer `storage.get` over `localStorage` because served mini apps run in a sandbox where DOM storage may be unavailable or cleared.
-- See [storage.set](/docs/mini-apps/bridge/method-storage-set), [storage.remove](/docs/mini-apps/bridge/method-storage-remove), and [Storage And Context](/docs/mini-apps/bridge/storage-and-context).
+- See [storage.set](/docs/mini-apps/bridge/method-storage-set), [storage.remove](/docs/mini-apps/bridge/method-storage-remove), [Storage And Context](/docs/mini-apps/bridge/storage-and-context), and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
 
 ## Used By
 
