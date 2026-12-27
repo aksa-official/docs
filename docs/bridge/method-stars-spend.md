@@ -7,7 +7,7 @@ pitch: Asks the person to confirm a Star gift or spend in your app.
 generated: true
 ---
 
-`stars.spend` opens the host-owned Aksa wallet sheet so a user can send a Star gift or spend Stars in your app. Your page never sets an amount, item, or recipient—Aksa owns the confirmation sheet, preset amounts, and ledger transfer.
+Opens the host-owned Aksa wallet sheet so a user can send a Star gift or spend Stars in your app. Your page never sets an amount, item, or recipient—Aksa owns the confirmation sheet, preset amounts, and ledger transfer.
 
 | Property | Value |
 |---|---|
@@ -30,11 +30,11 @@ None. Send no `params`, or an empty object.
 
 ## Errors
 
-| Code | When | Recommended action |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `-32602` | Any parameter was sent. This method takes none. | Omit `params` or pass `{}`. |
-| `4200` | The phone could not open the wallet sheet right now. | Hide or disable the Stars offer without blocking the app. |
-| `4290` | More than 30 requests in 10 seconds. | Disable the button while a request is in flight. |
+| `-32602` | Invalid params | Any parameter was sent. This method takes none, so omit `params` or pass `{}`. |
+| `4200` | Unavailable | The phone could not open the wallet sheet right now. Hide or disable the Stars offer without blocking the app. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Disable the button while a request is in flight. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -49,7 +49,17 @@ try {
 }
 ```
 
-### Raw JSON-RPC Responses
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "method": "stars.spend"
+}
+```
+
+### JSON-RPC Response Envelope
 
 Confirmed in the Aksa wallet sheet:
 
@@ -71,6 +81,19 @@ Cancelled or ineligible (signed-out visitor, minor account, or Stars disabled):
   "id": 19,
   "result": {
     "ok": false
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 20,
+  "error": {
+    "code": -32602,
+    "message": "stars.spend does not accept parameters"
   }
 }
 ```
