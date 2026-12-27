@@ -7,7 +7,7 @@ pitch: Reports a finished activity to the Action or Room your app was opened fro
 generated: true
 ---
 
-`actions.checkIn` posts a completion event to the Action's Room, with an optional score, summary, and structured `proofData` payload. Use it whenever a user finishes a habit or daily challenge inside your mini app.
+Posts a completion event to the Action's Room, with an optional score, summary, and structured `proofData` payload. Use it whenever a user finishes a habit or daily challenge inside your mini app.
 
 | Property | Value |
 |---|---|
@@ -42,11 +42,11 @@ generated: true
 
 ## Errors
 
-| Code | When | Recommended action |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `4001` | The person said no, now or earlier. | Keep the local progress saved and avoid re-prompting in a loop. |
-| `4200` | The phone cannot offer it, the scope is gated, or the app has no live listing. | Fall back to local-only completion and let the user retry later. |
-| `4290` | More than 30 requests in 10 seconds. | Debounce check-in taps and disable the button while pending. |
+| `4001` | Consent denied | The user declined now or earlier. Keep the local progress saved and avoid re-prompting in a loop. |
+| `4200` | Unavailable | The phone cannot offer it, the scope is gated, or the app has no live listing. Fall back to local-only completion and let the user retry later. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Debounce check-in taps and disable the button while pending. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -66,9 +66,7 @@ const r = await window.aksa.request({
 if (!r.ok) toast("Could not check in");
 ```
 
-### Raw JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -83,7 +81,7 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -99,7 +97,7 @@ Response:
 }
 ```
 
-### Error Envelope (User Denied)
+### JSON-RPC Error Envelope
 
 ```json
 {
