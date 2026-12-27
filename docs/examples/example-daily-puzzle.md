@@ -18,15 +18,27 @@ generated: true
 
 ## What It Teaches
 
-Content with difficulty that rises with level, and hand-off to a linked Action.
+The Daily Puzzle starter app shows how to bundle multiple quick puzzles (Mini Sudoku, chess, and number puzzles) offline, scale difficulty with the user's loop level, and hand off completion to a linked Action.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+Each solved puzzle completes one round and unlocks the next. Passing a `seed` function preserves progress for users who already solved puzzles before the loop was added. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, {unit:"Puzzle",seed:function(){return state.done.length;}});
+AksaMini.loop(KEY, {
+  unit: "Puzzle",
+  seed: function () { return state.done.length; }
+});
 ```
+
+| Difficulty Tier | Loop Rounds | Puzzle Pool |
+|---|---|---|
+| Starter | 0–2 | Warm-up Mini Sudoku & number grid |
+| Intermediate | 3–13 | Mixed Sudoku & 1-move chess tactics |
+| Advanced | 14+ | Full daily rotation with tighter hints |
+
+> [!NOTE] Offline Bundle
+> All puzzle definitions are embedded directly inside `index.html`, keeping `data.network` set to `"none"` and passing automatic checks without external fetches.
 
 ## The Action It Is Built For
 
