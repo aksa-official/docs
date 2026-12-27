@@ -6,8 +6,7 @@ order: 2
 pitch: A summary of the Mini App Developer Terms you accept in your developer profile.
 ---
 
-> [!WARNING] This Is A Draft
-> The Mini App Developer Terms are a **draft, version 2026-10-23**. They are a working draft for review by Aksa and counsel and are not in force until Aksa publishes a final version. The version string is what you accept in your developer profile, and a new version asks everyone to accept again. This page is a summary, not the agreement.
+Current version: **2026-10-23**. You accept these terms when you create or submit a Mini App via Aksa MCP or Developer Studio. When Aksa publishes an updated version, you will be prompted to accept it before submitting new updates.
 
 The terms are between you and Aksa. They cover building and listing a mini app that runs inside the Aksa app.
 
@@ -25,7 +24,7 @@ Mini apps run on a separate origin and get no Aksa cookies. You receive only a p
 
 ## 4. Payments
 
-The draft says mini apps may not sell anything, take payments, show ads or link to payment pages. See [Payments And Ads](/docs/mini-apps/policies/payments-and-ads).
+Mini apps may not sell anything, take payments, show ads, or link to external payment pages. See [Payments And Ads](/docs/mini-apps/policies/payments-and-ads).
 
 ## 5. Creator Stars
 
@@ -38,7 +37,3 @@ No unlawful, hateful, sexual, deceptive or harmful content, no impersonation, no
 ## 8. Liability, Ending And Changes
 
 The platform is provided as is, liability is limited, either side may end the terms, and Aksa publishes each new version.
-
-## Not Settled Yet
-
-The draft still has open items for counsel: the legal entity name, the liability cap, the forum, and the roles under UU PDP when email is shared. It was written before Stars and payouts, so those are not covered in the text yet. Read [Earning Stars](/docs/mini-apps/monetization/earning-stars) for how Stars work in practice.

@@ -2,55 +2,46 @@
 title: Claude
 tab: guides
 group: AI Agents
-order: 44
-pitch: Connect Claude.ai, Claude Desktop, or Claude Code to Aksa.
+order: 43
+pitch: Connect Claude web, Claude Desktop, or Claude Code to Aksa MCP with OAuth 2.1 or a Personal Access Key.
 ---
 
-Claude can use Aksa as a custom connector. Claude.ai and Claude Desktop sign in with OAuth. Claude Code can use OAuth or a Personal Access Key.
+Connect Claude to build Aksa Mini Apps by chatting, review your Actions, and submit updates without writing code.
 
-You need an existing Aksa account.
+## Claude Web & Claude Desktop (OAuth 2.1)
 
-## Claude.ai And Claude Desktop
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent** and tap **Claude**.
+2. In Claude, add a custom connector with URL:
 
-1. Open **Customize**, then **Connectors** ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). Choose **Add**, then **Add custom connector**.
-2. Enter the URL `https://aksaspace.com/api/mcp` and the name `Aksa`.
-3. Keep the OAuth settings Claude detects. Aksa publishes discovery at:
-   - `https://aksaspace.com/.well-known/oauth-protected-resource`
-   - `https://aksaspace.com/.well-known/oauth-authorization-server`
-4. Choose **Connect**. Sign in on Aksa’s page, then return to Claude.
-5. In a chat, enable Aksa under tools / connectors and ask: “Who am I on Aksa?”
-
-On a Team or Enterprise plan, an owner may need to add the connector for the organization first. Each member then connects their own Aksa account.
-
-## Claude Code With OAuth
-
-```shell
-claude mcp add --transport http --scope user aksa https://aksaspace.com/api/mcp
+```text
+https://aksaspace.com/api/mcp
 ```
 
-Then run `/mcp` in Claude Code, choose **Aksa**, and **Authenticate**. Your browser opens Aksa’s sign-in page.
+3. Complete the browser Google sign-in on Aksa and tap **Allow**. No key copy-paste is needed.
 
-## Claude Code With A Personal Access Key
+## Claude Code (CLI)
 
-Generate a key in Aksa under **Settings › Account › Agent Keys**, then:
+### Option A: OAuth (Recommended)
 
-```shell
-claude mcp add --transport http --scope user aksa https://aksaspace.com/api/mcp \
+```bash
+claude mcp add --transport http aksa https://aksaspace.com/api/mcp
+```
+
+Run `/mcp` inside Claude Code to complete sign-in.
+
+### Option B: Personal Access Key
+
+Copy a Personal Access Key (`aksa_pat_...`) from **Aksa mobile app -> Settings -> Connect Your Agent -> Other**, then run:
+
+```bash
+claude mcp add --transport http aksa https://aksaspace.com/api/mcp \
   --header "Authorization: Bearer aksa_pat_YOUR_KEY"
 ```
 
-Prefer `--scope user` so the key stays in your user config, not in a project file that might be committed.
+## Starter Prompt
 
-## Try It
+```text
+Run Aksa's build_mini_app prompt. Help me design and build a simple Mini App in plain English, read aksa://docs/mini-apps/bridge-scopes and aksa://docs/mini-apps/starter-template, and share the studioUrl at each step.
+```
 
-> Pin a daily 20-minute reading action in Aksa.
-
-> Check in on my workout action.
-
-> Report a bug with link previews.
-
-Claude can read without changing your account. Ask it to confirm before `create_action`, `create_post`, `complete_action`, or `report_problem`.
-
-## Disconnect
-
-In Claude, open **Connectors**, choose Aksa, then **Disconnect**. For a Personal Access Key, also revoke it in Aksa under **Settings › Account › Agent Keys**.
+See [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts) for all available prompts.

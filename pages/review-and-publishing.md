@@ -3,16 +3,24 @@ title: Review And Publishing
 tab: guides
 group: Growth And Distribution
 order: 21
-pitch: What happens between Submit and Live, and what each state means.
+pitch: What happens between Submit and Live, whether you publish with your AI agent or in Developer Studio.
 ---
 
-Every version goes through the same path.
+## Build & Submit With Your AI Agent (No Coding Needed)
 
-## The Path
+You can submit a Mini App without touching a file or form:
+
+1. Connect your AI agent via **Aksa mobile app -> Settings -> Connect Your Agent**.
+2. Ask your agent to submit your app for review. It calls `submit_mini_app_for_review` and asks for your explicit **yes** before sending (`409 confirmation_required`).
+3. If a reviewer leaves feedback, tell your agent *"Fix the review feedback on my Mini App."* It runs `fix_mini_app_review_feedback`, reads `versions[].reviewerNote`, bumps `manifest.version`, re-uploads, verifies with `check_mini_app_live`, and resubmits.
+
+## The Path From Submit To Live
+
+Every version goes through the same path:
 
 1. **Submit.** Automatic checks run first. If they pass, the version moves to **in review**.
 2. **Review.** An Aksa admin reads the check results, including any warnings, new scopes and sensitive scopes, and tests the app.
-3. **Approve or reject.** A reject always carries a note that you can read. A rejected version is final, so fix the problem and submit a new version number.
+3. **Approve or reject.** A reject always carries a note that you can read in Developer Studio or via MCP `get_mini_app`. A rejected version is final, so fix the problem and submit a new version number.
 4. **Publish.** An admin publishes the approved version. It becomes **live** and the previous live version becomes **superseded**.
 
 > [!NOTE] Approval Is Not Publication
@@ -24,12 +32,14 @@ Once submitted, a version's files are fixed. A fix is always a new version numbe
 
 ## Managing Visibility In Settings
 
-From **Applications -> `<Your App>` -> Settings** in [Developer Studio](/developers/apps), you control your own listing lifecycle without waiting on support:
+From **Applications -> `<Your App>` -> Settings** in [Developer Studio](/developers/apps) (or via MCP `update_mini_app`), you control your own listing lifecycle without waiting on support:
 
 - **Withdraw From Review:** Pull an `in_review` submission back to `draft` if you spot an issue before review finishes (your live version stays untouched).
 - **Unpublish App:** Move a `live` app to `unlisted`. It immediately disappears from the Aksa picker and the `/apps` Public Catalog and stops serving to users.
 - **Publish Live:** Move an `unlisted` app back to `live` immediately if it already has an approved `liveVersion` and your developer account is in good standing (no second review required).
 - **Remove App:** Permanently retire an app (`live` or `unlisted` -> `removed`) behind an App ID confirmation dialog. Removed apps cannot be reclaimed or edited.
+
+`publicCatalog` defaults to `false` when submitting via MCP `submit_mini_app_for_review` unless you explicitly ask to list publicly.
 
 ## Sensitive Scopes And Verification
 

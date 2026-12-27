@@ -3,20 +3,16 @@ title: Cursor
 tab: guides
 group: AI Agents
 order: 45
-pitch: Add Aksa to Cursor with a Personal Access Key in mcp.json.
+pitch: Add Aksa MCP to Cursor with .cursor/mcp.json and iterate on Mini Apps directly inside your editor.
 ---
 
-Cursor connects to Aksa as a remote MCP server. Use a Personal Access Key. Put the config in your user file, never in a project file that might be committed.
+Cursor connects to Aksa MCP using a Personal Access Key (`aksa_pat_...`).
 
-## 1. Create A Key
+## Setup
 
-1. Open Aksa on your phone.
-2. Go to **Settings › Account › Agent Keys**.
-3. Tap **Generate Key**, then **Copy Key**. The raw `aksa_pat_...` value is shown once.
-
-## 2. Add The Server
-
-In `~/.cursor/mcp.json` (your user config):
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent**.
+2. Tap **Other** and copy your Personal Access Key.
+3. Add Aksa to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 
 ```json
 {
@@ -31,21 +27,11 @@ In `~/.cursor/mcp.json` (your user config):
 }
 ```
 
-If the file already has other servers, add the `aksa` entry next to them. Restart Cursor or reload MCP servers, then confirm Aksa is listed and its tools appear.
+> [!NOTE] Do Not Commit `.cursor/mcp.json`
+> If you use a project-level file containing your key, keep it in `.gitignore`.
 
-> [!WARNING] Do Not Commit The Key
-> Do not put a real key in a project `.cursor/mcp.json`. That file is easy to commit. Keep the key in `~/.cursor/mcp.json` or in Cursor’s secret storage.
+## Useful Workflows In Cursor
 
-## 3. Check The Connection
-
-Ask Cursor: “Who am I on Aksa?” It should call `get_me`. Then:
-
-> Pin a daily 20-minute reading action in Aksa.
-
-> Check in on my workout action.
-
-> Report a bug with link previews.
-
-## Disconnect
-
-Revoke the key in Aksa under **Settings › Account › Agent Keys**, then remove the `aksa` entry from `mcp.json`. Revoking the key is what actually stops access.
+- **Build new Mini App:** Run the `build_mini_app` prompt so Cursor reads `aksa://docs/mini-apps/bridge-scopes` and `aksa://docs/mini-apps/starter-template`.
+- **Edit live or draft app:** Ask Cursor to call `get_mini_app({ appId, includeBundle: true })`, apply your edits, bump `manifest.version`, upload via `upload_mini_app_bundle`, and run `check_mini_app_live`.
+- **Fix review notes:** Run `fix_mini_app_review_feedback` with your `appId`.

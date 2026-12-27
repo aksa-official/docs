@@ -3,33 +3,29 @@ title: Local Testing
 tab: guides
 group: Development Guides
 order: 4
-pitch: Check, simulate, debug and test your app before it goes anywhere near review.
+pitch: Verify your app with your AI agent, check_mini_app_live, Test On Device, and standalone browser previews.
 ---
 
-You do not need to wait for review to verify your app. Four built-in tools in the [Developer Studio](/developers/apps) cover every layer, plus standalone browser testing.
+## Check With Your AI Agent First (No Coding Needed)
 
-## App Checker
+You do not need to run command-line tools to test an Aksa Mini App:
 
-Open the **App Checker** tab (`#checker`) to load an existing submitted bundle or paste/upload a local `manifest.json` and `index.html`. It runs the exact `checkMiniAppSubmission` validation the server enforces on submit—bundle size, manifest fields, blocked payment/ad SDKs, CSP issues, and undeclared scopes—and links any failure straight to the rule page. Once clean, send the draft directly to **Simulator** or **Submit App**. See [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
-
-## Simulator
-
-Open the **Simulator** tab (`#simulator`) to run a submitted version or local draft inside an **iPhone 15 / iPhone 15 Pro Max** frame with Light/Dark switching and the real host CSP.
-
-- **Bridge Inspector:** Logs every `window.aksa.request` call, parameter payload, response, and any CSP/network violation in real time.
-- **Scope Permission Toggles:** Flip declared scopes between granted and denied/unavailable right inside the Simulator without editing `manifest.json`, so you can verify your `4001` and `4200` fallback paths.
-
-> [!NOTE] Simulator Is Not A Device
-> The Simulator proves your Bridge calls, fallbacks, and CSP compliance. Always verify phone layout, safe-area behavior, and native prompts on a real phone before publishing.
-
-## Live Debugger
-
-Open the **Live Debugger** tab (`#debugger`) and enter an app ID or `https://aksaspace.com/app/<id>` link. It inspects live registry visibility, online/offline serving state, active version, age rating, and universal-link readiness.
+1. Ask your connected AI agent: *"Check if my Mini App is ready to go live."*
+2. Your agent calls `upload_mini_app_bundle` (which runs the exact `checkMiniAppSubmission` validation rules) and `check_mini_app_live({ appId })` to verify bundle health, manifest fields, scopes, and serving status.
+3. If anything is wrong, your agent explains the issue in plain English and fixes it automatically.
 
 ## Test On Device (QR)
 
-Once your app is approved and live, **Applications -> `<Your App>` -> Test On Device** shows a QR code and link: scan it with your phone to launch the app inside Aksa mobile and test real touch ergonomics and consent sheets. The tab is hidden until then (In Review, rejected, unpublished, suspended or removed apps cannot be opened by a phone), so use **Open In Simulator** before approval. On a local stack the link points at `localhost`, which a phone cannot open, so no QR is shown.
+Once your app is approved and live, open **Applications -> `<Your App>` -> Test On Device** in [Developer Studio](/developers/apps). Scan the QR code with your phone to launch the app inside Aksa mobile and test real touch ergonomics, light/dark appearance, and consent sheets.
+
+The **Test On Device** tab appears only while the app is live (approved with a live version). On a local stack the link points at `localhost`, which a phone cannot open, so no QR is shown.
 
 ## Run Outside Aksa
 
-Pages built on [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) detect the environment automatically (`AksaMini.mode()`) and fall back to browser `localStorage` and clipboard when no host is present, so you can open `index.html` directly in a browser while building layout and logic. Pages calling `window.aksa.request` directly need the Simulator or Aksa on a phone.
+Pages built on [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) detect the environment automatically (`AksaMini.mode()`) and fall back to browser `localStorage` and clipboard when no host is present. You can open `index.html` directly in any desktop or mobile browser to check layout at 390 px width, light/dark themes, and state flow.
+
+Direct `window.aksa.request` calls reject with `code: "no_host"` outside Aksa, so wrap calls cleanly as shown in [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully).
+
+## Edit & Re-test With Your Agent
+
+To iterate on an existing app, ask your agent to load the current source with `get_mini_app({ appId, includeBundle: true })`, make the requested changes, bump `manifest.version`, re-upload with `upload_mini_app_bundle`, and run `check_mini_app_live({ appId })` before resubmitting.

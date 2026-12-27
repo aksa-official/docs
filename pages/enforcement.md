@@ -26,5 +26,5 @@ Safety, abuse reports, a breach of the [Developer Policy](/docs/mini-apps/polici
 - Keep your contact email current in **Developer Profile** so reviewers can reach you.
 - Read the note on a rejected version under **Applications -> Versions** and submit a fixed version.
 
-> [!NOTE] There Is No Appeals Page Yet
-> Aksa has not published an appeals process. The Developer Terms draft leaves the dispute process open for counsel.
+> [!NOTE] Need Help Or Want To Appeal?
+> Contact Aksa support from the email on your Developer Profile or send a report in the Aksa app if you believe a review decision or enforcement action was made in error.

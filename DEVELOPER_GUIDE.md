@@ -2,24 +2,26 @@
 
 > Platform status: Stage 3 Mini Apps host (`https://apps.aksaspace.com`) and Stage 4 Stars are configured for production, with 15 official starter mini apps in `mini-apps/` and the shared runtime in `mini-apps/_shared/aksa-mini.js`.
 
-A mini app is a single self-contained HTML file (`index.html`, up to 2 MB). Inside Aksa it is served on the isolated origin `https://apps.aksaspace.com/app/<id>` and talks to Aksa through the Aksa Bridge (`window.aksa`). The host adds `window.aksa` before your first script runs, inside Aksa only: see [When `window.aksa` Exists](/docs/mini-apps/bridge/bridge-sdk-overview#when-windowaksa-exists). Public share links live on `https://aksaspace.com/app/<id>`.
+**Build Mini Apps Just By Chatting With Your AI Agent — No Coding Needed.** Connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct via **Aksa mobile app -> Settings -> Connect Your Agent**, describe your idea in plain English, and your agent builds, validates, checks live readiness, and submits your Mini App for you.
+
+Under the hood, a mini app is a single self-contained HTML file (`index.html`, up to 2 MB). Inside Aksa it is served on the isolated origin `https://apps.aksaspace.com/app/<id>` and talks to Aksa through the Aksa Bridge (`window.aksa`). The host adds `window.aksa` before your first script runs, inside Aksa only: see [When `window.aksa` Exists](/docs/mini-apps/bridge/bridge-sdk-overview#when-windowaksa-exists). Public share links live on `https://aksaspace.com/app/<id>`.
 
 ## How users find your app
 
 1. **Action `[Page]` picker:** A person creates an Action, taps the **`[Page]`** token, and selects your app from **Suggested Mini Apps**. Aksa pre-fills the link and the Action defaults you suggested (`action.title` and `action.minMinutes`).
-2. **Public Catalog (`/apps`):** **Show In Public Catalog** (under **Applications -> Settings**) is on by default for new apps, so your live, age-rated app appears on `https://aksaspace.com/apps` and gets a shareable page at `https://aksaspace.com/apps/<id>` unless you turn the switch off to share only by link.
+2. **Public Catalog (`/apps`):** **Show In Public Catalog** (under **Applications -> Settings**) is controlled per app. For apps created via MCP, `publicCatalog` defaults to `false` unless you explicitly opt in; turn the switch on when you want your live, age-rated app listed on `https://aksaspace.com/apps` and `https://aksaspace.com/apps/<id>`.
 3. **Universal link & Rooms:** Share links point to `https://aksaspace.com/app/<id>` (never share `apps.aksaspace.com`). When opened from an Action or installed in a Room, your app receives `actionId` and `roomId` via `context.get`.
 4. **Check In:** Calling `actions.checkIn` posts a completion check-in to the Action's Room once `action.minMinutes` have elapsed.
 
 ## Contributor flow (5 steps)
 
-<!-- docs: tab=guides | group=Start Here | title=Contributor Flow | order=2 | pitch=Five steps from your profile to a live app. -->
+<!-- docs: tab=guides | group=Start Here | title=Contributor Flow | order=2 | pitch=Five steps from connecting your AI agent to a live app. -->
 
-1. **Profile & verification:** Open [Developer Studio](/developers/apps) and sign in with Google right on the welcome card. Open **Account Menu -> Developer Profile** to set your publisher name and contact email and accept the Developer Terms. Basic apps can submit right away. Sensitive scopes (`profile.*`, `location.foreground`, `health.read`, `contacts.pick`, `photos.pick`, `notifications`, `camera`) are not open yet for any developer: We are opening sensitive permissions step by step. For now apps can use check-in and calendar. Verification will matter when they open.
-2. **Build:** Write one `index.html` (2 MB max) and a `manifest.json` (optionally embedding `aksa-mini.js`).
-3. **Check & simulate:** Paste or upload your files in **App Checker** to run the exact submit validation locally, then click **Open in Simulator** to test inside an iPhone frame with Host CSP, Bridge Inspector, and per-scope permission toggles.
-4. **Submit:** Click **+ Create** (or **Submit App** directly from App Checker or Simulator), upload your logo (a square PNG, JPEG or WebP, at least 256×256 px), and submit. The **Changelog / Release Note** is optional and starts empty; reviewers see "No release note" if you skip it. Passing checks move the version to **in review**.
-5. **Review, publish & manage:** An Aksa admin approves or rejects with a note, and approved versions publish to **live**. From **Applications -> App -> Settings**, you can edit listing metadata or icon without submitting new code, toggle **Show In Public Catalog**, **Withdraw From Review**, **Unpublish App**, **Publish Live**, or **Remove App**, and verify serving health with **Live Debugger**.
+1. **Connect your AI agent:** Open the **Aksa mobile app -> Settings -> Connect Your Agent** and connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct (see [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview)). Basic apps can submit right away. Sensitive scopes (`profile.*`, `location.foreground`, `health.read`, `contacts.pick`, `photos.pick`, `notifications`, `camera`) are not open yet for any developer: We are opening sensitive permissions step by step. For now apps can use check-in and calendar. Verification will matter when they open.
+2. **Describe your idea (or build by hand):** Ask your connected AI agent to run the `build_mini_app` prompt and describe what you want in plain English. Your agent creates the draft, writes a custom `index.html` and `manifest.json` (up to 2 MB), and calls `upload_mini_app_bundle`. Prefer manual files? Follow [Build Your First App](/docs/mini-apps/guides/build-your-first-app).
+3. **Check & iterate:** Your agent automatically runs `check_mini_app_live` to verify bundle validity, scopes, and readiness, and can load existing code anytime with `get_mini_app({ appId, includeBundle: true })`. Once live, open **Test On Device** in [Developer Studio](/developers/apps) to scan the QR code on your phone.
+4. **Submit:** Confirm the agent's proposal (`submit_mini_app_for_review` asks for explicit confirmation and defaults `publicCatalog` to `false`). Upload your logo in Developer Studio (a square PNG, JPEG or WebP, at least 256×256 px) when listing. Passing checks move the version to **in review**.
+5. **Review, publish & manage:** An Aksa admin approves or rejects with a note, and approved versions publish to **live**. From **Applications -> App -> Settings** in [Developer Studio](/developers/apps), you can edit listing metadata or icon without submitting new code, toggle **Show In Public Catalog**, **Withdraw From Review**, **Unpublish App**, **Publish Live**, or **Remove App**, and test live serving with **Test On Device** or MCP `check_mini_app_live`.
 
 ## Manifest
 
@@ -149,7 +151,7 @@ law. When you receive it you are responsible for it as a data controller for you
   within 3 x 24 hours.
 - Health, location and profile scopes are sensitive and are only granted to verified developers.
 
-See `docs/legal/MINI_APP_DEVELOPER_TERMS.md` (draft, pending legal review).
+See [Developer Terms](/docs/mini-apps/policies/developer-terms).
 
 ## Developer Monetization & Creator Economy (Stage 4 Stars)
 
@@ -177,22 +179,19 @@ Aksa empowers mini-app developers and creators to monetize directly via **Aksa S
 
 ## Developer Studio
 
-<!-- docs: tab=guides | group=Development Guides | title=Developer Studio | order=7 | pitch=Manage your profile, your apps and your payouts in one place. -->
+<!-- docs: tab=guides | group=Development Guides | title=Developer Studio | order=7 | pitch=Monitor your agent-built apps, inspect analytics, test live links, and manage visibility. -->
 
-These docs are published at **aksaspace.com/docs/mini-apps** (public, no account needed; `/developers` redirects here). Signing in is only needed to test against your apps or submit.
+These docs are published at **aksaspace.com/docs/mini-apps** (public, no account needed; `/developers` redirects here) and sourced from the public repository at **https://github.com/aksa-official/docs**.
 
-Open **aksaspace.com/developers/apps** to work inside the Developer Portal. Its navigation bar gives you six workspace views plus **+ Create** and your **Account Menu** (containing **Developer Profile**, **Developer Docs**, and **Log Out**):
+Open **aksaspace.com/developers/apps** to work inside the simplified Developer Studio. It is your human **Monitor & Control Console** for apps your AI agent creates and updates, with three focused workspace tabs plus your **Account Menu** (**Developer Profile**, **Developer Docs**, and **Log Out**):
 
-- **Home:** Welcome checklist, quick jump back to your latest app, and verification status.
+- **Home:** Welcome card, quick jump to your latest app, verification status, and instructions to connect your AI agent in **Aksa mobile app -> Settings -> Connect Your Agent**.
 - **Applications:** A searchable grid of your apps (`#apps`). Opening an app (`#apps/<id>`) reveals five detail tabs:
-  - **General Information:** Live metadata, universal link, and pseudonymous user ledger.
+  - **General Information:** Live metadata, canonical share link (`https://aksaspace.com/app/<id>`), and pseudonymous user ledger.
   - **Versions:** Timeline of Automatic Checks, Review, and Live status with failed-check links and reviewer notes.
-  - **Analytics:** opens, active people, new people, check-ins and check-in rate for 7, 30 or 90 days, with the change against the previous period; retention, peak hours, platform and version. Days are Indonesia time. Definitions and privacy rules: [ANALYTICS_SPEC.md](ANALYTICS_SPEC.md).
-  - **Test On Device:** Scannable QR code and link to open your app on Aksa mobile. It appears only while the app is live (listing live with a live version); before that, General Information says phone testing unlocks once the app is approved and live, and **Open In Simulator** is the way to test. The link follows the environment's origin; on a local stack it shows the link without a QR and notes that a phone cannot open it.
+  - **Analytics:** Opens, active people, new people, check-ins and check-in rate for 7, 30 or 90 days, with the change against the previous period; retention, peak hours, platform and version. Days are Indonesia time (WIB). Definitions and privacy rules: [ANALYTICS_SPEC.md](ANALYTICS_SPEC.md).
+  - **Test On Device:** Scannable QR code and link to open your live app inside Aksa mobile. To inspect readiness or serving issues before or after launch, ask your agent to call MCP `check_mini_app_live({ appId })`.
   - **Settings:** Edit listing metadata and logo without resubmitting code, toggle **Show In Public Catalog** (`/apps`), **Withdraw From Review**, **Unpublish App** / **Publish Live**, or **Remove App**.
-- **Simulator:** An iPhone frame (15 or Pro Max, Light or Dark) running your submitted bundle or local draft under the real host CSP, complete with per-scope permission toggles and a live Bridge Inspector.
-- **App Checker:** Runs `checkMiniAppSubmission` locally on saved apps or pasted/uploaded files and forwards your draft directly into **Simulator** or **Submit App**.
-- **Live Debugger:** Inspects any app ID or `aksaspace.com/app/<id>` link for online/offline status, live version, age rating, and bundle serving health.
 - **Earnings:** Coming Soon. Earnings and payouts are not available yet, so the tab shows a notice only. When we open earnings, it will show creator Stars, the 21-day holding period, available Stars, BI-FAST bank account settings, payout history, and **Request Payout**.
 
 The same dashboard data comes from `GET /api/mini-apps/developer/dashboard`:

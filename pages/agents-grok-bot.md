@@ -2,49 +2,27 @@
 title: Grok Bot
 tab: guides
 group: AI Agents
-order: 42
-pitch: Add Aksa as a custom MCP connector in Grok Bot.
+order: 46
+pitch: Connect Grok Bot to Aksa MCP over OAuth 2.1 to build Mini Apps and check in on your Actions.
 ---
 
-Grok Bot can call Aksa as a custom MCP server. You need an existing Aksa account. Prefer OAuth 2.1 so you never paste a key into the chat.
+Grok Bot supports browser OAuth 2.1 with Aksa MCP, so you do not need to manage a Personal Access Key manually.
 
-## Connect With OAuth
+## Setup
 
-1. Ask your Bot: “Add Aksa as a custom MCP server at `https://aksaspace.com/api/mcp`.”
-2. Open the connection’s **Authenticate** action (**Authorize** on mobile) in **Connect apps**, or follow the Bot’s Connect card.
-3. Sign in on Aksa’s page. Confirm the page is Aksa, then approve the connection.
-4. Return to the Bot and ask it to check the connection with `get_me`. Installing the connector alone does not sign you in.
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent** and tap **Grok Bot**.
+2. Add a remote MCP server with URL:
 
-| Setting | Value |
-|---|---|
-| Name | Aksa |
-| MCP URL | `https://aksaspace.com/api/mcp` |
-| Transport | Streamable HTTP, JSON-RPC 2.0 |
-| Auth | OAuth 2.1, PKCE S256, Dynamic Client Registration |
-| Discovery | `https://aksaspace.com/.well-known/oauth-protected-resource` and `https://aksaspace.com/.well-known/oauth-authorization-server` |
-
-A team administrator may need to allow custom MCP servers first. Aksa does not need to be listed in a marketplace for a custom URL to work.
-
-## Connect With A Personal Access Key
-
-If OAuth is unavailable, generate a key in Aksa under **Settings › Account › Agent Keys**, then add the same MCP URL with:
-
-```http
-Authorization: Bearer aksa_pat_YOUR_KEY
+```text
+https://aksaspace.com/api/mcp
 ```
 
-Keep the key in the connector’s secret field. Do not paste it into the Bot chat.
+3. Sign in with Google on the Aksa consent page and tap **Allow**.
 
-## Try It
+## What You Can Ask Grok Bot
 
-> Who am I on Aksa?
+- *"Create a daily Action for my morning walk and link it to my habit Room."*
+- *"Build me a simple Aksa Mini App for counting breaths during a 2-minute break."*
+- *"Check my recent notifications and summarize what needs my attention."*
 
-> Pin a daily 20-minute reading action in Aksa.
-
-> Check in on my workout action.
-
-> Report a bug with link previews.
-
-## Disconnect
-
-Revoke the OAuth connection in Grok Bot, or revoke the Personal Access Key in Aksa under **Settings › Account › Agent Keys**. A key and an OAuth session are separate: revoking one does not revoke the other.
+Every `create_action` runs in 1 step with 1-tap Undo in **Agent Activity**. Sensitive operations like `create_mini_app`, `submit_mini_app_for_review`, `archive_action`, `join_room`, and `leave_room` always ask for your explicit yes first (`409 confirmation_required`).

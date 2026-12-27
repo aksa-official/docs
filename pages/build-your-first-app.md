@@ -3,17 +3,32 @@ title: Build Your First App
 tab: guides
 group: Start Here
 order: 3
-pitch: Build, check and submit a one-file mini app that counts glasses of water and checks in to an Action.
+pitch: Build a Mini App just by chatting with your AI agent — or write manifest.json and index.html by hand.
 ---
 
-A mini app is one `index.html` and one `manifest.json`. This guide builds a small counter, runs the same automatic checks Aksa runs on submit, and ends with the app in review.
+## Build With Your AI Agent (No Coding Needed)
 
-## Step 0: Get Ready
+You do **not** need to know how to code to build an Aksa Mini App. Chat with your AI agent and it handles every technical step for you:
 
-You need an Aksa account. Reading these docs needs nothing, but submitting does.
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent** and connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct. See [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview).
+2. Send a message like: *"Build me an Aksa Mini App called Glass Counter that tracks how many glasses of water I drink today and lets me check in to my daily Action."*
+3. Your agent runs the `build_mini_app` workflow: it reads `aksa://docs/mini-apps/starter-template` and `aksa://docs/mini-apps/bridge-scopes`, creates your draft (`create_mini_app`), uploads a custom single-file app (`upload_mini_app_bundle`), checks readiness (`check_mini_app_live`), and asks your permission before submitting (`submit_mini_app_for_review`).
+4. Click the `studioUrl` your agent returns to monitor status in [Developer Studio](/developers/apps), and once live, tap **Test On Device** to scan the QR code and open it on your phone.
+
+Continue below only if you want to write `manifest.json` and `index.html` manually.
+
+---
+
+## Manual Walkthrough: Write Your Files By Hand
+
+A mini app is one `index.html` and one `manifest.json`. This walkthrough builds a small counter using the exact format Aksa validates on upload and submit.
+
+### Step 0: Get Ready
+
+You need an Aksa account. Reading these docs needs nothing, but creating and submitting apps does.
 
 1. Open [Developer Studio](/developers/apps) and click **Continue with Google** on the welcome card.
-2. Open **Account Menu -> Developer Profile** (top right) or **Open Profile** on Home to set a publisher name and contact email, then accept the Developer Terms.
+2. Open **Account Menu -> Developer Profile** (top right) to set a publisher name and contact email, then accept the Developer Terms.
 3. Sensitive scopes (`profile.*`, `location.foreground`, `health.read`, `contacts.pick`, `photos.pick`, `notifications`, `camera`) are not open yet, for any developer. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. Verification will matter when they open.
 
 > [!CHECKPOINT] Step 0 Checkpoint
@@ -21,7 +36,7 @@ You need an Aksa account. Reading these docs needs nothing, but submitting does.
 > - Your profile has a name and a contact email.
 > - You accepted the current Developer Terms.
 
-## Step 1: Write The Manifest
+### Step 1: Write The Manifest
 
 The manifest describes your app. Save it as `manifest.json`.
 
@@ -55,7 +70,7 @@ The manifest describes your app. Save it as `manifest.json`.
 > - `id` uses lowercase letters, digits and dashes.
 > - Every method you will call is listed under `bridge.methods`, and its scope is declared.
 
-## Step 2: Write The Page
+### Step 2: Write The Page
 
 Save this as `index.html`. It talks to Aksa only through the bridge, `window.aksa.request`.
 
@@ -112,19 +127,15 @@ Save this as `index.html`. It talks to Aksa only through the bridge, `window.aks
 > - It has no `fetch`, no external `src` or `href`, and no `eval`.
 > - It calls only methods you declared.
 
-## Step 3: Run App Checker
+### Step 3: Upload, Validate & Check Readiness
 
-Open [Developer Studio](/developers/apps), switch to the **App Checker** tab (`#checker`), and paste or upload `manifest.json` and `index.html`. App Checker runs the exact same automatic checks the server runs on submit, links any issue to its rule, and gives you one-click buttons to send your draft straight into **Simulator** or **Submit App**. See [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
+Have your connected AI agent upload your files with `upload_mini_app_bundle`, which runs the exact same automatic checks Aksa runs on submit and returns actionable errors if anything needs fixing. Then run `check_mini_app_live({ appId })` to inspect readiness and metadata. See [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
 
-## Step 4: Try It In The Simulator
+### Step 4: Submit And Track
 
-Click **Open in Simulator** (or open the **Simulator** tab) to run your page inside an iPhone 15 or Pro Max frame with Host CSP, a Light/Dark toggle, per-scope permission toggles, and a live Bridge Inspector showing every `window.aksa.request` call.
+Submit with `submit_mini_app_for_review` (your agent asks for explicit confirmation first; `publicCatalog` defaults to `false`). Passing checks move your version to **in review**. Open **Applications** in [Developer Studio](/developers/apps) to follow the version timeline (`Automatic Checks -> Review -> Live`), upload your logo, or adjust **Settings**. Once it is live, **Test On Device** shows a QR code to open it on your phone. See [Review And Publishing](/docs/mini-apps/guides/review-and-publishing).
 
-## Step 5: Submit And Track
-
-Click **Submit App** (or **+ Create** in the top bar), upload your logo (a square PNG, JPEG or WebP, at least 256×256 px), and submit. Passing checks move your version to **in review**. Open **Applications** to follow the version timeline (`Automatic Checks -> Review -> Live`), or configure **Settings** (including **Show In Public Catalog**, on by default for new apps). Once it is live, **Test On Device** shows a QR code to open it on your phone. See [Review And Publishing](/docs/mini-apps/guides/review-and-publishing).
-
-> [!CHECKPOINT] Step 5 Checkpoint
+> [!CHECKPOINT] Step 4 Checkpoint
 > - Your version shows as **In Review** in **Applications**.
 > - You can pull an in-review submission back to draft via **Settings -> Withdraw From Review**.
 > - Once rejected, a version is final: fix it and submit a new version number.

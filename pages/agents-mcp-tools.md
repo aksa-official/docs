@@ -1,52 +1,80 @@
 ---
 title: MCP Tools
 tab: reference
-group: AI Agents
-order: 40
-pitch: Every Aksa MCP tool, whether it reads or writes, and where the full contract lives.
+group: Aksa MCP
+order: 60
+pitch: Exact reference for all 30 Aksa MCP tools, confirmation rules, notification tiers, URLs, and Undo eligibility.
 ---
 
-The Aksa MCP server offers eight tools. A client learns them from `tools/list`. Each tool result is JSON in a text content block.
+Aksa MCP exposes **30 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
 
-| Tool | Access | What it does |
-|---|---|---|
-| [`get_me`](/docs/mini-apps/reference/get-me) | Read-only | The authenticated user’s Aksa profile and streak. |
-| [`list_actions`](/docs/mini-apps/reference/list-actions) | Read-only | The user’s standalone Actions, including status and proof family. |
-| [`create_action`](/docs/mini-apps/reference/create-action) | Write | Create a new Action. |
-| [`check_in_action`](/docs/mini-apps/reference/check-in-action) | Write | Log activity on an Action. |
-| [`complete_action`](/docs/mini-apps/reference/complete-action) | Write | Mark a text or confirm Action done. Photo, timer and GPS proofs stay in the Aksa app. |
-| [`create_post`](/docs/mini-apps/reference/create-post) | Write | Publish a post. |
-| [`list_posts`](/docs/mini-apps/reference/list-posts) | Read-only | Recent posts. |
-| [`report_problem`](/docs/mini-apps/reference/report-problem) | Write | Send a bug report or feedback to Aksa. |
+- **Tier 1 (`push_and_in_app`):** Mobile push + in-app notification + `agentActivity`.
+- **Tier 2 (`in_app_only`):** In-app notification + `agentActivity` (no push buzz; never mentions "undo").
+- **Tier 3 (`activity_only`):** `agentActivity` only (no notification, no push).
 
-## How To Call A Tool
+## Read Tools (11)
 
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 3,
-  "method": "tools/call",
-  "params": {
-    "name": "get_me",
-    "arguments": {}
-  }
-}
-```
+All read tools are Tier 3 (`activity_only`), never require `confirmed`, and never trigger Undo.
 
-A successful call returns `result.content[0].text` as a JSON string. A refused call returns `result.isError: true` and a human-readable reason in that text. Unknown tool names return JSON-RPC error `-32602`.
+| Tool | Parameters | Purpose |
+| --- | --- | --- |
+| `get_me` | none | Return the Aksa account connected to this MCP session. |
+| `get_profile` | none | Display name, streak, computed player stats, Rooms joined, and standalone Actions created. |
+| `list_actions` | none | List the signed-in user's standalone Actions. |
+| `list_posts` | `limit?` (1-50) | List the signed-in user's recent posts. |
+| `list_rooms` | none | List Action Rooms where the caller holds an active seat, with member count, role, and active Actions summary. |
+| `get_room` | `roomId` (required) | Details for one Room (requires active seat): title, members (display names), active Actions, `lastActivityAtMs`. |
+| `list_notifications` | `limit?` (1-20) | Recent Aksa notifications (newest first), with blocked actors and retired types hidden. |
+| `get_notification_settings` | none | Read push enabled flag, categories, quiet hours, and time zone. |
+| `discover` | `roomCursor?`, `query?`, `section?` (`all`, `rooms`, `actions`, `people`), `limit?` (1-50) | Search/browse published public Rooms, bundled Action templates, and People You May Know. Call `discover({ section: 'actions', query })` before `create_action`. |
+| `list_my_mini_apps` | none | List owned Mini Apps with `appId`, `name`, `status`, `latestVersion`, `category`, and stats summary. |
+| `get_mini_app` | `appId` (required), `includeBundle?`, `version?` | Full metadata, `studioUrl`, `liveUrl` (when live), enabled Bridge Scopes, versions/review feedback. Pass `includeBundle: true` (and optional `version`) to load `bundleSource` (`{ version, html, manifest }`, capped at 2 MB). |
 
-## Example Prompts
+## Diagnostics & Analytics Tools (2)
 
-- “Pin a daily 20-minute reading action in Aksa.” → `create_action`
-- “Check in on my workout action.” → `list_actions`, then `check_in_action`
-- “Report a bug with link previews.” → `report_problem`
-- “Show my recent Aksa posts.” → `list_posts`
-- “Mark my reading Action done. I finished chapter 4.” → `complete_action` if the Action accepts a text or confirm proof
+Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 
-## What Agents Must Not Do
+| Tool | Parameters | Purpose |
+| --- | --- | --- |
+| `get_mini_app_analytics` | `appId` (required), `from?`, `to?` (`YYYY-MM-DD`) | Aggregate analytics over the date range (defaults to last 30 days WIB). |
+| `check_mini_app_live` | `appId` (required) | Run live readiness and bundle inspection checks before or after submitting. |
 
-- Do not mark a photo, timer, or GPS Action done. Those proofs are captured in the Aksa mobile app.
-- Do not invent an `actionId`. Call `list_actions` first.
-- Do not put a Personal Access Key in a tool argument, a post, or a problem report.
+## Write Tools — Actions & Posts (4)
 
-See [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) for initialize, errors, and rate limits.
+| Tool | Parameters | Confirmation | Tier | Undo / Links |
+| --- | --- | --- | --- | --- |
+| `create_action` | `title` (required), `description?`, `visibility?` (`private`, `friends`, `public`), `proofType?` (`link`, `photo`, `video`, `note`, `text`, `self_confirm`, `question`), `type?`, `cadence?`, `frequency?`, `days?`, `durationDays?`, `linkedRoomIds?`, `deadline?`, `requireCamera?`, `source?` (`all`, `camera`), `confirmed?` | **1-step immediate** (`confirmed` accepted harmlessly) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns `https://aksaspace.com/action/<id>` |
+| `submit` | `caption` (required), `actionId?`, `goalTitle?`, `primitiveType?`, `note?`, `visibility?` (`private`, `public`), `url?`, `photoUrl?`, `timeZone?`, `dayKey?` | **1-step immediate** (replaces removed `create_post`) | Tier 1 (`push_and_in_app`) | **1-tap Undo**; returns `https://aksaspace.com/post/<id>` |
+| `edit_action` | `actionId` (required), `title?`, `description?`, `visibility?`, `deadline?`, `cadence?`, `frequency?`, `days?`, `durationDays?`, `linkedRoomIds?` | Direct mutation | Tier 2 (`in_app_only`) | No Undo copy; AI-check stays app-only |
+| `archive_action` | `actionId` (required), `confirmed?` | **409 confirmation_required** | Tier 2 (`in_app_only`) | Soft-archives without deleting history |
+
+## Write Tools — Mini Apps (4)
+
+| Tool | Parameters | Confirmation | Tier | Notes |
+| --- | --- | --- | --- | --- |
+| `create_mini_app` | `name` (required, 1-30 chars), `description?`, `category?`, `tags?`, `scopes?`, `confirmed?` | **409 confirmation_required** (includes Developer Terms acknowledgement) | Tier 1 (`push_and_in_app`) | Only v1 basic Bridge Scopes allowed; returns `studioUrl` |
+| `update_mini_app` | `appId` (required), `name?`, `description?`, `category?`, `tags?`, `scopes?`, `visibility?` (`publish`, `unpublish`, `hide`, `remove`), `showcase?`, `suggestedAction?`, `iconSvg?`, `iconClay?`, `iconImage?` | Direct mutation | Tier 2 (`in_app_only`) | Updates metadata, validates scopes, or changes visibility |
+| `upload_mini_app_bundle` | `appId` (required), `manifest` (required), `html` (required), `changelog?` | Direct mutation | Tier 2 (`in_app_only`) | Runs non-verbatim, manifest, scope, size (2 MB), and CSP checks |
+| `submit_mini_app_for_review` | `appId` (required), `version?`, `changelog?`, `publicCatalog?` (default `false`), `confirmed?` | **409 confirmation_required** | Tier 1 (`push_and_in_app`) | Returns `studioUrl` (and `liveUrl` when live) |
+
+## Write Tools — Rooms & Social (5)
+
+| Tool | Parameters | Confirmation | Tier | Notes |
+| --- | --- | --- | --- | --- |
+| `join_room` | `roomId` (required), `confirmed?` | **409 confirmation_required** | Tier 1 (`push_and_in_app`) | Joins public/open Room or sends join request; refuses private/blocked/closed |
+| `leave_room` | `roomId` (required), `confirmed?` | **409 confirmation_required** | Tier 1 (`push_and_in_app`) | Follows owner-leave handoff or last-member close/archive rules |
+| `send_room_message` | `roomId` (required), `text` (required, 1-2000 chars) | Direct mutation | Tier 1 (`push_and_in_app`) | Requires active Room seat |
+| `comment_post` | `postId` (required), `content` (required, 1-2000 chars), `parentCommentId?` | Direct mutation | Tier 1 (`push_and_in_app`) | Enforces visibility, bidirectional blocks, rate limit |
+| `react_post` | `postId` (required), `reaction?` (`like`, `unlike`, `toggle`) | Direct mutation | Tier 2 (`in_app_only`) | Idempotent for `like` / `unlike`; defaults to `toggle` |
+
+## Write Tools — Account & Utility (4)
+
+| Tool | Parameters | Confirmation | Tier | Notes |
+| --- | --- | --- | --- | --- |
+| `update_profile` | `username?` (3-30 chars), `displayName?` (2-80 chars), `bio?` (0-500 chars) | Direct mutation | Tier 2 (`in_app_only`) | Uses unique username claim; no Undo copy |
+| `update_notification_settings` | `pushEnabled?`, `categories?`, `quietHoursEnabled?`, `quietHoursStart?`, `quietHoursEnd?`, `timeZone?` | Direct mutation | Tier 2 (`in_app_only`) | Appearance stays local in the Aksa app |
+| `get_invite_link` | none | Direct mutation | Tier 3 (`activity_only`) | Returns or creates active personal invite link; does not send it |
+| `report_problem` | `text` (required, 1-4000 chars) | Direct mutation | Tier 3 (`activity_only`) | Submits problem or feedback report to Aksa |
+
+> [!NOTE] Total Tool Count
+> 11 read + 2 diagnostics/analytics + 4 actions/posts + 4 mini apps + 5 rooms/social + 4 account/utility = **30 MCP tools**.
