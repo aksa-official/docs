@@ -47,9 +47,7 @@ const { value } = await window.aksa.request({
 const glasses = value === null ? 0 : Number(value);
 ```
 
-### Raw JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -62,7 +60,7 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -82,6 +80,19 @@ When the key has never been written, `result.value` is `null` rather than an err
   "id": 8,
   "result": {
     "value": null
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "error": {
+    "code": 4200,
+    "message": "Storage is unavailable right now"
   }
 }
 ```
