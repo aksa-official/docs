@@ -6,17 +6,19 @@ order: 0.5
 pitch: How your page talks to Aksa, and which page to open for what.
 ---
 
-Your mini app is a web page, and the **bridge** is how it reaches Aksa: who opened it, which Action it belongs to, saving data on the device and checking in. Everything the page does outside itself goes through the bridge, and each call needs a scope you declare in your manifest.
+Your mini app is a single self-contained web page, and the **Aksa Bridge** (`window.aksa`) is the only channel it has to talk to the host app: who opened it, which Action it belongs to, saving data on the device, and recording check-ins. Every call outside the page goes through the bridge, and scoped methods require a matching declaration in `manifest.json`.
 
-## Aksa Bridge
+> [!NOTE] Check Before Calling
+> `window.aksa` is injected before your first script runs inside Aksa and the Studio Simulator, and is `undefined` in a normal browser tab. Always guard calls so your page keeps running cleanly outside Aksa.
 
-- [Bridge Methods](/docs/mini-apps/bridge/bridge-methods): every method your page can call, the scope it needs and who may use it.
-- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes): what you must declare, what the person is asked, and which scopes are open today and which will need a verified developer.
+## Aksa Bridge Guides
 
-## Building With The Bridge
-
-- [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in): how your app opens from an Action and how a check-in completes it.
-- [Storage And Context](/docs/mini-apps/bridge/storage-and-context): where your app keeps data and what it can learn about where it was opened.
+| Guide | What You Learn |
+|---|---|
+| [Bridge Methods](/docs/mini-apps/bridge/bridge-methods) | Every method your page can call, the scope it needs, and its availability tier. |
+| [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) | What you must declare in `manifest.json`, what the user is asked, and which scopes are open today. |
+| [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in) | How your app opens from an Action and how `actions.checkIn` completes it. |
+| [Storage And Context](/docs/mini-apps/bridge/storage-and-context) | Where your app stores data on-device and what launch context it receives. |
 
 ## The Methods
 
