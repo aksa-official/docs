@@ -53,7 +53,20 @@ try {
 }
 ```
 
-### Raw JSON-RPC Response (when granted)
+### Raw JSON-RPC Request & Response (When Granted)
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "profile.get",
+  "params": {}
+}
+```
+
+Response:
 
 ```json
 {
@@ -63,6 +76,19 @@ try {
     "name": "Amina",
     "username": "amina",
     "photo": "https://cdn.aksa.app/avatars/amina.jpg"
+  }
+}
+```
+
+### Error Envelope Today
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "error": {
+    "code": 4200,
+    "message": "Scope profile.basic is not open to developer apps"
   }
 }
 ```
