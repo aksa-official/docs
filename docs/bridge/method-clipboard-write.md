@@ -7,7 +7,10 @@ pitch: Copies text to the clipboard.
 generated: true
 ---
 
-Writes text to the phone's clipboard.
+Writes plain text to the device clipboard in response to a user action.
+
+> [!NOTE] Write-Only & Rate Limited
+> Aksa exposes no clipboard read method. Every successful write displays a host notice (`"<App> copied to the clipboard"`), and writes are throttled to one every 2 seconds.
 
 | Property | Value |
 |---|---|
@@ -19,29 +22,67 @@ Writes text to the phone's clipboard.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `text` | string | Yes | Up to 16,384 characters. |
+| `text` | string | Yes | Plain text to copy, up to 16,384 characters. |
 
 ## Result
 
 | Field | Type | Description |
 |---|---|---|
-| `ok` | boolean | `true` when the text was copied. |
+| `ok` | boolean | `true` when the text was copied to the clipboard. |
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | A parameter is missing, has the wrong type or is over its limit. |
-| `4200` | The phone could not do it right now. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `-32602` | Invalid params | `text` is missing, not a string, or exceeds 16,384 characters. Trim or shorten the value before calling. |
+| `4200` | Unavailable | The device could not write to the clipboard right now. Show the text so the user can copy it manually. |
+| `4290` | Rate limited | Exceeded 1 write per 2 seconds (or 30 bridge requests in 10 seconds). Disable the Copy button briefly after a write. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-await window.aksa.request({ method: "clipboard.write", params: { text: shareLink } });
-toast("Copied");
+async function copyText(shareLink) {
+  try {
+    const { ok } = await window.aksa.request({
+      method: "clipboard.write",
+      params: { text: shareLink },
+    });
+    if (ok) toast("Copied");
+  } catch (err) {
+    if (err.code === 4290) {
+      toast("Please wait a moment before copying again.");
+      return;
+    }
+    toast("Could not copy. Long-press the text to copy it manually.");
+  }
+}
+```
+
+### JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "clipboard.write",
+  "params": {
+    "text": "https://aksa.app/a/DEMO42"
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": { "ok": true }
+}
 ```
 
 ### With AksaMini
@@ -54,8 +95,8 @@ const copied = await AksaMini.copy(shareLink);
 
 ## Notes
 
-- There is no clipboard read method. Your app can put text on the clipboard but cannot see what is on it.
-- Every successful write shows the person a notice ("<App> copied to the clipboard"), and writes are limited to one every 2 seconds (error `4290`). Copy only when the person asks, for example from a Copy button.
+- Only call `clipboard.write` from an explicit user gesture such as a **Copy** button tap. Never copy silently on page load.
+- For sharing links or text to other apps, prefer [share.open](/docs/mini-apps/bridge/method-share-open) instead of the clipboard.
 
 ## Used By
 
