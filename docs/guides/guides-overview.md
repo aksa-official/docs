@@ -18,6 +18,16 @@ Build Aksa Mini Apps by chatting with your AI agent in plain English—no coding
 > [!CHECKPOINT] Recommended Path
 > New to Aksa Mini Apps? Start with [What Is A Mini App](/docs/mini-apps/guides/what-is-a-mini-app), then connect your agent in [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview), and verify your live bundle with [Local Testing](/docs/mini-apps/guides/local-testing).
 
+> [!TIP] First Bridge Call Check
+> When your app opens inside Aksa, read the current Action and Room with a single `context.get` call:
+> ```json
+> // Request
+> { "id": "ctx-1", "method": "context.get" }
+>
+> // Response
+> { "v": 1, "appId": "mini_abc123", "userId": null, "actionId": "act_9k2mPq7", "roomId": "room_3x8vLn2" }
+> ```
+
 ## Start Here
 
 - [What Is A Mini App](/docs/mini-apps/guides/what-is-a-mini-app): a mini app is one self-contained HTML file that runs inside Aksa Actions.
