@@ -18,15 +18,23 @@ generated: true
 
 ## What It Teaches
 
-A tap counter with programs: finish one to unlock the next.
+The Dzikir Counter starter app shows how to build a large-target tap counter with structured programs (for example, Subhanallah 33, Alhamdulillah 33, Allahu Akbar 34) alongside a free-count mode and daily total.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+A round advances only when a complete set is finished, never on a single tap or app open. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
 AksaMini.loop(KEY, { unit: "Set", seed: legacySets });
 ```
+
+| Mode | Target Per Set | Advances Loop? |
+|---|---|---|
+| After-sholat set | 33 + 33 + 34 (100 total) | Yes, on completing all three phrases |
+| Free count | User-defined | Yes, when the user taps Finish Set |
+
+> [!CHECKPOINT] Touch Targets & Accidental Taps
+> Use a full-width tap zone with a small undo/reset control separated from the main counter so users never lose a count mid-set.
 
 ## The Action It Is Built For
 
