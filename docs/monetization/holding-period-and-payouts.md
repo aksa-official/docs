@@ -6,31 +6,46 @@ order: 20
 pitch: When Stars can be cashed out, what a payout pays, and how a request is made.
 ---
 
-Coming soon: you will be able to cash out the Stars in your creator balance as Indonesian rupiah, in the **Earnings** tab of the [Developer Studio](/developers/apps). It is not open yet.
+When payouts open, you will be able to cash out available Stars from your creator balance as Indonesian rupiah in the **Earnings** tab of the [Developer Studio](/developers/apps).
 
-## The Numbers
+> [!WARNING] Coming Soon
+> Earnings and payouts are not available yet. The Earnings tab in Developer Studio displays **Coming Soon** and has no payout button. This page will be updated when payouts open.
+
+## Payout Rules
 
 | Rule | Value |
 |---|---|
-| Holding period | 21 days, rolling. Stars gifted to you are held for 21 days before they become available. |
+| Holding period | 21 days, rolling. Gifted Stars are held for 21 days before becoming available. |
 | Minimum payout | 1,000 Stars. |
-| Rate | Rp 10 for each Star. |
-| Transfer fee | A flat Rp 2.500 for each payout. |
-| Currency | Rupiah only. There is no crypto. |
+| Conversion rate | Rp 10 per Star. |
+| Transfer fee | Flat Rp 2.500 per payout. |
+| Currency | Indonesian rupiah (IDR) only. No crypto payouts. |
 
-So 1,000 Stars is Rp 10.000 before the fee, and Rp 7.500 after it.
+### Worked Example
+
+| Amount | Calculation | Result |
+|---|---|---|
+| Gross value (1,000 Stars) | `1,000 × Rp 10` | Rp 10.000 |
+| Transfer fee | Flat fee | -Rp 2.500 |
+| Net payout | `Rp 10.000 - Rp 2.500` | **Rp 7.500** |
 
 ## Why Stars Are Held
 
-The holding period protects you and Aksa against store refunds and chargebacks on the purchases behind the gifts. A request can only use the **available** Stars. Stars still in the holding period cannot be requested, even through the API.
+The 21-day rolling holding period protects both you and Aksa against app store refunds and chargebacks on the underlying purchases. A payout request can only withdraw **available** Stars; Stars still in the holding period cannot be requested, even through the API.
 
 ## Requesting A Payout
 
-1. Add a bank account. See [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests).
-2. Open the Earnings tab. It shows your creator Stars, the Stars on hold, and the Stars available.
-3. Press **Request Payout** and confirm (when payouts open). The request uses all your available Stars.
+1. Add a verified Indonesian bank account. See [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests).
+2. Open the **Earnings** tab in [Developer Studio](/developers/apps) to review your total, held, and available Stars.
+3. Click **Request Payout** and confirm (once payouts open). The request withdraws all available Stars.
 
-The Stars leave your balance when the request is accepted. If it cannot be sent, they come back. See [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds).
+Stars leave your balance when the request is accepted. If a transfer fails, they are returned to your balance. See [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds).
 
-> [!WARNING] Coming Soon
-> Earnings and payouts are not available yet. The Earnings tab in the Studio says Coming Soon and has no payout button. We will update this page when that changes.
+> [!NOTE] Minimum Threshold
+> Requests below 1,000 available Stars are blocked. Keep earning until your available (post-hold) balance crosses 1,000 Stars.
+
+## Related
+
+- [Earning Stars](/docs/mini-apps/monetization/earning-stars)
+- [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests)
+- [Payout Statuses And Refunds](/docs/mini-apps/monetization/payout-statuses-and-refunds)
