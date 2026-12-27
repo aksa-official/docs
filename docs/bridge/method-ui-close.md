@@ -87,7 +87,7 @@ AksaMini.close();
 ## Notes
 
 > [!CHECKPOINT] Save Before Closing
-> Flush any pending writes with [storage.set](/docs/mini-apps/bridge/storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
+> Flush any pending writes with [storage.set](/docs/mini-apps/bridge/method-storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
 
 - Calling `ui.close` outside Aksa is a no-op with `AksaMini.close()`, or rejects with `code: "no_host"` when using `window.aksa.request` directly.
 
