@@ -3,11 +3,11 @@ title: storage.remove
 tab: bridge
 group: Data Methods
 order: 27
-pitch: Deletes one key from your app's own storage.
+pitch: Deletes one value from your app's own storage on the phone.
 generated: true
 ---
 
-Removes a key. Removing a key that does not exist is not an error.
+`storage.remove` deletes a single key from your app's isolated on-device store. Removing a key that does not exist succeeds cleanly and is safe to call repeatedly.
 
 | Property | Value |
 |---|---|
@@ -19,28 +19,43 @@ Removes a key. Removing a key that does not exist is not an error.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `key` | string | Yes | A key is 1 to 128 characters: letters, digits and `. _ : -`. |
+| `key` | string | Yes | 1 to 128 characters using letters, digits, and `. _ : -`. |
 
 ## Result
 
 | Field | Type | Description |
 |---|---|---|
-| `ok` | boolean | `true` when the key is gone. |
+| `ok` | boolean | `true` when the key is removed (or was already absent). |
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | A parameter is missing, has the wrong type or is over its limit. |
-| `4200` | Storage cannot be written: there is no signed-in account, or the device store failed. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `-32602` | A parameter is missing, has the wrong type, or exceeds its limit. | Validate `key` format before calling. |
+| `4200` | Storage cannot be written (no signed-in account or device store error). | Keep UI usable and retry later. |
+| `4290` | More than 30 requests in 10 seconds. | Avoid deleting many keys in a tight loop. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-await window.aksa.request({ method: "storage.remove", params: { key: "draft" } });
+await window.aksa.request({
+  method: "storage.remove",
+  params: { key: "draft" },
+});
+```
+
+### Raw JSON-RPC Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "result": {
+    "ok": true
+  }
+}
 ```
 
 ### With AksaMini
@@ -50,6 +65,15 @@ If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its
 ```js
 await AksaMini.store.remove("draft");
 ```
+
+> [!NOTE] Idempotent Cleanup
+> Calling `storage.remove` on an unset key returns `{ ok: true }`. Use it freely when resetting drafts or pruning old records to free up quota for [storage.set](/docs/mini-apps/bridge/method-storage-set).
+
+## Related
+
+- [storage.get](/docs/mini-apps/bridge/method-storage-get)
+- [storage.set](/docs/mini-apps/bridge/method-storage-set)
+- [Storage And Context](/docs/mini-apps/bridge/storage-and-context)
 
 ## Used By
 
