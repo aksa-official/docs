@@ -6,7 +6,7 @@ order: 61
 pitch: Complete reference for all 5 native Aksa MCP resources and 4 guided prompts.
 ---
 
-Aksa MCP advertises `capabilities: { tools: {}, resources: {}, prompts: {} }` so AI agents can read live documentation and follow structured workflows automatically.
+Aksa MCP advertises `capabilities: { tools: {}, resources: {}, prompts: {} }` on `POST https://aksaspace.com/api/mcp`. AI agents can read live documentation directly via `resources/read` and launch guided multi-step workflows via `prompts/get` without hard-coding rules or templates.
 
 ## Native MCP Resources (5)
 
@@ -20,7 +20,7 @@ Read resources with `resources/list` and `resources/read`. All return `mimeType:
 | `aksa://docs/mcp-quickstart` | Aksa MCP Agent Quickstart | Aksa MCP workflow, authentication, confirmation, notification tiers, and tool reference. |
 | `aksa://docs/action-templates` | Aksa Action Templates | Bundled Action templates and proof-type taxonomy. Read before `create_action` to benchmark proof type, cadence, and structure. |
 
-### Example `resources/read`
+### Example `resources/read` Request And Response
 
 ```json
 {
@@ -32,6 +32,25 @@ Read resources with `resources/list` and `resources/read`. All return `mimeType:
   }
 }
 ```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "contents": [
+      {
+        "uri": "aksa://docs/mini-apps/starter-template",
+        "mimeType": "text/markdown",
+        "text": "# Aksa Mini App Starter Template\n..."
+      }
+    ]
+  }
+}
+```
+
+> [!CHECKPOINT] Always Read Scopes Before Uploading
+> Have your agent read `aksa://docs/mini-apps/bridge-scopes` before calling `create_mini_app` or `upload_mini_app_bundle` so it requests only allowed v1 scopes.
 
 ## Native MCP Prompts (4)
 
@@ -61,3 +80,9 @@ Invoke prompts with `prompts/list` and `prompts/get`.
   }
 }
 ```
+
+## Related
+
+- [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools)
+- [Agent Security](/docs/mini-apps/reference/agents-security)
