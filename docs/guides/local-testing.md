@@ -8,6 +8,12 @@ pitch: Verify your app with your AI agent, check_mini_app_live, Test On Device, 
 
 You can verify your mini app locally before submitting — either through your connected AI agent, in a regular browser using standalone fallbacks, or directly on your phone via **Test On Device** once live.
 
+| Testing Mode | Best For | Requires Live Listing? |
+| --- | --- | --- |
+| AI agent check (`check_mini_app_live`) | Validating manifest, scopes, bundle size, and serving health | No |
+| Standalone browser preview (`aksa-mini.js`) | Checking layout at 390 px, themes, and local state transitions | No |
+| Test On Device (QR) | Real touch ergonomics, native consent sheets, and mobile WebView | Yes |
+
 ## 1. Check With Your AI Agent First
 
 You do not need command-line tools to validate a bundle:
