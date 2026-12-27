@@ -54,9 +54,13 @@ const res = await window.aksa.request({
 
 ```json
 {
-  "results": {
-    "actions.checkin": "granted",
-    "calendar.write": "unavailable"
+  "jsonrpc": "2.0",
+  "id": "perm-1",
+  "result": {
+    "results": {
+      "actions.checkin": "granted",
+      "calendar.write": "unavailable"
+    }
   }
 }
 ```
@@ -75,9 +79,11 @@ Calling a protected method whose scope is missing or not granted returns a JSON-
 
 ```json
 {
+  "jsonrpc": "2.0",
+  "id": "perm-1",
   "error": {
     "code": 4001,
-    "message": "Permission denied for scope actions.checkin"
+    "message": "The person did not allow this"
   }
 }
 ```
