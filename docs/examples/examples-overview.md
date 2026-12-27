@@ -8,6 +8,11 @@ pitch: Categorized, copy-paste Mini App Blueprints and executable Aksa MCP JSON-
 
 Pick a **Mini App Blueprint** for a complete single-file `index.html` + `manifest.json` that passes submission checks, or an **Agent Recipe** for ready-to-run JSON-RPC calls against `POST https://aksaspace.com/api/mcp`.
 
+> [!TIP] Start With What You Are Building
+> - **Building an interactive page** that runs inside Aksa? Start with a [Mini App Blueprint](#mini-app-blueprints).
+> - **Automating Actions or proofs** from an AI agent? Start with an [Agent Recipe](#agent-recipes-mcp-json-rpc).
+> - **Want the full ship loop** from draft to review? Open [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end).
+
 ## Mini App Blueprints
 
 Every blueprint uses `window.aksa.request`, declares only open developer scopes (`actions.checkin`, `calendar.write`), sets `data.network: "none"`, and passes `checkMiniAppSubmission`.
