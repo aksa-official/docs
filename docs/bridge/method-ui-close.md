@@ -40,6 +40,18 @@ See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how 
 await window.aksa.request({ method: "ui.close" });
 ```
 
+### JSON-RPC Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "result": {
+    "ok": true
+  }
+}
+```
+
 ### With AksaMini
 
 If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its wrapper:
@@ -50,7 +62,10 @@ AksaMini.close();
 
 ## Notes
 
-- Save anything you need first. The page can be torn down right after the call.
+> [!CHECKPOINT] Save Before Closing
+> Flush any pending writes with [storage.set](/docs/mini-apps/bridge/storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
+
+- Calling `ui.close` outside Aksa is a no-op with `AksaMini.close()`, or rejects with `code: "no_host"` when using `window.aksa.request` directly.
 
 ## Used By
 
