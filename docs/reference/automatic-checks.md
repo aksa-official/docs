@@ -6,7 +6,22 @@ order: 2
 pitch: Every error and warning the submit checks can raise, and how to fix it.
 ---
 
-The checks run automatically in **App Checker**, during **Submit App**, and again on the server. A version with any error is not submitted. Warnings are shown to the reviewer.
+Every Mini App bundle passes through automated validation in **App Checker**, during **Submit App**, and again on the server. Any **error** blocks submission immediately; **warnings** allow submission but are surfaced to human reviewers.
+
+> [!NOTE] Run Checks Before Submitting
+> Use the `check_mini_app` MCP tool or **App Checker** in Developer Studio to catch manifest and CSP issues locally before creating a submission version. See [Local Testing](/docs/mini-apps/guides/local-testing).
+
+```json
+{
+  "ok": false,
+  "errors": [
+    "Scope \"location.foreground\" is not open yet"
+  ],
+  "warnings": [
+    "The page uses localStorage directly; use the bridge storage methods instead."
+  ]
+}
+```
 
 ## Errors
 
