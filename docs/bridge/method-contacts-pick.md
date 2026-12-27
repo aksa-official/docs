@@ -57,6 +57,17 @@ async function pickContact() {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "contacts.pick",
+  "params": {}
+}
+```
+
 ### Error Envelope Today
 
 ```json
