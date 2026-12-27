@@ -7,6 +7,8 @@ pitch: A pomodoro timer (15, 25 or 50 minutes plus a break) that counts focused 
 generated: true
 ---
 
+Focus Timer is a Pomodoro-style session timer (15, 25, or 50 minutes plus a break) that tracks focused minutes and daily sessions inside a single self-contained `index.html`.
+
 | Property | Value |
 |---|---|
 | Id | `focus-timer` |
@@ -18,19 +20,43 @@ generated: true
 
 ## What It Teaches
 
-A timer that counts a day's focus and levels up by days.
+- Building a countdown timer that records completed focus minutes for the current day.
+- Advancing a repeatable daily Loop only after a full focus session completes.
+- Submitting a check-in via [`actions.checkIn`](/docs/mini-apps/bridge/actions-checkin) when the user reaches their session goal.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app uses the shared `AksaMini.loop` helper with `oncePerDay: true` so a round advances once per completed day. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, names: ["Spark", "Kindle", "Ember", "Flame", "Glow", "Beacon", "Lighthouse", "Sunrise"], seed: loopSeed });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  names: ["Spark", "Kindle", "Ember", "Flame", "Glow", "Beacon", "Lighthouse", "Sunrise"],
+  seed: loopSeed
+});
+```
+
+## Example Manifest
+
+```json
+{
+  "id": "focus-timer",
+  "name": "Focus Timer",
+  "version": "1.1.0",
+  "ageRating": 4,
+  "category": "productivity",
+  "scopes": ["actions.checkin"],
+  "data": { "network": "none" }
+}
 ```
 
 ## The Action It Is Built For
 
-The app is made for an Action like “focus for 25 minutes” in a Room named “Deep work”, with a minimum of 25 minutes on the page.
+This app pairs with an Action such as **"focus for 25 minutes"** in a Room named **"Deep work"**, with a minimum duration of 25 minutes on the page.
+
+> [!NOTE] Standalone Preview
+> When opened in a regular browser outside Aksa, `AksaMini.mode()` returns `"standalone"` and completed sessions persist in browser `localStorage` so you can test the full timer loop locally.
 
 ## Bridge Methods It Declares
 
