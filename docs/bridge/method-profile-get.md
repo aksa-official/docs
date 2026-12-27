@@ -91,11 +91,20 @@ try {
 }
 ```
 
+> [!TIP] Design A Name-Optional UI
+> Build your greeting and empty states so they look finished without a name, username, or photo. That keeps your app ready for both denied consent (`4001`) and the current reserved state (`4200`).
+
 ## Notes
 
 - The first call opens a consent sheet. A denial is remembered and reported as `4001`.
 - Granting `profile.basic` also allows [context.get](/docs/mini-apps/bridge/method-context-get) to return your per-app `userId`.
 - Requires a verified developer account. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) and [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data).
+
+## See Also
+
+- [context.get](/docs/mini-apps/bridge/method-context-get) — Launch context and per-app `userId`.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling personal data.
 
 ## Used By
 
