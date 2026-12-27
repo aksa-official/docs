@@ -39,6 +39,19 @@ Every rejected bridge call uses the standard JSON-RPC 2.0 error envelope. When u
 }
 ```
 
+### JSON-RPC Error Envelope (`4200` Unavailable)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "error": {
+    "code": 4200,
+    "message": "Not available on this phone"
+  }
+}
+```
+
 ```js
 try {
   await window.aksa.request({
@@ -90,4 +103,4 @@ The submit endpoint responds with HTTP `422`, `ok: false`, a `checks.errors` lis
 - **`4290` is per app.** The limit is 30 requests per 10 seconds. Batch state updates instead of looping.
 - **`ok: false` is a resolved result, not an error.** Methods like `storage.set` report a full quota this way. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
 
-See also [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) and [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting).
+See also [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully), [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), and [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting).
