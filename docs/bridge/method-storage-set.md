@@ -51,9 +51,7 @@ if (!res.ok) {
 }
 ```
 
-### Raw JSON-RPC Request & Responses
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -67,7 +65,7 @@ Request:
 }
 ```
 
-Success:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -88,6 +86,19 @@ Quota exceeded (normal result, not an error envelope):
   "result": {
     "ok": false,
     "reason": "quota"
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "error": {
+    "code": 4200,
+    "message": "Storage is unavailable right now"
   }
 }
 ```
