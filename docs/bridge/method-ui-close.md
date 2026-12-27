@@ -7,7 +7,7 @@ pitch: Closes your app and returns to Aksa.
 generated: true
 ---
 
-Asks the host to close the app screen.
+`ui.close` asks the Aksa host to close your mini app and return the user to the screen they came from (their Action, Room, or catalog). Use it when a short flow—like submitting a daily check-in or completing a form—finishes cleanly.
 
 | Property | Value |
 |---|---|
@@ -27,10 +27,10 @@ None. Send no `params`, or an empty object.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4200` | The phone could not do it right now. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `4200` | The phone could not do it right now. | Show an inline notice asking the user to tap the native Back/Close button. |
+| `4290` | More than 30 requests in 10 seconds. | Guard your close button against repeated taps while closing. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -40,7 +40,20 @@ See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how 
 await window.aksa.request({ method: "ui.close" });
 ```
 
-### JSON-RPC Envelope
+### Raw JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "ui.close",
+  "params": {}
+}
+```
+
+Response:
 
 ```json
 {
