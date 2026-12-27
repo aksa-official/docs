@@ -38,6 +38,23 @@ curl -sS https://aksaspace.com/api/mcp \
   }'
 ```
 
+A valid key returns HTTP `200` with a JSON-RPC result envelope:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"uid\":\"usr_9k2mPq7\",\"username\":\"alya\",\"displayName\":\"Alya Rahman\"}"
+      }
+    ]
+  }
+}
+```
+
 For raw machine-readable docs outside MCP, use:
 
 - Index: `/docs/mini-apps/llms.txt`
