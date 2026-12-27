@@ -22,9 +22,11 @@ Read [Error Codes](/docs/mini-apps/reference/error-codes) first if you have not.
 
 ```json
 {
+  "jsonrpc": "2.0",
+  "id": "checkin-1",
   "error": {
     "code": 4001,
-    "message": "Permission denied for scope actions.checkin"
+    "message": "The person did not allow this"
   }
 }
 ```
@@ -161,6 +163,9 @@ Failures are easy to skip because they are hard to cause. Cause them:
 - In the [simulator](/docs/mini-apps/guides/local-testing), watch what each call returns and check that every button leaves a message on the page.
 - On a phone, tap Save and Check In many times in a row to reach the rate limit (30 requests in 10 seconds) and check that the message is calm. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
 
+> [!TIP] Test The `no_host` Path In A Normal Browser
+> Open `index.html` directly in a desktop browser where `window.aksa` is undefined. Every button should show a calm fallback message instead of throwing an unhandled Promise rejection.
+
 ## Next Steps
 
-Build the habit side with [Build A Daily Content App](/docs/mini-apps/guides/build-a-daily-content-app), and read [Production Readiness](/docs/mini-apps/guides/production-readiness) before you submit.
+Build the habit side with [Build A Daily Content App](/docs/mini-apps/guides/build-a-daily-content-app), review persistence limits in [Storage And Context](/docs/mini-apps/bridge/storage-and-context), and read [Production Readiness](/docs/mini-apps/guides/production-readiness) before you submit.
