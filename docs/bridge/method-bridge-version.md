@@ -7,7 +7,10 @@ pitch: Asks the host which bridge version it speaks.
 generated: true
 ---
 
-Returns the bridge version of the host. Use it to feature-check before you rely on a newer method.
+Returns the bridge protocol version supported by the host app. Use it to feature-check before relying on newer bridge methods or optional capabilities.
+
+> [!NOTE] Open Method
+> `bridge.version` requires no manifest scope and triggers no consent sheet. You can call it immediately when your page loads.
 
 | Property | Value |
 |---|---|
@@ -17,32 +20,68 @@ Returns the bridge version of the host. Use it to feature-check before you rely 
 
 ## Parameters
 
-None. Send no `params`, or an empty object.
+None. Send no `params`, or an empty object (`{}`).
 
 ## Result
 
 | Field | Type | Description |
 |---|---|---|
-| `v` | number | The bridge version. It is `1` today. |
+| `v` | number | The bridge protocol version spoken by the host (`1` today). |
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `-32601` | Method not found | Treat the host as older than v1 and show a fallback experience. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Cache the version once per session. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-const { v } = await window.aksa.request({ method: "bridge.version" });
-if (v < 1) showFallback();
+async function getBridgeVersion() {
+  try {
+    const { v } = await window.aksa.request({ method: "bridge.version" });
+    return v;
+  } catch (err) {
+    if (err.code === -32601) return 0;
+    throw err;
+  }
+}
+
+const version = await getBridgeVersion();
+if (version < 1) showFallback();
+```
+
+### JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "bridge.version",
+  "params": {}
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": { "v": 1 }
+}
 ```
 
 ## Notes
 
-- Every method also fails with `-32601` on a host that does not know it, so you can feature-check by calling the method and handling that error.
+- Call `bridge.version` once at startup and cache the result instead of polling it before every request.
+- Every method also fails with `-32601` on a host that does not recognize it, so you can combine version checks with graceful error handling.
+- Pair this with [context.get](/docs/mini-apps/bridge/context-get) when your app needs both host capability info and launch context.
 
 ## Used By
 
