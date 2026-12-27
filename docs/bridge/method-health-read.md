@@ -7,51 +7,74 @@ pitch: Reads steps and activity (read only).
 generated: true
 ---
 
-Reads steps and activity from Apple Health or Health Connect, read only.
+Reads steps and activity data from Apple Health or Health Connect in read-only mode.
 
 > [!WARNING] Not Open Yet
-> The `health.read` scope is not open to developer apps yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. A submission that declares it is rejected, and the phone refuses the method for developer apps with error `4200`. Opening soon.
+> The `health.read` scope is not open to developer apps yet. Sensitive permissions are rolled out step by step; today apps can use check-in and calendar scopes. Submissions declaring `health.read` are rejected, and calls from developer apps return error `4200`.
 
 | Property | Value |
 |---|---|
 | Scope | `health.read` |
-| Who can use it | Not open yet (opening soon) |
+| Who can use it | Verified developers (when open) |
 | Status | Not open yet: answers `4200` for developer apps |
 
 ## Parameters
 
-Not defined yet. The parameters are set when the method ships.
+Parameters are finalized when the `health.read` scope opens to developer apps.
 
 ## Result
 
-Not defined yet. The result is set when the method ships.
+The response shape is finalized when the `health.read` scope opens to developer apps.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | Always for developer apps today: the scope is not open yet. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `4001` | Consent denied | The user declined health data access now or earlier. Offer manual step or activity entry. |
+| `4200` | Not available | Returned for all developer apps today while `health.read` is closed. Fall back to manual logging. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Wait before retrying. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-// Reserved: this answers 4200 today. Handle it so your app works either way.
-try {
-  await window.aksa.request({ method: "health.read" });
-} catch (e) {
-  if (e.code === 4200) useFallback();
+async function readDailySteps() {
+  try {
+    return await window.aksa.request({ method: "health.read" });
+  } catch (err) {
+    if (err.code === 4200) {
+      // Scope is not open yet; let the user enter today's steps manually.
+      showManualStepEntry();
+      return null;
+    }
+    if (err.code === 4001) {
+      showNotice("Health permission was declined.");
+      return null;
+    }
+    throw err;
+  }
+}
+```
+
+### Error Envelope Today
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "error": {
+    "code": 4200,
+    "message": "Scope health.read is not open to developer apps"
+  }
 }
 ```
 
 ## Notes
 
-- You can declare the scope in your manifest, and it is reviewed like any other. Do not make a feature depend on this method while it is reserved (`4200`); check [bridge.version](/docs/mini-apps/bridge/bridge-version) and handle `4200` gracefully.
-- When it ships, the first call opens a consent sheet and the person can revoke it in Settings > Connected Apps.
-- It needs a verified developer.
+- Do not declare `health.read` in your submission manifest while the scope is closed, or review will reject the build.
+- When `health.read` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
+- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
 
 ## Used By
 
