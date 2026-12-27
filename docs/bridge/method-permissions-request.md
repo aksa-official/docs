@@ -32,10 +32,10 @@ generated: true
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | A parameter is missing, has the wrong type or is over its limit. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `-32602` | A parameter is missing, has the wrong type, or exceeds its limit. | Send 1 to 10 distinct, known scope strings. |
+| `4290` | More than 30 requests in 10 seconds. | Request declared scopes once during setup, not in a loop. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -49,13 +49,17 @@ const { results } = await window.aksa.request({
 if (results["calendar.write"] !== "granted") hideCalendarFeatures();
 ```
 
-### Example Response
+### Raw JSON-RPC Response
 
 ```json
 {
-  "results": {
-    "actions.checkin": "granted",
-    "calendar.write": "denied"
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "results": {
+      "actions.checkin": "granted",
+      "calendar.write": "denied"
+    }
   }
 }
 ```
