@@ -107,10 +107,19 @@ if (ctx.actionId) {
 > [!CHECKPOINT] Guard Optional Fields
 > Always check `if (ctx.actionId)` before calling [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin). Treat `userId: null` as the normal case while `profile.basic` is closed.
 
+> [!TIP] Cache Startup Context Once
+> Call `context.get` once when your app boots and keep the result in memory. Re-calling it on every screen change or button tap wastes your rate limit and can trigger `4290`.
+
 ## Notes
 
 - `userId` is the pseudonym, so it leaves the phone only after consent. Without `profile.basic` it is always `null`, and that is not an error. `profile.basic` is not open to developer apps yet.
 - The `userId` differs for every app. It means nothing anywhere else. See [User Identity And Email](/docs/mini-apps/reference/user-identity-and-email).
+
+## See Also
+
+- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in using `ctx.actionId`.
+- [profile.get](/docs/mini-apps/bridge/method-profile-get) — Reserved scope that will unlock `userId`.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes and retry guidance.
 
 ## Used By
 
