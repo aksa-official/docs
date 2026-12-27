@@ -105,6 +105,9 @@ Withheld because developer verification is inactive:
 }
 ```
 
+> [!TIP] Keep Email Optional
+> Always let people use your core experience without sharing an email address. While `profile.email` returns `4200`, hide the email prompt entirely rather than showing an error banner.
+
 ## Notes
 
 - Every grant and revocation is recorded on the server, visible in your Studio dashboard, and revocable by the user in Settings.
