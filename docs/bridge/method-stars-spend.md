@@ -102,11 +102,20 @@ Cancelled or ineligible (signed-out visitor, minor account, or Stars disabled):
 > - Confirm your app sends no `params` to `stars.spend`.
 > - Handle both `{ "ok": false }` and error code `4200` gracefully without interrupting the user.
 
+> [!TIP] Disable The Button While In Flight
+> Disable your Star gift button as soon as the user taps it and re-enable it in `finally`. That prevents accidental double-opens of the wallet sheet and avoids hitting `4290`.
+
 ## Notes
 
 - It takes no parameters. A page can never set an amount, an item or a recipient, so any parameter is refused with `-32602`.
 - For signed-out visitors, minor accounts, or builds where Stars spending is switched off, the host returns `ok: false` or `4200`. Keep the app useful without it.
 - See [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app).
+
+## See Also
+
+- [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app) — Product rules for optional Star gifts.
+- [Earning Stars](/docs/mini-apps/monetization/earning-stars) — How creators receive Stars from mini apps.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full bridge error code reference.
 
 ## Used By
 
