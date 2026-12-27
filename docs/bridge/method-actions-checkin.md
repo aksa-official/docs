@@ -7,13 +7,16 @@ pitch: Reports a finished activity to the Action or Room your app was opened fro
 generated: true
 ---
 
-Posts a check-in to the Action's Room, with an optional score, summary and proof data. This is how a mini app completes the habit it belongs to.
+`actions.checkIn` posts a completion event to the Action's Room, with an optional score, summary, and structured `proofData` payload. Use it whenever a user finishes a habit or daily challenge inside your mini app.
 
 | Property | Value |
 |---|---|
 | Scope | `actions.checkin` |
 | Who can use it | Any developer |
 | Status | Available |
+
+> [!NOTE] Room Binding
+> A mini app cannot choose which Room receives a check-in. The host binds the call to the Room the app was opened from and silently ignores any `roomId` parameter you pass.
 
 ## Parameters
 
@@ -53,9 +56,41 @@ See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how 
 const ctx = await window.aksa.request({ method: "context.get" });
 const r = await window.aksa.request({
   method: "actions.checkIn",
-  params: { actionId: ctx.actionId, score: 12, summary: "Finished the daily puzzle" },
+  params: {
+    actionId: ctx.actionId,
+    score: 12,
+    summary: "Finished the daily puzzle",
+    proofData: { streakDays: 5, durationSec: 94 },
+  },
 });
 if (!r.ok) toast("Could not check in");
+```
+
+### Example Response
+
+```json
+{
+  "ok": true,
+  "messageId": "msg_01j8x2k9p4",
+  "roomId": "room_daily_puzzle",
+  "score": 12,
+  "summary": "Finished the daily puzzle"
+}
+```
+
+### JSON-RPC Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "actions.checkIn",
+  "params": {
+    "actionId": "act_daily_puzzle",
+    "score": 12,
+    "summary": "Finished the daily puzzle"
+  }
+}
 ```
 
 ### With AksaMini
