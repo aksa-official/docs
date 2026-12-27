@@ -6,6 +6,8 @@ order: 8
 pitch: Fix Mini App issues quickly with your AI agent, check_mini_app_live, and Error Codes.
 ---
 
+If your mini app looks fine in a browser but behaves strangely inside Aksa, it is almost always a security policy, storage, or missing-permission rule. Start by asking your AI agent to inspect your live app—or jump straight to the symptom tables below.
+
 ## Ask Your AI Agent To Diagnose (No Coding Needed)
 
 Connect your agent in **Aksa mobile app -> Settings -> Connect Your Agent** and describe what looks wrong. Your agent can:
@@ -13,6 +15,23 @@ Connect your agent in **Aksa mobile app -> Settings -> Connect Your Agent** and 
 - Call `get_mini_app({ appId, includeBundle: true })` to read your current code, version history, and reviewer notes.
 - Call `check_mini_app_live({ appId })` to inspect live readiness, registry visibility, and serving health.
 - Upload a fixed version with `upload_mini_app_bundle` and report the exact `checks.errors` or `checks.warnings`.
+
+### Example: `check_mini_app_live` Response
+
+```json
+{
+  "appId": "daily-water-log",
+  "status": "live",
+  "liveVersion": "1.2.0",
+  "ageRating": 0,
+  "publicCatalog": false,
+  "universalLink": "https://aksaspace.com/app/daily-water-log",
+  "checks": {
+    "errors": [],
+    "warnings": ["publicCatalog is false; app is hidden from /apps"]
+  }
+}
+```
 
 Start with the symptom tables below if you want to diagnose a problem directly. For every Bridge error code, see [Error Codes](/docs/mini-apps/reference/error-codes).
 
