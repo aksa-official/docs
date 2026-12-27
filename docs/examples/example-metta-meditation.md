@@ -7,6 +7,8 @@ pitch: Buddhist mindfulness meditation timer, loving-kindness (Metta Bhavana) co
 generated: true
 ---
 
+Metta Meditation combines a calm sitting timer with a guided loving-kindness (Metta Bhavana) contemplation sequence and chanting counter. It rotates cleanly across six contemplation targets—each with five wording variations—so daily sittings stay fresh without external content fetches.
+
 | Property | Value |
 |---|---|
 | Id | `metta-meditation` |
@@ -18,15 +20,31 @@ generated: true
 
 ## What It Teaches
 
-A sitting with a rotating focus: six targets, five wordings each.
+- **Rotating contemplation prompts:** Cycle across 6 targets × 5 wordings (30 unique prompts) per sitting.
+- **Calm, distraction-free timing:** Keep the timer readable in both light and dark themes.
+- **Manual fallback:** Allow a user to complete a sitting even when launched standalone outside an Action.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with these options. A round advances only when a sitting is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
 AksaMini.loop(KEY, { unit: "Sitting", seed: legacyDays });
 ```
+
+### Rotating Target Sequence
+
+| Stage | Target | Example Focus |
+| --- | --- | --- |
+| 1 | Self | Wish peace and ease for yourself |
+| 2 | Dear friend | Hold a loved one in mind |
+| 3 | Neutral person | Extend kindness to someone you pass daily |
+| 4 | Difficult person | Soften tension with steady goodwill |
+| 5 | Community | Include neighbors and coworkers |
+| 6 | All beings | Widen awareness without boundary |
+
+> [!NOTE] Standalone Mode
+> When `context.get` returns no `actionId`, hide the check-in button and show the completed sitting summary locally.
 
 ## The Action It Is Built For
 
