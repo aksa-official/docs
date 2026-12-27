@@ -7,6 +7,8 @@ pitch: Today's steps against a daily target. Inside Aksa it reads steps from App
 generated: true
 ---
 
+Daily Steps tracks today's step count against a daily goal. Inside Aksa it reads steps from Apple Health or Health Connect (read-only); when health access is unavailable or denied, it gracefully falls back to manual entry.
+
 | Property | Value |
 |---|---|
 | Id | `daily-steps` |
@@ -16,21 +18,45 @@ generated: true
 | Scopes | `actions.checkin`, `health.read` (Aksa app only, not open to developer apps yet) |
 | Network | None |
 
+> [!WARNING] Restricted Scope
+> `health.read` is currently reserved for first-party Aksa apps and is rejected with `scope_not_open` for third-party developer submissions. Always build a manual-input fallback when prototyping health trackers.
+
 ## What It Teaches
 
-A target app that reads health data when the host offers it and accepts typed input elsewhere.
+- Requesting optional health data with [`health.read`](/docs/mini-apps/bridge/health-read) and handling `4200` (unavailable) or `4001` (denied) without blocking the user.
+- Comparing today's progress against a configurable daily target.
+- Recording daily completion with a repeatable Loop and [`actions.checkIn`](/docs/mini-apps/bridge/actions-checkin).
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app uses the shared `AksaMini.loop` helper with `oncePerDay: true` so a round advances once per completed day. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, names: ["Step", "Stride", "Pace", "Trail", "Path", "Ridge", "Summit", "Horizon"], seed: loopSeed });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  names: ["Step", "Stride", "Pace", "Trail", "Path", "Ridge", "Summit", "Horizon"],
+  seed: loopSeed
+});
+```
+
+## Example Bridge Call With Fallback
+
+```js
+async function loadTodaySteps() {
+  try {
+    const res = await window.aksa.request("health.read", { metric: "steps", range: "today" });
+    return { steps: res.value, source: "health" };
+  } catch (err) {
+    // 4001 (denied), 4200 (unavailable), or no_host -> let the user type steps manually
+    return { steps: 0, source: "manual" };
+  }
+}
 ```
 
 ## The Action It Is Built For
 
-The app is made for an Action like “walk 8,000 steps” in a Room named “Daily steps”, with a minimum of 1 minute on the page.
+This app pairs with an Action such as **"walk 8,000 steps"** in a Room named **"Daily steps"**, with a minimum duration of 1 minute on the page.
 
 ## Bridge Methods It Declares
 
