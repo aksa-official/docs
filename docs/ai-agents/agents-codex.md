@@ -97,3 +97,12 @@ curl -sS https://aksaspace.com/api/mcp \
 ```
 
 For all 31 tools, 24 Aksa proof types, curated `/a/<CODE>` shortlinks, and schemas, see [MCP Tools](/docs/mini-apps/reference/mcp-tools).
+
+> [!CHECKPOINT] Confirm A `200 OK` From `get_me`
+> Before running write tools like `create_mini_app` or `upload_mini_app_bundle`, verify that step 3 returns your expected Aksa user object and not a `401` error.
+
+## Related
+
+- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts)
+- [Agent Security](/docs/mini-apps/reference/agents-security)
