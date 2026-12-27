@@ -7,7 +7,7 @@ pitch: Reads whether notifications are on.
 generated: true
 ---
 
-`notifications.status` reports whether the signed-in user has enabled notifications for your mini app. This scope is currently reserved and returns `4200` until it opens to verified developers.
+Checks whether the signed-in user currently has notifications turned on for your mini app so you can keep your settings screen accurate. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
 > The `notifications` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `notifications` are rejected, and calls on device return error `4200`.
@@ -28,11 +28,11 @@ Not yet finalized. Result fields will be published when the method ships.
 
 ## Errors
 
-| Code | When | Recommended action |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `4001` | The person denied consent, now or earlier. | Treat notifications as disabled. |
-| `4200` | Scope is not open for developer apps today. | Catch `4200` and hide notification toggles. |
-| `4290` | More than 30 requests in 10 seconds. | Check status once on app launch. |
+| `4001` | Consent denied | The user declined now or earlier. Treat notifications as disabled. |
+| `4200` | Scope not open | `notifications` is not open to developer apps yet. Catch `4200` and hide notification toggles. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Check status once on app launch. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -49,9 +49,7 @@ try {
 }
 ```
 
-### Raw JSON-RPC Request & Error (current behavior)
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -62,7 +60,7 @@ Request:
 }
 ```
 
-Error:
+### JSON-RPC Error Envelope
 
 ```json
 {
