@@ -1,0 +1,239 @@
+{
+  "name": "Aksa Developer Docs",
+  "origin": "https://aksaspace.com",
+  "repo": "https://github.com/aksa-official/docs",
+  "mcpEndpoint": "https://aksaspace.com/api/mcp",
+  "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "label": "Developer Studio",
+          "href": "https://aksaspace.com/developers/apps"
+        },
+        {
+          "label": "API & SDK Reference",
+          "href": "https://aksaspace.com/docs/mini-apps/reference/reference-overview"
+        },
+        {
+          "label": "GitHub Docs",
+          "href": "https://github.com/aksa-official/docs"
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "id": "guides",
+        "title": "Guides"
+      },
+      {
+        "id": "bridge",
+        "title": "Bridge SDK"
+      },
+      {
+        "id": "reference",
+        "title": "Reference"
+      },
+      {
+        "id": "examples",
+        "title": "Examples"
+      },
+      {
+        "id": "monetization",
+        "title": "Monetization"
+      },
+      {
+        "id": "policies",
+        "title": "Policies"
+      }
+    ]
+  },
+  "homeGroups": [
+    {
+      "title": "Welcome",
+      "items": [
+        {
+          "title": "Introduction",
+          "href": "/docs/mini-apps"
+        }
+      ]
+    },
+    {
+      "title": "Start Building",
+      "items": [
+        {
+          "tab": "guides",
+          "slug": "what-is-a-mini-app"
+        },
+        {
+          "tab": "guides",
+          "slug": "build-your-first-app"
+        },
+        {
+          "tab": "examples",
+          "slug": "examples-overview"
+        }
+      ]
+    },
+    {
+      "title": "AI Agents & MCP",
+      "items": [
+        {
+          "tab": "guides",
+          "slug": "ai-agents-overview"
+        },
+        {
+          "tab": "guides",
+          "slug": "authentication"
+        },
+        {
+          "tab": "guides",
+          "slug": "codex-and-other-clients"
+        },
+        {
+          "tab": "reference",
+          "slug": "mcp-tools"
+        }
+      ]
+    },
+    {
+      "title": "Platform & Bridge",
+      "items": [
+        {
+          "tab": "bridge",
+          "slug": "bridge-methods"
+        },
+        {
+          "tab": "bridge",
+          "slug": "actions-and-check-in"
+        },
+        {
+          "tab": "bridge",
+          "slug": "permissions-and-scopes"
+        },
+        {
+          "tab": "guides",
+          "slug": "developer-studio"
+        }
+      ]
+    },
+    {
+      "title": "Growth & Monetization",
+      "items": [
+        {
+          "tab": "guides",
+          "slug": "listing-your-app"
+        },
+        {
+          "tab": "guides",
+          "slug": "review-and-publishing"
+        },
+        {
+          "tab": "monetization",
+          "slug": "earning-stars"
+        }
+      ]
+    },
+    {
+      "title": "Policies And Agreements",
+      "items": [
+        {
+          "tab": "policies",
+          "slug": "developer-policy"
+        },
+        {
+          "tab": "policies",
+          "slug": "developer-terms"
+        },
+        {
+          "tab": "policies",
+          "slug": "privacy-and-personal-data"
+        }
+      ]
+    }
+  ],
+  "files": [
+    "docs/ai-agents/agents-authentication.md",
+    "docs/ai-agents/agents-chatgpt.md",
+    "docs/ai-agents/agents-claude.md",
+    "docs/ai-agents/agents-codex.md",
+    "docs/ai-agents/agents-cursor.md",
+    "docs/ai-agents/agents-grok-bot.md",
+    "docs/ai-agents/agents-instinct.md",
+    "docs/ai-agents/ai-agents-overview.md",
+    "docs/bridge/actions-and-check-in.md",
+    "docs/bridge/aksa-mini-js.md",
+    "docs/bridge/bridge-overview.md",
+    "docs/bridge/method-actions-checkin.md",
+    "docs/bridge/method-bridge-version.md",
+    "docs/bridge/method-calendar-addevent.md",
+    "docs/bridge/method-camera-takephoto.md",
+    "docs/bridge/method-clipboard-write.md",
+    "docs/bridge/method-contacts-pick.md",
+    "docs/bridge/method-context-get.md",
+    "docs/bridge/method-health-read.md",
+    "docs/bridge/method-identity-claim.md",
+    "docs/bridge/method-location-getcurrent.md",
+    "docs/bridge/method-notifications-status.md",
+    "docs/bridge/method-notifications-subscribe.md",
+    "docs/bridge/method-permissions-request.md",
+    "docs/bridge/method-photos-pick.md",
+    "docs/bridge/method-profile-get.md",
+    "docs/bridge/method-profile-getemail.md",
+    "docs/bridge/method-report-open.md",
+    "docs/bridge/method-share-open.md",
+    "docs/bridge/method-stars-spend.md",
+    "docs/bridge/method-storage-get.md",
+    "docs/bridge/method-storage-remove.md",
+    "docs/bridge/method-storage-set.md",
+    "docs/bridge/method-ui-close.md",
+    "docs/bridge/permissions-and-scopes.md",
+    "docs/bridge/storage-and-context.md",
+    "docs/examples/example-bible-daily.md",
+    "docs/examples/example-daily-puzzle.md",
+    "docs/examples/example-daily-steps.md",
+    "docs/examples/example-dzikir-counter.md",
+    "docs/examples/example-focus-timer.md",
+    "docs/examples/example-gratitude-journal.md",
+    "docs/examples/example-mantra-japa.md",
+    "docs/examples/example-metta-meditation.md",
+    "docs/examples/example-quran-daily.md",
+    "docs/examples/example-reading-log.md",
+    "docs/examples/example-rosary-daily.md",
+    "docs/examples/example-sedekah-log.md",
+    "docs/examples/example-sholat-tracker.md",
+    "docs/examples/example-water-intake.md",
+    "docs/examples/example-whatsapp-checkin.md",
+    "docs/examples/examples-overview.md",
+    "docs/guides/build-a-daily-content-app.md",
+    "docs/guides/build-your-first-app.md",
+    "docs/guides/debugging-and-troubleshooting.md",
+    "docs/guides/guides-overview.md",
+    "docs/guides/handle-errors-gracefully.md",
+    "docs/guides/listing-your-app.md",
+    "docs/guides/local-testing.md",
+    "docs/guides/make-your-app-repeatable.md",
+    "docs/guides/production-readiness.md",
+    "docs/guides/review-and-publishing.md",
+    "docs/monetization/bank-account-and-requests.md",
+    "docs/monetization/earning-stars.md",
+    "docs/monetization/holding-period-and-payouts.md",
+    "docs/monetization/monetization-overview.md",
+    "docs/monetization/payout-statuses-and-refunds.md",
+    "docs/monetization/stars-in-your-app.md",
+    "docs/policies/age-rating-and-content.md",
+    "docs/policies/developer-policy.md",
+    "docs/policies/developer-terms.md",
+    "docs/policies/enforcement.md",
+    "docs/policies/payments-and-ads.md",
+    "docs/policies/policies-overview.md",
+    "docs/policies/privacy-and-personal-data.md",
+    "docs/reference/agents-mcp-protocol.md",
+    "docs/reference/agents-mcp-resources-and-prompts.md",
+    "docs/reference/agents-mcp-tools.md",
+    "docs/reference/agents-security.md",
+    "docs/reference/automatic-checks.md",
+    "docs/reference/error-codes.md",
+    "docs/reference/limits-and-quotas.md",
+    "docs/reference/reference-overview.md"
+  ]
+}
