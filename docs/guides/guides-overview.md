@@ -39,7 +39,7 @@ Build Aksa Mini Apps by chatting with your AI agent in plain English—no coding
 
 - [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview): connect any AI agent via **Aksa mobile app -> Settings -> Connect Your Agent** to build Mini Apps and manage Aksa.
 - [Authentication](/docs/mini-apps/guides/authentication): OAuth 2.1 browser sign-in, Personal Access Keys (`aksa_pat_...`), and Instinct Vault setup.
-- [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients): complete OpenAI Codex CLI, `~/.codex/config.toml`, copy-paste prompts, and curl smoke test.
+- [Other Clients](/docs/mini-apps/guides/codex-and-other-clients): complete OpenAI Codex CLI, `~/.codex/config.toml`, copy-paste prompts, and curl smoke test.
 - [Claude](/docs/mini-apps/guides/claude): connect Claude Desktop, Claude web connectors, and Claude Code.
 - [ChatGPT](/docs/mini-apps/guides/chatgpt): connect ChatGPT via browser OAuth 2.1 and start building by chatting.
 - [Cursor](/docs/mini-apps/guides/cursor): configure `.cursor/mcp.json` with your Personal Access Key.

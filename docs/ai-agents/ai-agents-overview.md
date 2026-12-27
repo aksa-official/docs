@@ -48,7 +48,7 @@ For raw machine-readable docs outside MCP, use:
 
 | Client | Auth Method | Guide |
 |---|---|---|
-| Codex CLI / custom MCP | Personal Access Key (`aksa_pat_...`) | [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients) |
+| Codex CLI / custom MCP | Personal Access Key (`aksa_pat_...`) | [Other Clients](/docs/mini-apps/guides/codex-and-other-clients) |
 | Claude (Web, Desktop, Code) | OAuth 2.1 or Personal Access Key | [Claude](/docs/mini-apps/guides/claude) |
 | ChatGPT | OAuth 2.1 browser connector | [ChatGPT](/docs/mini-apps/guides/chatgpt) |
 | Cursor | Personal Access Key (`.cursor/mcp.json`) | [Cursor](/docs/mini-apps/guides/cursor) |
