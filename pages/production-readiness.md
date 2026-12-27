@@ -43,11 +43,11 @@ Passing the automatic checks gets you to review. This list is about getting thro
 
 ## Before You Submit
 
-- Run [App Checker](/docs/mini-apps/guides/local-testing#app-checker) on your final `manifest.json` and `index.html`.
-- Open **Simulator** and flip scope permission toggles (`denied`, `unavailable`) to verify your fallback UI.
+- Ask your AI agent to run `upload_mini_app_bundle` and `check_mini_app_live({ appId })` on your final `manifest.json` and `index.html`.
+- Verify your fallback UI for `4001` (denied), `4200` (unavailable), and `no_host` (preview outside Aksa).
 - Upload a clean, square logo (PNG, JPEG or WebP, at least `256×256` px). It is shown in a rounded square, so keep the edges free.
 - Confirm your universal share links use `https://aksaspace.com/app/<id>` (not `apps.aksaspace.com`).
 
 ## After Launch
 
-Once published, run **Live Debugger** in Developer Studio to confirm your app answers Online with the expected live version and age rating. New apps are listed on `aksaspace.com/apps` once live because **Show In Public Catalog** starts on; turn it off in **Applications -> Settings** if you want to share only by link. Aksa can suspend an app, and the host then answers "This Mini App Is Not Available". Keep your contact email current so reviewers can reach you.
+Once published, ask your AI agent to call `check_mini_app_live({ appId })` to confirm your app answers Online with the expected live version and age rating, and scan the QR code in **Applications -> Test On Device** in Developer Studio. Enable **Show In Public Catalog** in **Applications -> Settings** when you want your app listed on `aksaspace.com/apps`. Aksa can suspend an app, and the host then answers "This Mini App Is Not Available". Keep your contact email current so reviewers can reach you.

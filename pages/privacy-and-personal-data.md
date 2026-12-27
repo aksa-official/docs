@@ -35,5 +35,5 @@ Health, location and profile scopes are sensitive. They are not open yet for dev
 
 Mini apps run on a separate origin, get no Aksa cookies, and have their own storage. Aksa does not store copies of identity documents from verification. When an account is deleted, its bank details for payouts are deleted with it, except the copy kept with a payout record as a financial record.
 
-> [!NOTE] Controller Roles Are Being Settled
-> The Developer Terms draft still has an open item about the controller and processor roles when email is shared. Treat yourself as responsible for the data you receive until that is settled.
+> [!NOTE] Data Controller Responsibility
+> You are responsible as an independent data controller for any personal data your mini app collects or receives under the Personal Data Protection Law of Indonesia (UU PDP No. 27 of 2022).

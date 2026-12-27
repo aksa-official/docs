@@ -3,10 +3,18 @@ title: Debugging And Troubleshooting
 tab: guides
 group: Development Guides
 order: 8
-pitch: The usual reasons an app misbehaves, and how to tell which one you have.
+pitch: Fix Mini App issues quickly with your AI agent, check_mini_app_live, and Error Codes.
 ---
 
-Start with the symptom, then follow the cause. For every error code, see [Error Codes](/docs/mini-apps/reference/error-codes).
+## Ask Your AI Agent To Diagnose (No Coding Needed)
+
+Connect your agent in **Aksa mobile app -> Settings -> Connect Your Agent** and describe what looks wrong. Your agent can:
+
+- Call `get_mini_app({ appId, includeBundle: true })` to read your current code, version history, and reviewer notes.
+- Call `check_mini_app_live({ appId })` to inspect live readiness, registry visibility, and serving health.
+- Upload a fixed version with `upload_mini_app_bundle` and report the exact `checks.errors` or `checks.warnings`.
+
+Start with the symptom tables below if you want to diagnose a problem directly. For every Bridge error code, see [Error Codes](/docs/mini-apps/reference/error-codes).
 
 ## The Page Works In A Browser But Not In Aksa
 
@@ -35,17 +43,16 @@ Start with the symptom, then follow the cause. For every error code, see [Error 
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| Universal link says unavailable | App is `unlisted` (unpublished), `suspended`, or lacks an approved `liveVersion` + `ageRating`. | Run **Live Debugger** in Developer Studio and check **Applications -> Settings**. |
+| Universal link says unavailable | App is `unlisted` (unpublished), `suspended`, or lacks an approved `liveVersion` + `ageRating`. | Ask your agent to run `check_mini_app_live({ appId })` and check **Applications -> Settings** in Developer Studio. |
 | Wrong link shared outside Aksa | Shared `apps.aksaspace.com/app/<id>` (serve origin) instead of `aksaspace.com/app/<id>`. | Always share `https://aksaspace.com/app/<id>` or your `/apps/<id>` catalog page. |
-| App missing from `/apps` catalog | **Show In Public Catalog** is off (apps created before 2026-12-01 start off; newer apps start on), or the app is not currently `live` with an `ageRating`. | Enable **Show In Public Catalog** in **Applications -> Settings**. |
+| App missing from `/apps` catalog | **Show In Public Catalog** is off (`publicCatalog` defaults to `false` via MCP), or the app is not currently `live` with an `ageRating`. | Enable **Show In Public Catalog** in **Applications -> Settings**. |
 
-## Testing
+## Verification Checklist
 
-- Use **App Checker** and the **Simulator** (including scope permission toggles) in [Local Testing](/docs/mini-apps/guides/local-testing) before every submission.
-- Open the page as a plain file to check layout. `AksaMini` falls back to the browser, so the app still runs; direct bridge calls reject with `code: "no_host"`.
+- Run `check_mini_app_live({ appId })` via MCP before and after publishing.
+- Open the page as a plain file to check layout at 390 pixels wide. `AksaMini` falls back to the browser; direct bridge calls reject with `code: "no_host"`.
 - Test with data from an older version. Clear your storage once, and once keep an old save, and check that both work.
-- Check the page at 390 pixels wide. Most people open mini apps on a phone.
-- After publishing, verify serving health with **Live Debugger** (`#debugger`).
+- Once live, scan the QR code in **Applications -> Test On Device** to verify on a real phone.
 
 ## Still Stuck
 

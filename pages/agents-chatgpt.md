@@ -2,54 +2,31 @@
 title: ChatGPT
 tab: guides
 group: AI Agents
-order: 43
-pitch: Connect ChatGPT to Aksa with a custom MCP connector and OAuth 2.1.
+order: 44
+pitch: Connect ChatGPT via browser OAuth 2.1 and build Aksa Mini Apps just by chatting.
 ---
 
-ChatGPT connects to Aksa as a custom MCP app. Use Apps / Developer Mode, add the remote MCP URL, and sign in with OAuth 2.1. You need an existing Aksa account.
+ChatGPT connects to Aksa MCP using OAuth 2.1 — you never need to copy or paste a token.
 
-## Add The Connector
+## Setup
 
-1. In ChatGPT, open **Settings**, then **Apps** (or **Connectors**), and turn on **Developer Mode** if your plan requires it.
-2. Choose **Create** or **Add custom connector**.
-3. Set the MCP server URL to `https://aksaspace.com/api/mcp`.
-4. Leave authentication on OAuth. ChatGPT discovers Aksa from:
-   - `https://aksaspace.com/.well-known/oauth-protected-resource`
-   - `https://aksaspace.com/.well-known/oauth-authorization-server`
-5. Save, then choose **Connect**. Sign in on Aksa’s page with PKCE. Approve the requested access.
-6. Start a new chat, enable the Aksa app, and ask: “Who am I on Aksa?”
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent** and tap **ChatGPT**.
+2. In ChatGPT Connectors, add a custom MCP server with URL:
 
-| Setting | Value |
-|---|---|
-| Name | Aksa |
-| MCP URL | `https://aksaspace.com/api/mcp` |
-| Transport | Streamable HTTP |
-| Auth | OAuth 2.1, PKCE S256, Dynamic Client Registration |
-
-Never paste an Aksa password, SMS code, or Personal Access Key into the ChatGPT chat. Sign-in happens on Aksa’s page.
-
-## If ChatGPT Asks For A Token
-
-Some ChatGPT setups cannot complete OAuth. In that case, generate a Personal Access Key in Aksa (**Settings › Account › Agent Keys**) and put it in the connector’s authorization header if the UI offers one:
-
-```http
-Authorization: Bearer aksa_pat_YOUR_KEY
+```text
+https://aksaspace.com/api/mcp
 ```
 
-If the ChatGPT UI has no header field, use [Codex](/docs/mini-apps/guides/codex-and-other-clients) or [Cursor](/docs/mini-apps/guides/cursor) with a key instead.
+3. Sign in with Google on the Aksa consent page and tap **Allow**.
 
-## Try It
+## Starter Prompt
 
-> Pin a daily 20-minute reading action in Aksa.
+```text
+Check my Aksa account with get_me, then use build_mini_app to build me a clean, mobile-friendly Mini App called "Water Tracker" that counts glasses of water and lets me check in. Explain every step in plain English and ask before creating or submitting.
+```
 
-> List my open Actions and tell me which ones I already checked in today.
+ChatGPT automatically shares clickable `studioUrl` links so you can inspect your app in [Developer Studio](/developers/apps), and once live, scan **Test On Device** on your phone.
 
-> Check in on my workout action.
+## Disconnecting
 
-> Report a bug with link previews.
-
-ChatGPT should call `create_action`, `list_actions`, `check_in_action`, and `report_problem`. Photo, timer and GPS Actions still have to be completed in the Aksa app. See [`complete_action`](/docs/mini-apps/reference/complete-action).
-
-## Disconnect
-
-In ChatGPT, open the Aksa app and disconnect it. If you used a Personal Access Key, also revoke that key in Aksa.
+Revoke ChatGPT anytime in **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.

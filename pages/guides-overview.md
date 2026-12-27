@@ -3,22 +3,22 @@ title: Guides Overview
 tab: guides
 group: Start Here
 order: 0.5
-pitch: Where to begin, and the order the guides are written in.
+pitch: Start by chatting with your AI agent — no coding needed — or follow the manual guides step by step.
 ---
 
-The guides take you from the idea of a mini app to one that real people open. Read them in order the first time; come back to a single page later.
+Build Mini Apps just by chatting with your AI agent in plain English. Connect once via **Aksa mobile app -> Settings -> Connect Your Agent**, or use the manual guides below if you prefer writing HTML and JSON yourself.
 
 ## Start Here
 
-- [What Is A Mini App](/docs/mini-apps/guides/what-is-a-mini-app): a mini app is one self-contained HTML file that runs inside Aksa.
-- [Contributor Flow](/docs/mini-apps/guides/contributor-flow): five steps from your profile to a live app.
-- [Build Your First App](/docs/mini-apps/guides/build-your-first-app): build, check and submit a one-file app that checks in to an Action.
+- [What Is A Mini App](/docs/mini-apps/guides/what-is-a-mini-app): a mini app is one self-contained HTML file that runs inside Aksa Actions.
+- [Contributor Flow](/docs/mini-apps/guides/contributor-flow): five steps from connecting your AI agent to a live app.
+- [Build Your First App](/docs/mini-apps/guides/build-your-first-app): start with your AI agent in plain English, or follow the manual walkthrough.
 
 ## Development Guides
 
-- [Local Testing](/docs/mini-apps/guides/local-testing): check and try your app before it goes near review.
+- [Local Testing](/docs/mini-apps/guides/local-testing): verify your app with MCP `check_mini_app_live`, **Test On Device**, and standalone browser checks.
 - [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting): the usual reasons an app misbehaves, and how to tell which one you have.
-- [Developer Studio](/docs/mini-apps/guides/developer-studio): manage your profile, your apps and your payouts in one place.
+- [Developer Studio](/docs/mini-apps/guides/developer-studio): monitor agent-built apps, inspect analytics, test live links, and manage visibility.
 
 ## Patterns
 
@@ -34,10 +34,15 @@ The guides take you from the idea of a mini app to one that real people open. Re
 
 ## AI Agents
 
-- [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview): connect ChatGPT, Claude, Grok Bot, Cursor or any MCP client to your Aksa account.
-- [Authentication](/docs/mini-apps/guides/authentication): OAuth 2.1 for 1-click clients, or a Personal Access Key for Cursor, Codex and scripts.
-- [Grok Bot](/docs/mini-apps/guides/grok-bot), [ChatGPT](/docs/mini-apps/guides/chatgpt), [Claude](/docs/mini-apps/guides/claude), [Cursor](/docs/mini-apps/guides/cursor), [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients).
+- [AI Agents Overview](/docs/mini-apps/guides/ai-agents-overview): connect any AI agent via **Aksa mobile app -> Settings -> Connect Your Agent** to build Mini Apps and manage Aksa.
+- [Authentication](/docs/mini-apps/guides/authentication): OAuth 2.1 browser sign-in, Personal Access Keys (`aksa_pat_...`), and Instinct Vault setup.
+- [Codex And Other Clients](/docs/mini-apps/guides/codex-and-other-clients): complete OpenAI Codex CLI, `~/.codex/config.toml`, copy-paste prompts, and curl smoke test.
+- [Claude](/docs/mini-apps/guides/claude): connect Claude Desktop, Claude web connectors, and Claude Code.
+- [ChatGPT](/docs/mini-apps/guides/chatgpt): connect ChatGPT via browser OAuth 2.1 and start building by chatting.
+- [Cursor](/docs/mini-apps/guides/cursor): configure `.cursor/mcp.json` with your Personal Access Key.
+- [Grok Bot](/docs/mini-apps/guides/grok-bot): connect Grok Bot to Aksa MCP over OAuth 2.1.
+- [Instinct](/docs/mini-apps/guides/instinct): connect Instinct with Vault, proactive 24-hour action tracking, instant auto-submit, and 1-tap Undo.
 
 ## Looking For Something Else?
 
-The calls your page can make are in the [Bridge SDK](/docs/mini-apps/bridge/bridge-methods) section, every field and rule is in the [Reference](/docs/mini-apps/reference/manifest), MCP tools are in [MCP Tools](/docs/mini-apps/reference/mcp-tools), and what you may earn is in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).
+Bridge calls are in [Bridge SDK](/docs/mini-apps/bridge/bridge-methods), exact schemas and all 30 MCP tools are in [Reference](/docs/mini-apps/reference/manifest), and Stars earnings are in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).

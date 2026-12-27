@@ -2,15 +2,29 @@
 title: Codex And Other Clients
 tab: guides
 group: AI Agents
-order: 46
-pitch: Connect Codex, curl, or any Streamable HTTP MCP client to Aksa.
+order: 42
+pitch: Complete OpenAI Codex setup, ~/.codex/config.toml, end-to-end Mini App build loop, copy-paste prompts, and curl smoke test.
 ---
 
-Any client that can `POST` JSON-RPC 2.0 to a Streamable HTTP URL can use Aksa. Send a Personal Access Key on every request.
+OpenAI **Codex** (and any Streamable HTTP MCP client) connects directly to Aksa MCP so you can build, inspect, edit, check, and submit Mini Apps from your terminal or editor.
 
-## Codex
+## Quick Setup With Codex
 
-The Codex CLI, its IDE extension, and the ChatGPT desktop app share `~/.codex/config.toml`. Generate a key in Aksa under **Settings › Account › Agent Keys**, then add:
+### 1. Get Your Personal Access Key
+
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent**.
+2. Tap **Other** and copy your Personal Access Key (`aksa_pat_...`).
+
+### 2. Add Aksa To Codex
+
+Option A — using the Codex CLI:
+
+```bash
+export AKSA_MCP_TOKEN="aksa_pat_YOUR_KEY"
+codex mcp add aksa --url https://aksaspace.com/api/mcp --bearer-token-env-var AKSA_MCP_TOKEN
+```
+
+Option B — edit `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.aksa]
@@ -18,67 +32,68 @@ url = "https://aksaspace.com/api/mcp"
 http_headers = { Authorization = "Bearer aksa_pat_YOUR_KEY" }
 ```
 
-If Codex can read an environment variable, you can keep the key out of the file:
+> [!WARNING] Keep Your Key Private
+> Store `aksa_pat_...` in your shell environment, secret manager, or local `~/.codex/config.toml` only. Never commit it to git or paste it into public chats. Revoke anytime in **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.
 
-```toml
-[mcp_servers.aksa]
-url = "https://aksaspace.com/api/mcp"
-bearer_token_env_var = "AKSA_PAT"
+## Recommended First Reads For Codex
+
+Once connected, Codex should read these native MCP resources before generating any Mini App:
+
+1. `aksa://docs/mini-apps` — full Mini Apps developer docs and rules.
+2. `aksa://docs/mini-apps/bridge-scopes` — exact allowed v1 basic Bridge Scopes (`actions.checkin`, `calendar.write`) and current Terms version.
+3. `aksa://docs/mini-apps/starter-template` — responsive, dark/light-aware single-file `index.html` and `manifest.json` blueprint with `window.aksa.request` examples and error handling (`4001`, `4200`, `no_host`).
+
+## End-To-End Mini App Build & Iteration Loop
+
+Codex runs the entire Mini App lifecycle through Aksa MCP:
+
+1. **Create draft (`create_mini_app`):** First call returns `409 confirmation_required` with the Developer Terms summary. Confirm with an explicit yes, then resend with `confirmed: true`. Returns a clickable `studioUrl`.
+2. **Upload bundle (`upload_mini_app_bundle`):** Sends a customized `manifest` + single self-contained `html` (under 2 MB). Runs automatic validation checks and returns any `checks.errors` or `checks.warnings`.
+3. **Inspect & edit existing code (`get_mini_app`):** Call `get_mini_app({ appId, includeBundle: true })` (with optional `version`) to retrieve `bundleSource` (`{ version, html, manifest }`, capped at 2 MB), edit it, bump `manifest.version`, and re-upload.
+4. **Check live readiness (`check_mini_app_live`):** Call `check_mini_app_live({ appId })` to inspect registry status, bundle checks, age rating, and canonical links before or after launch.
+5. **Submit for review (`submit_mini_app_for_review`):** First call returns `409 confirmation_required` (`publicCatalog` defaults to `false`). Confirm with an explicit yes, then resend with `confirmed: true`.
+
+## Copy-Paste Prompts
+
+### For Non-Developers (Plain English)
+
+```text
+Using Aksa MCP, run the build_mini_app prompt.
+Read aksa://docs/mini-apps/bridge-scopes and aksa://docs/mini-apps/starter-template first.
+I want to build a Mini App called "Daily Stretch" that guides me through 5 gentle stretches (with a simple Next button and progress bar) and lets me check in to my Aksa Action.
+Speak to me in plain English, handle all technical files yourself, ask before creating or submitting, and share the clickable studioUrl at every step.
 ```
 
-Then export `AKSA_PAT=aksa_pat_YOUR_KEY` in the environment that starts Codex. An app launched outside your shell may not see that variable; use `http_headers` in that case.
+### For Developers (Full Lifecycle & Iteration)
 
-## Generic Streamable HTTP Clients
+```text
+Inspect my existing Mini App "glass-counter" using get_mini_app({ appId: "glass-counter", includeBundle: true }).
+Add a daily reset button with a dark/light aware confirmation bar, keep all scripts self-contained with addEventListener (no inline handlers), bump manifest.version, upload via upload_mini_app_bundle, verify with check_mini_app_live, and stop at the confirmation summary for submit_mini_app_for_review.
+```
 
-Give the client:
+## Smoke Test With curl
 
-| Setting | Value |
-|---|---|
-| URL | `https://aksaspace.com/api/mcp` |
-| Transport | Streamable HTTP (sometimes named `http` or `streamable-http`) |
-| Header | `Authorization: Bearer aksa_pat_YOUR_KEY` |
-
-A client that can only launch a local process can reach Aksa through [mcp-remote](https://www.npmjs.com/package/mcp-remote), with the same header.
-
-## curl Smoke Test
-
-Set the key in your shell, then initialize and list tools. Do not paste the key into a shared log.
+Verify connectivity and authentication from any terminal:
 
 ```bash
-export AKSA_PAT="aksa_pat_YOUR_KEY"
-
+# 1. Initialize MCP session
 curl -sS https://aksaspace.com/api/mcp \
-  -H "Authorization: Bearer $AKSA_PAT" \
+  -H "Authorization: Bearer aksa_pat_YOUR_KEY" \
   -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
+  -H "Accept: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}'
 
+# 2. List all 30 tools
 curl -sS https://aksaspace.com/api/mcp \
-  -H "Authorization: Bearer $AKSA_PAT" \
+  -H "Authorization: Bearer aksa_pat_YOUR_KEY" \
   -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
-```
 
-A successful `initialize` returns `serverInfo.name` of `aksa` and `capabilities.tools`. A successful `tools/list` returns the eight tools in [MCP Tools](/docs/mini-apps/reference/mcp-tools).
-
-Call one tool:
-
-```bash
+# 3. Verify connected account
 curl -sS https://aksaspace.com/api/mcp \
-  -H "Authorization: Bearer $AKSA_PAT" \
+  -H "Authorization: Bearer aksa_pat_YOUR_KEY" \
   -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_me","arguments":{}}}'
 ```
 
-| Result | Meaning |
-|---|---|
-| HTTP `401` | Missing, unknown, or revoked key. |
-| HTTP `405` on `GET` | Expected. This endpoint accepts `POST` only. |
-| HTTP `429` | More than 60 requests in 60 seconds for this key. Wait, then retry. |
-| JSON-RPC `isError: true` | The tool ran and refused the call. Read the text content. |
-
-## Disconnect
-
-Revoke the key in Aksa, then remove it from Codex or the client config.
+For all 30 tools and schemas, see [MCP Tools](/docs/mini-apps/reference/mcp-tools).

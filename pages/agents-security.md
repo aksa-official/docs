@@ -1,52 +1,39 @@
 ---
 title: Agent Security
 tab: reference
-group: AI Agents
-order: 50
-pitch: How to store, rotate, and revoke Aksa agent credentials without leaking them.
+group: Aksa MCP
+order: 63
+pitch: Key handling, revocation via Settings -> Connect Your Agent, 1-tap Undo, visibility checks, and v1 Bridge scope boundaries.
 ---
 
-An Aksa MCP credential can read your profile, change Actions, publish posts, and send reports as you. Treat it like a password.
+Aksa MCP is designed so your AI agent can be genuinely helpful while keeping your account, data, and Mini Apps strictly bounded.
 
-## Personal Access Keys
+## Key Handling
 
-- Generate keys only in the Aksa app: **Settings › Account › Agent Keys**.
-- Copy the raw `aksa_pat_...` value once. Aksa will not show it again.
-- Keep at most 10 active keys. Revoke unused keys so a leak has a smaller blast radius.
-- Give each client its own key. If Cursor leaks, you can revoke that key without disconnecting Claude Code.
-- Store keys in the client’s secret storage or in a user config file with restricted permissions. Never commit a key, paste it into a chat, or put it in a screenshot, issue, or log.
+- Personal Access Keys start with `aksa_pat_...` and are copied only to your device clipboard — never embedded in shared setup messages, URLs, prompts, or transcripts.
+- OAuth 2.1 access tokens (`aksa_oat_...`) use PKCE S256 and rotating refresh tokens.
+- Store keys only in your agent's Vault, environment variables, or local user config (for example `~/.codex/config.toml`). Never commit them to a git repository.
 
-## Rotation
+## Instant Revocation
 
-1. Generate a new key.
-2. Update the client to the new key.
-3. Confirm `get_me` still works.
-4. Revoke the old key.
+To disconnect or rotate a key immediately:
 
-Rotate when a laptop is lost, a config file was shared, a key appeared in a log, or you no longer trust a client.
+1. Open the **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.
+2. Revoke the agent key or OAuth session.
 
-## Lost Or Leaked Keys
+Subsequent requests fail immediately with HTTP `401`.
 
-Revoke the key immediately in **Settings › Account › Agent Keys**. Agents using it stop working at once. Then generate a replacement. Revoking a key does not delete Actions or posts the agent already created.
+## 1-Tap Undo
 
-## OAuth Sessions
+Proactive 1-step writes (`create_action` and `submit`) are reversible with **1-tap Undo** in **Aksa mobile app -> Settings -> Agent Activity**. Undo restores state without requiring you to re-prompt your agent. Non-undoable writes (such as `update_profile` and `update_notification_settings`) never claim Undo support in notifications.
 
-OAuth clients keep their own tokens after you sign in. Disconnect the connector in ChatGPT, Claude, or Grok Bot when you stop using it. If a device is lost, disconnect those sessions and revoke any Personal Access Keys that lived on it.
+## Visibility & Block Enforcement
 
-## What Agents Can See And Change
+- `get_room`, `list_rooms`, and `send_room_message` enforce `memberHoldsSeat` — invited, pending, left, and removed users cannot read or message a Room.
+- `comment_post` and `react_post` enforce post visibility and bidirectional block lists.
+- `list_notifications` and `discover` filter blocked actors in both directions.
+- `join_room` refuses private, invite-only, blocked, and closed Rooms.
 
-A connected agent can:
+## v1 Bridge Scope Boundary
 
-- Read your display name, handle, photo URL, bio, and streak (`get_me`).
-- List your standalone Actions and recent posts.
-- Create Actions, check in, complete text or confirm Actions, publish posts, and send problem reports.
-
-A connected agent cannot complete photo, timer, or GPS proof Actions. Those stay in the Aksa mobile app.
-
-## Reports And Posts
-
-`create_post` publishes as you. `report_problem` sends text to the Aksa team. Ask the agent to show you the text before it sends either one. Do not include secrets, other people’s personal data, or a Personal Access Key in a report.
-
-## Privacy
-
-MCP calls are tied to your Aksa account. Aksa stores a hash of each Personal Access Key, not the raw value. Last-used time is updated when a key is accepted. See also [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) for how Aksa treats personal data in mini apps; agent access is a separate grant you control from Agent Keys.
+Agents can only declare currently open v1 basic Bridge Scopes (`actions.checkin`, `calendar.write`). Any attempt to create, update, upload, or submit a Mini App with a closed scope is rejected with `scope_not_open`. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the authoritative table.
