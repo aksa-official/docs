@@ -6,7 +6,21 @@ order: 22
 pitch: A checklist to run through before you submit a version that real people will open.
 ---
 
-Passing automated checks only gets your build into the review queue. Use this checklist to clear human review quickly and ship a mini app that holds up in production.
+Passing automated checks only gets your build into the review queue. Use this checklist to clear human review quickly and ship a mini app that holds up when real people open it inside Aksa.
+
+## Minimal Production `manifest.json`
+
+```json
+{
+  "name": "Daily Water Log",
+  "version": "1.0.0",
+  "description": "Track your daily glasses of water and check in to your Room.",
+  "ageRating": 0,
+  "data": { "network": "none" },
+  "bridge": { "version": 1, "scopes": ["actions.checkin"] },
+  "action": { "title": "Log 8 glasses of water", "minMinutes": 1 }
+}
+```
 
 ## Quick Checklist
 
