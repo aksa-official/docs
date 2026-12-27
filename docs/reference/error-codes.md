@@ -11,11 +11,31 @@ When something goes wrong in a bridge call—such as a denied permission, an old
 
 ## Error Envelope
 
+Every rejected bridge call uses the standard JSON-RPC 2.0 error envelope. When using `window.aksa.request`, the host unwraps `error` and rejects the returned Promise with `{ code, message }`.
+
+### JSON-RPC Error Envelope (`4290` Rate Limited)
+
 ```json
-// Example: rate limit exceeded
 {
-  "code": 4290,
-  "message": "Too many requests"
+  "jsonrpc": "2.0",
+  "id": 4,
+  "error": {
+    "code": 4290,
+    "message": "Too many requests"
+  }
+}
+```
+
+### JSON-RPC Error Envelope (`4001` Consent Denied)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "error": {
+    "code": 4001,
+    "message": "The person did not allow this"
+  }
 }
 ```
 
