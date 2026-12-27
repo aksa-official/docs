@@ -72,22 +72,38 @@ If you use [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), `AksaMini.mode()
 
 ## Example JSON-RPC Envelope
 
-Every `window.aksa.request` call resolves with the method's result object or rejects with a JSON-RPC-style error object:
+Every `window.aksa.request` call resolves with the method's result object or rejects with a JSON-RPC 2.0 error object (see [Error Codes](/docs/mini-apps/reference/error-codes) for every code):
 
 ```json
 // Request: context.get
 {
+  "jsonrpc": "2.0",
+  "id": 1,
   "method": "context.get",
   "params": {}
 }
 
 // Response (opened from an Action)
 {
-  "v": "1",
-  "appId": "water-tracker",
-  "userId": null,
-  "actionId": "act_9k2mPq7",
-  "roomId": "room_3x8vLn2"
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "v": "1",
+    "appId": "water-tracker",
+    "userId": null,
+    "actionId": "act_9k2mPq7",
+    "roomId": "room_3x8vLn2"
+  }
+}
+
+// Error (method unavailable or scope not open)
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "error": {
+    "code": 4200,
+    "message": "Method is not available on this device"
+  }
 }
 ```
 
