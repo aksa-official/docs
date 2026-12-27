@@ -40,9 +40,7 @@ See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how 
 await window.aksa.request({ method: "ui.close" });
 ```
 
-### Raw JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -53,7 +51,7 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -61,6 +59,19 @@ Response:
   "id": 14,
   "result": {
     "ok": true
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "error": {
+    "code": 4200,
+    "message": "The host could not close the app right now"
   }
 }
 ```
