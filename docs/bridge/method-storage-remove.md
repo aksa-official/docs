@@ -101,6 +101,9 @@ await AksaMini.store.remove("draft");
 - [storage.set](/docs/mini-apps/bridge/method-storage-set)
 - [Storage And Context](/docs/mini-apps/bridge/storage-and-context)
 
+> [!TIP] Safe To Call On Reset
+> Because `storage.remove` succeeds cleanly even when a key is missing, you can run it unconditionally during a Reset Progress flow and then clear your in-memory copy of that key.
+
 ## Used By
 
 - [Bible Daily](/docs/mini-apps/examples/bible-daily)
