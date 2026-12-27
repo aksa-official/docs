@@ -131,6 +131,23 @@ Save this as `index.html`. It talks to Aksa only through the bridge, `window.aks
 
 Have your connected AI agent upload your files with `upload_mini_app_bundle`, which runs the exact same automatic checks Aksa runs on submit and returns actionable errors if anything needs fixing. Then run `check_mini_app_live({ appId })` to inspect readiness and metadata. See [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
 
+Example `check_mini_app_live` response before submitting:
+
+```json
+{
+  "appId": "glass-counter",
+  "live": false,
+  "status": "draft",
+  "publicCatalog": false,
+  "ageRating": 4,
+  "checks": { "ok": true, "errors": [], "warnings": [] }
+}
+```
+
+> [!CHECKPOINT] Step 3 Checkpoint
+> - `checks.errors` is empty.
+> - `ageRating` is set and matches your app's content.
+
 ### Step 4: Submit And Track
 
 Submit with `submit_mini_app_for_review` (your agent asks for explicit confirmation first; `publicCatalog` defaults to `false`). Passing checks move your version to **in review**. Open **Applications** in [Developer Studio](/developers/apps) to follow the version timeline (`Automatic Checks -> Review -> Live`), upload your logo, or adjust **Settings**. Once it is live, **Test On Device** shows a QR code to open it on your phone. See [Review And Publishing](/docs/mini-apps/guides/review-and-publishing).
