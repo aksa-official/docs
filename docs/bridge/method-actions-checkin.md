@@ -124,6 +124,16 @@ await AksaMini.checkIn({ actionId: ctx.actionId, score: 12, summary: "Finished t
 - The host posts a completion message to the Room. Keep `summary` short and meaningful to the people reading it.
 - Outside a Room the call returns `ok: true` without posting anything. A `roomId` in `params` never changes that: the Room comes only from how the person opened your app.
 
+> [!TIP] Prevent Duplicate Check-Ins
+> Disable your submit button while `actions.checkIn` is pending so rapid taps do not hit the `4290` rate limit or create duplicate Room messages.
+
+## See Also
+
+- [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in) for the full launch-to-check-in flow.
+- [context.get](/docs/mini-apps/bridge/context-get) to read the active `actionId` and `roomId`.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) to declare `actions.checkin` in `manifest.json`.
+- [Error Codes](/docs/mini-apps/reference/error-codes) for every bridge error envelope.
+
 ## Used By
 
 - [Bible Daily](/docs/mini-apps/examples/bible-daily)
