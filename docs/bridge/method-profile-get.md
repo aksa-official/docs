@@ -7,20 +7,20 @@ pitch: Reads the person's name, username and photo, with consent.
 generated: true
 ---
 
-Returns exactly the three fields the consent sheet names, whatever else the account holds.
+`profile.get` returns the signed-in user's display name, Aksa username, and profile photo URL—exactly the three fields shown on the consent sheet.
 
 > [!WARNING] Not Open Yet
-> The `profile.basic` scope is not open to developer apps yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. A submission that declares it is rejected, and the phone refuses the method for developer apps with error `4200`. Opening soon.
+> The `profile.basic` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `profile.basic` are rejected, and calls on device return error `4200`.
 
 | Property | Value |
 |---|---|
 | Scope | `profile.basic` |
-| Who can use it | Not open yet (opening soon) |
-| Status | Not open yet: answers `4200` for developer apps |
+| Who can use it | Verified developers (when open) |
+| Status | Reserved: answers `4200` for developer apps |
 
 ## Parameters
 
-None. Send no `params`, or an empty object.
+None. Omit `params` or pass `{}`.
 
 ## Result
 
@@ -32,26 +32,46 @@ None. Send no `params`, or an empty object.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | Always for developer apps today: the scope is not open yet. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `4001` | The person denied consent, now or earlier. | Render a generic greeting and continue without profile data. |
+| `4200` | Scope is not open for developer apps today. | Catch `4200` and use a fallback UI. |
+| `4290` | More than 30 requests in 10 seconds. | Cache profile fields for the session. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-const p = await window.aksa.request({ method: "profile.get" });
-greeting.textContent = p.name ? "Hello, " + p.name : "Hello";
+try {
+  const profile = await window.aksa.request({ method: "profile.get" });
+  greeting.textContent = profile.name ? `Hello, ${profile.name}` : "Hello";
+} catch (err) {
+  if (err.code === 4001 || err.code === 4200) {
+    greeting.textContent = "Hello";
+  }
+}
+```
+
+### Raw JSON-RPC Response (when granted)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "result": {
+    "name": "Amina",
+    "username": "amina",
+    "photo": "https://cdn.aksa.app/avatars/amina.jpg"
+  }
+}
 ```
 
 ## Notes
 
-- The first call opens the consent sheet. A denial is remembered and reported as `4001`.
-- Granting `profile.basic` also lets `context.get` return your per-app `userId`.
-- Needs a verified developer. A basic developer cannot declare this scope.
+- The first call opens a consent sheet. A denial is remembered and reported as `4001`.
+- Granting `profile.basic` also allows [context.get](/docs/mini-apps/bridge/method-context-get) to return your per-app `userId`.
+- Requires a verified developer account. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) and [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data).
 
 ## Used By
 
