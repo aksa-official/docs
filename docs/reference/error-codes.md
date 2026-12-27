@@ -7,48 +7,67 @@ pitch: Every error a bridge call can fail with, and how to handle it.
 generated: true
 ---
 
-A bridge call that fails rejects with an `Error` that has a numeric `code` and a human `message`. Check the `code`; the message is for logs.
+When something goes wrong in a bridge call—such as a denied permission, an older Aksa version, or a rate limit—the Promise rejects with a numeric `code` and a human-readable `message`. Always branch on `code` in your logic; treat `message` as log output only.
+
+## Error Envelope
+
+```json
+// Example: rate limit exceeded
+{
+  "code": 4290,
+  "message": "Too many requests"
+}
+```
 
 ```js
 try {
-  await window.aksa.request({ method: "storage.set", params: { key: "k", value: "v" } });
+  await window.aksa.request({
+    method: "storage.set",
+    params: { key: "k", value: "v" },
+  });
 } catch (e) {
   if (e.code === 4200) {
-    // Not available here: use a fallback.
+    // Not available on this phone: hide the feature or use a fallback.
   } else if (e.code === 4290) {
-    // Too many requests: wait, then retry once.
+    // Too many requests: wait briefly, then retry once.
+  } else if (e.code === 4001) {
+    // Person declined permission: do not re-prompt.
   } else {
-    // Show your own message. Do not show e.message to the person.
+    // Show your own friendly message. Never display raw e.message.
   }
 }
 ```
 
-## The Codes
+## Bridge Error Codes
 
-| Code | Message | What it means |
-|---|---|---|
-| `-32700` | Invalid message | The message was not valid JSON or was larger than 64 KB. |
-| `-32600` | Invalid request | The message was missing the envelope, an id or a method name. |
-| `-32601` | Unknown method | The host does not know this method (an older Aksa version, or a typo). |
-| `-32602` | Invalid params | A parameter is missing, has the wrong type or is over its limit. |
-| `4001` | The person did not allow this | The person said no in the consent sheet, or answered no earlier. It is remembered until they change it in Settings. |
-| `4003` | This page cannot use Aksa | The page is not an origin the host allows to call the bridge. |
-| `4200` | Not available on this phone | The method cannot run here: it is reserved, its scope is not open yet, the phone cannot offer it, or the app does not hold a live listing. |
-| `4290` | Too many requests | More than 30 requests in 10 seconds from one app. Wait and retry. |
-| `-32603` | Something went wrong | A handler failed. Nothing was disclosed. Retry once, then show your own message. |
+| Code | Message | What it means | Recommended action |
+|---|---|---|---|
+| `-32700` | Invalid message | The message was not valid JSON or exceeded 64 KB. | Shrink the payload or check serialization. |
+| `-32600` | Invalid request | Missing envelope, `id`, or `method` name. | Verify request shape (`id`, `method`, `params`). |
+| `-32601` | Unknown method | Host does not recognize the method (older Aksa or typo). | Check method spelling or fall back gracefully. |
+| `-32602` | Invalid params | Parameter missing, wrong type, or over its limit. | Validate against the method's parameter table. |
+| `4001` | The person did not allow this | Consent declined now or earlier. Remembered until changed in Settings. | Respect the choice; do not retry immediately. |
+| `4003` | This page cannot use Aksa | Page origin is not allowed to call the bridge. | Confirm the app is served from an Aksa origin. |
+| `4200` | Not available on this phone | Method is reserved, scope is not open yet, hardware unavailable, or listing not live. | Hide or replace the feature cleanly. |
+| `4290` | Too many requests | More than 30 requests in 10 seconds from one app. | Back off and space out calls. |
+| `-32603` | Something went wrong | Internal handler failure. Nothing was disclosed. | Retry once, then show a calm error state. |
 
 ## Submission Rejections
 
-The submit route answers HTTP 422 with `ok: false`, the list of `checks.errors`, and, when a scope is the cause, the code below. It is a server code, not a bridge error: your page never sees it.
+The submit endpoint responds with HTTP `422`, `ok: false`, a `checks.errors` list, and—when a scope is the cause—the code below. These are server responses, not runtime bridge errors.
 
 | Code | Message | What it means |
 |---|---|---|
-| `scope_not_open` | Scope "<scope>" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. | The manifest declares a scope that is not open to developer apps yet, for any developer tier. Remove it from `manifest.bridge.scopes`. Approving or publishing an older version that stores such a scope is refused with the same code (HTTP 409). |
+| `scope_not_open` | Scope "<scope>" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. | The manifest declares a scope not yet open to developer apps. Remove it from `manifest.bridge.scopes`. Approving or publishing an older version with that scope returns HTTP `409` with the same code. |
 
-## Handling Them
+> [!WARNING] Outside Aksa: String Error Code
+> When your page runs in a normal browser without the Aksa host, `AksaMini.call` rejects with `code: "no_host"` (a string). Check for `"no_host"` before comparing numeric error codes.
 
-- **4001 and 4200 are normal results, not bugs.** Hide or replace the feature instead of showing an error.
-- **Do not retry 4001.** The person decided. They can change it in Settings > Connected Apps.
-- **4290 is per app.** Space your calls out. The limit is 30 requests in 10 seconds.
-- **A result with `ok: false` is not an error.** Methods such as `storage.set` report a full quota that way. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
-- Outside Aksa there is no bridge. `AksaMini.call` rejects with `code: "no_host"` (a string), so test for that before you test the numbers.
+## Handling Guidelines
+
+- **`4001` and `4200` are normal outcomes, not crashes.** Hide or replace the feature instead of showing a scary error banner.
+- **Do not retry `4001`.** The person already decided; they can reverse it later in **Settings > Connected Apps**.
+- **`4290` is per app.** The limit is 30 requests per 10 seconds. Batch state updates instead of looping.
+- **`ok: false` is a resolved result, not an error.** Methods like `storage.set` report a full quota this way. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+
+See also [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) and [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting).
