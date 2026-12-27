@@ -50,7 +50,7 @@ if (ctx.actionId) {
 }
 ```
 
-### Raw JSON-RPC Request
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -61,7 +61,7 @@ if (ctx.actionId) {
 }
 ```
 
-### Raw JSON-RPC Response (Opened From A Room Action)
+### JSON-RPC Response Envelope (Opened From A Room Action)
 
 ```json
 {
@@ -77,7 +77,7 @@ if (ctx.actionId) {
 }
 ```
 
-### Raw JSON-RPC Response (Standalone Launch)
+### JSON-RPC Response Envelope (Standalone Launch)
 
 ```json
 {
@@ -87,6 +87,19 @@ if (ctx.actionId) {
     "v": 1,
     "appId": "glass-counter",
     "userId": null
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "error": {
+    "code": 4290,
+    "message": "Too many requests; retry after a short pause"
   }
 }
 ```
