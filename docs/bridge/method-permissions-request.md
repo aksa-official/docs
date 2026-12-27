@@ -7,7 +7,7 @@ pitch: Asks for your declared scopes up front and reports one answer per scope.
 generated: true
 ---
 
-`permissions.request` prompts the user for one or more scopes declared in your manifest in a single call and returns the decision for each scope. Calling it does not bypass consent—every scope still passes through manifest validation, the platform gate, remembered decisions, and the consent sheet.
+Asks the signed-in user for one or more permissions declared in your manifest in a single prompt, and returns the decision for each one. It never bypasses consent—every scope still passes through manifest validation, platform availability checks, remembered choices, and the consent sheet.
 
 | Property | Value |
 |---|---|
@@ -32,10 +32,11 @@ generated: true
 
 ## Errors
 
-| Code | When | Recommended action |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `-32602` | A parameter is missing, has the wrong type, or exceeds its limit. | Send 1 to 10 distinct, known scope strings. |
-| `4290` | More than 30 requests in 10 seconds. | Request declared scopes once during setup, not in a loop. |
+| `-32602` | Invalid params | Send 1 to 10 distinct, known scope strings. Duplicates or unknown names fail the whole call. |
+| `-32601` | Method not found | Host does not support this method; `AksaMini.requestPermissions` maps this to `supported: false`. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Request declared scopes once during setup, not in a loop. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -49,9 +50,7 @@ const { results } = await window.aksa.request({
 if (results["calendar.write"] !== "granted") hideCalendarFeatures();
 ```
 
-### Raw JSON-RPC Request & Response
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -64,7 +63,7 @@ Request:
 }
 ```
 
-Response:
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -75,6 +74,19 @@ Response:
       "actions.checkin": "granted",
       "calendar.write": "denied"
     }
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params: scopes must contain 1 to 10 distinct known scope names"
   }
 }
 ```
