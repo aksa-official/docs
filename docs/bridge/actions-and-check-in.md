@@ -6,19 +6,44 @@ order: 3
 pitch: How your app opens from an Action and how a check-in completes it.
 ---
 
-A mini app does its work inside an **Action**. People pick your app when they create an Action, and your app is what they open when they do it.
+In Aksa, a mini app does its real work inside an **Action**—a recurring habit or task that people track together in a Room. When someone picks your app for their Action, your page opens right inside Aksa, knows which Action launched it, and posts a check-in card back to the Room when they finish.
 
 ## How An Action Opens Your App
 
 1. A person creates an Action and taps the **`[Page]`** action type token.
-2. In the **Choose Mini App** drawer they search or pick your app under **Suggested Mini Apps**. Aksa links your app and fills in the Action defaults you suggested in `manifest.json` (`action.title` and `action.minMinutes`).
-3. When they open the Action, your app launches inside Aksa with the Action and Room context.
+2. In the **Choose Mini App** drawer, they search or pick your app under **Suggested Mini Apps**. Aksa links your app and fills in the Action defaults from your `manifest.json` (`action.title` and `action.minMinutes`).
+3. When they open the Action, your app launches inside Aksa with the Action and Room context ready.
 
-Call `context.get` to read that context. It returns `v`, `appId`, `userId` (`null` for now: `profile.basic` is not open yet), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, do not ask the person to link an Action.
+Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read that context. It returns `v`, `appId`, `userId` (`null` until `profile.basic` opens), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, never ask the person to link an Action manually.
 
 ## Checking In
 
-`actions.checkIn` posts a completion check-in to the Action's Room once the minimum minutes on the page have passed. It needs the `actions.checkin` scope (basic tier — any developer can use it).
+[`actions.checkIn`](/docs/mini-apps/bridge/method-actions-checkin) posts a completion check-in to the Action's Room once the minimum minutes on the page have passed. It requires the `actions.checkin` scope (basic tier—available to every developer).
+
+### Request And Response
+
+```json
+// Request: actions.checkIn
+{
+  "id": "checkin-1",
+  "method": "actions.checkIn",
+  "params": {
+    "actionId": "act_9k2mPq7",
+    "roomId": "room_3x8vLn2",
+    "title": "Daily Water Log",
+    "score": 8,
+    "summary": "8 glasses today",
+    "proofData": {
+      "unit": "glasses"
+    }
+  }
+}
+
+// Response
+{
+  "ok": true
+}
+```
 
 ```js
 const ctx = await window.aksa.request({ method: "context.get" });
@@ -32,25 +57,27 @@ const res = await window.aksa.request({
 });
 ```
 
-| Field | Type | Limit |
-|---|---|---|
-| `actionId` | `string` | Up to 128 characters (from `context.get`). |
-| `roomId` | `string` | Up to 128 characters (defaults to the Action's Room). |
-| `title` | `string` | Up to 120 characters. |
-| `score` | `number` | Integer from `0` to `1,000,000` (clamped). |
-| `summary` | `string` | Up to 280 characters shown on the Room check-in card. |
-| `proofData` | `object` | Plain key/value metadata for your own proof details. |
+| Field | Type | Limit | Notes |
+|---|---|---|---|
+| `actionId` | `string` | Up to 128 chars | Read from `context.get`. |
+| `roomId` | `string` | Up to 128 chars | Defaults to the Action's Room. |
+| `title` | `string` | Up to 120 chars | Optional title override for the card. |
+| `score` | `number` | Integer `0`–`1,000,000` | Clamped if outside range. |
+| `summary` | `string` | Up to 280 chars | Shown on the Room check-in card. |
+| `proofData` | `object` | Plain key/value metadata | Optional structured proof details. |
 
 If you embed [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), `AksaMini.checkIn(options)` (alias `AksaMini.completeAction(options)`) wraps this call and falls back cleanly outside Aksa.
 
 > [!NOTE] Time Is The Proof
-> A mini app Action is proved by the time spent in the app. Set `action.minMinutes` (1 to 180) to match the real habit rather than picking 1 minute for everything.
+> A mini app Action is proved by the time spent in the app. Set `action.minMinutes` (`1` to `180`) to match the real habit rather than picking `1` minute for everything.
 
 ## When There Is No Action
 
-Outside Aksa, or when someone opens your app directly from a link or the [Public Catalog](/apps), `context.get` has no `actionId`. Keep the app useful on its own, and use `AksaMini.mountActionLink` if you want to let people paste an Action link once.
+Outside Aksa, or when someone opens your app directly from a link or the [Public Catalog](/apps), `context.get` returns no `actionId`. Keep your app useful on its own, and use `AksaMini.mountActionLink` if you want to let people paste an Action link once.
 
 > [!CHECKPOINT] Checkpoint
 > - You read `context.get` instead of asking for an Action link inside an Action.
 > - `actions.checkIn` sends real fields (`actionId`, `summary`, `score`), not unrecognised keys.
 > - `actions.checkin` is declared in `manifest.bridge.scopes`.
+
+See also [Storage And Context](/docs/mini-apps/bridge/storage-and-context) and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
