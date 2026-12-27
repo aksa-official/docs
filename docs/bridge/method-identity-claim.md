@@ -7,51 +7,79 @@ pitch: Gives your own server a signed proof of the person's per-app identity.
 generated: true
 ---
 
-Returns a claim signed by Aksa that carries only the per-app pseudonym, so your backend can verify who is calling without an Aksa login.
+Returns a signed claim from Aksa containing only the user's per-app pseudonym. Send it to your backend to verify who is calling without requiring a separate Aksa login flow.
 
 > [!WARNING] Not Open Yet
-> The `profile.basic` scope is not open to developer apps yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. A submission that declares it is rejected, and the phone refuses the method for developer apps with error `4200`. Opening soon.
+> The `profile.basic` scope is not open to developer apps yet. Sensitive permissions are rolled out step by step; today apps can use check-in and calendar scopes. Submissions declaring `profile.basic` are rejected, and calls from developer apps return error `4200`.
 
 | Property | Value |
 |---|---|
 | Scope | `profile.basic` |
-| Who can use it | Not open yet (opening soon) |
+| Who can use it | Verified developers (when open) |
 | Status | Not open yet: answers `4200` for developer apps |
 
 ## Parameters
 
-None. Send no `params`, or an empty object.
+None. Send no `params`, or an empty object (`{}`).
 
 ## Result
 
 | Field | Type | Description |
 |---|---|---|
-| `claim` | string or null | The signed claim. `null` while the server route is not active, or when it cannot be fetched. |
-| `signature` | string | Present with a claim. |
-| `verifyKey` | string | The public key that checks the signature. Present with a claim. |
+| `claim` | string or null | The signed claim payload. Returns `null` while the server route is inactive or unavailable. |
+| `signature` | string | Cryptographic signature over `claim` (present when `claim` is non-null). |
+| `verifyKey` | string | Public key used by your backend to verify `signature` (present when `claim` is non-null). |
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `4001` | The person said no, now or earlier. |
-| `4200` | Always for developer apps today: the scope is not open yet. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `4001` | Consent denied | The user declined profile access now or earlier. Continue in anonymous mode. |
+| `4200` | Not available | Returned for all developer apps today while `profile.basic` is closed. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Cache the claim for your session. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-const c = await window.aksa.request({ method: "identity.claim" });
-if (c.claim) await fetch("/your-backend", { method: "POST", body: JSON.stringify(c) });
+async function fetchSignedIdentity() {
+  try {
+    const result = await window.aksa.request({ method: "identity.claim" });
+    if (!result.claim) {
+      // Honest result when the signing route is inactive.
+      return null;
+    }
+    await fetch("https://api.example.com/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(result),
+    });
+    return result;
+  } catch (err) {
+    if (err.code === 4200 || err.code === 4001) return null;
+    throw err;
+  }
+}
+```
+
+### Inactive Response Shape
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 16,
+  "result": {
+    "claim": null
+  }
+}
 ```
 
 ## Notes
 
-- It runs under the same consent as `profile.get`.
-- The server route is switched off until activation, so today the honest result is `{ claim: null }`. Do not treat that as an error.
-- Your own backend needs a network origin declared in `data.network.allow`, and it is reviewed.
+- Runs under the same user consent as [profile.get](/docs/mini-apps/bridge/method-profile-get).
+- While the server signing route is inactive, `{ claim: null }` is the expected response—do not treat it as a fatal error.
+- Calls to your own backend require declaring the origin in `data.network.allow` in your manifest, which is reviewed during submission.
 
 ## Used By
 
