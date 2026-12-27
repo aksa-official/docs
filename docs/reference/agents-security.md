@@ -10,9 +10,15 @@ Aksa MCP is designed so your AI agent can be genuinely helpful while keeping you
 
 ## Key Handling
 
-- Personal Access Keys start with `aksa_pat_...` and are copied only to your device clipboard — never embedded in shared setup messages, URLs, prompts, or transcripts.
-- OAuth 2.1 access tokens (`aksa_oat_...`) use PKCE S256 and rotating refresh tokens.
-- Store keys only in your agent's Vault, environment variables, or local user config (for example `~/.codex/config.toml`). Never commit them to a git repository.
+Aksa supports two credential types for MCP clients. Both authenticate every request over HTTPS and can be revoked instantly.
+
+| Credential type | Prefix | Storage | Rotation |
+|---|---|---|---|
+| Personal Access Key | `aksa_pat_...` | Agent Vault, env var, or local user config (e.g. `~/.codex/config.toml`) | Manual revoke & recreate in **Settings -> Connect Your Agent** |
+| OAuth 2.1 Access Token | `aksa_oat_...` | Managed by the MCP client with PKCE S256 | Automatic rotating refresh tokens |
+
+> [!WARNING] Never Commit Or Share Keys
+> Personal Access Keys are copied only to your device clipboard. Never embed `aksa_pat_...` or `aksa_oat_...` values in shared setup messages, URLs, prompts, transcripts, or git repositories.
 
 ## Instant Revocation
 
@@ -21,7 +27,18 @@ To disconnect or rotate a key immediately:
 1. Open the **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.
 2. Revoke the agent key or OAuth session.
 
-Subsequent requests fail immediately with HTTP `401`.
+Subsequent requests fail immediately with HTTP `401`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32001,
+    "message": "Unauthorized: invalid or revoked token"
+  }
+}
+```
 
 ## 1-Tap Undo
 
