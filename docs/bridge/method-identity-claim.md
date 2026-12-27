@@ -63,6 +63,17 @@ async function fetchSignedIdentity() {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 16,
+  "method": "identity.claim",
+  "params": {}
+}
+```
+
 ### Inactive Response Shape
 
 ```json
@@ -71,6 +82,19 @@ async function fetchSignedIdentity() {
   "id": 16,
   "result": {
     "claim": null
+  }
+}
+```
+
+### Error Envelope Today
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 16,
+  "error": {
+    "code": 4200,
+    "message": "Scope profile.basic is not open to developer apps"
   }
 }
 ```
