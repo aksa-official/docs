@@ -7,7 +7,7 @@ pitch: Reads the person's email address, with explicit consent, for verified dev
 generated: true
 ---
 
-`profile.getEmail` returns the signed-in user's account email only after explicit consent in a sheet that names your app and only while your developer account is verified.
+Returns the signed-in user's account email address so you can send receipts, digests, or optional follow-ups. Access requires explicit user consent in a sheet that names your app, and is limited to verified developer accounts.
 
 > [!WARNING] Not Open Yet
 > The `profile.email` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `profile.email` are rejected, and calls on device return error `4200`.
@@ -31,11 +31,11 @@ None. Omit `params` or pass `{}`.
 
 ## Errors
 
-| Code | When | Recommended action |
+| Code | Meaning | Recommended action |
 |---|---|---|
-| `4001` | The person denied consent, now or earlier. | Continue without email; never block core features. |
-| `4200` | Scope is not open for developer apps today. | Catch `4200` and degrade gracefully. |
-| `4290` | More than 30 requests in 10 seconds. | Request email at most once per session. |
+| `4001` | Consent denied | The user declined now or earlier. Continue without email and never block core features. |
+| `4200` | Scope not open | `profile.email` is not open to developer apps yet. Catch `4200` and degrade gracefully. |
+| `4290` | Rate limited | More than 30 requests in 10 seconds. Request email at most once per session. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -54,9 +54,7 @@ try {
 }
 ```
 
-### Raw JSON-RPC Request & Responses
-
-Request:
+### JSON-RPC Request Envelope
 
 ```json
 {
@@ -66,6 +64,8 @@ Request:
   "params": {}
 }
 ```
+
+### JSON-RPC Response Envelope
 
 Granted:
 
@@ -92,7 +92,7 @@ Withheld because developer verification is inactive:
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Error Envelope
 
 ```json
 {
