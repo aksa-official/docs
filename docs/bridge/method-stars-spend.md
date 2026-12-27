@@ -30,11 +30,11 @@ None. Send no `params`, or an empty object.
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | Any parameter was sent. This method takes none. |
-| `4200` | The phone could not do it right now. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | When | Recommended action |
+|---|---|---|
+| `-32602` | Any parameter was sent. This method takes none. | Omit `params` or pass `{}`. |
+| `4200` | The phone could not open the wallet sheet right now. | Hide or disable the Stars offer without blocking the app. |
+| `4290` | More than 30 requests in 10 seconds. | Disable the button while a request is in flight. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
@@ -49,13 +49,17 @@ try {
 }
 ```
 
-### Example Responses
+### Raw JSON-RPC Responses
 
 Confirmed in the Aksa wallet sheet:
 
 ```json
 {
-  "ok": true
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": {
+    "ok": true
+  }
 }
 ```
 
@@ -63,7 +67,11 @@ Cancelled or ineligible (signed-out visitor, minor account, or Stars disabled):
 
 ```json
 {
-  "ok": false
+  "jsonrpc": "2.0",
+  "id": 19,
+  "result": {
+    "ok": false
+  }
 }
 ```
 
