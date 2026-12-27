@@ -21,6 +21,22 @@ Use the Reference section to look up exact schemas, limits, error codes, and sec
 | Which fields are allowed in `manifest.json`? | [Manifest](/docs/mini-apps/reference/manifest) |
 | How does my AI agent call Aksa tools? | [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) |
 
+### Standard Bridge Error Envelope
+
+When a Bridge call fails, the host returns a JSON-RPC error object with a numeric `code` and readable `message`:
+
+```json
+{
+  "error": {
+    "code": 4001,
+    "message": "Permission denied for scope actions.checkin"
+  }
+}
+```
+
+> [!TIP] Handle Errors By Code
+> Branch on the numeric `error.code` rather than matching the `message` string. Full retry and fallback guidance is in [Error Codes](/docs/mini-apps/reference/error-codes).
+
 ## Manifest And Checks
 
 - [Manifest](/docs/mini-apps/reference/manifest): every field of `manifest.json` and the rules the automatic checks enforce.
