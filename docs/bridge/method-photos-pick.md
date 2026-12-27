@@ -57,6 +57,17 @@ async function selectPhotos() {
 }
 ```
 
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "method": "photos.pick",
+  "params": {}
+}
+```
+
 ### Error Envelope Today
 
 ```json
