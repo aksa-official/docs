@@ -18,14 +18,29 @@ generated: true
 
 ## What It Teaches
 
-A daily checklist with a computed schedule and an all-complete streak.
+The Sholat Tracker starter app combines a daily 5-prayer checklist (Subuh, Dzuhur, Ashar, Maghrib, Isya) with on-device Kemenag-style prayer-time calculation and an all-5 streak.
+
+> [!NOTE] Restricted Scope Fallback
+> `location.foreground` is reserved for Aksa first-party apps today. When [`location.getCurrent`](/docs/mini-apps/bridge/location-getcurrent) returns `4200` (`scope_not_open`) or permission is denied, fall back to a manual city selector so prayer times still compute offline.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with `oncePerDay: true` so the daily round completes only once all five prayers are checked off. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, seed: legacySeed, names: LEVEL_NAMES });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  seed: legacySeed,
+  names: LEVEL_NAMES
+});
+```
+
+```js
+// Handling location.getCurrent when unavailable or denied
+window.aksa.request({ method: "location.getCurrent" }).catch(() => {
+  showCityPicker();
+});
 ```
 
 ## The Action It Is Built For
