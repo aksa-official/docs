@@ -7,7 +7,10 @@ pitch: Opens the phone's share sheet with text from your app.
 generated: true
 ---
 
-Hands text to the system share sheet. The person chooses where it goes; your app never sees the destination.
+Hands plain text to the device's system share sheet so the user can choose where to send it. Your mini app never sees which app or contact the user picked.
+
+> [!NOTE] Privacy & Open Method
+> `share.open` requires no scope in your manifest. Share only text the user expects to leave the app, and never include personal data they did not enter.
 
 | Property | Value |
 |---|---|
@@ -19,31 +22,52 @@ Hands text to the system share sheet. The person chooses where it goes; your app
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `text` | string | Yes | Up to 16,384 characters. |
+| `text` | string | Yes | Plain text to share, up to 16,384 characters. |
 
 ## Result
 
 | Field | Type | Description |
 |---|---|---|
-| `ok` | boolean | `true` when the sheet opened. |
+| `ok` | boolean | `true` when the system share sheet opened. |
 
 ## Errors
 
-| Code | When |
-|---|---|
-| `-32602` | A parameter is missing, has the wrong type or is over its limit. |
-| `4200` | The phone could not do it right now. |
-| `4290` | More than 30 requests in 10 seconds. |
+| Code | Meaning | Recommended action |
+|---|---|---|
+| `-32602` | Invalid params | `text` is missing, not a string, or exceeds 16,384 characters. Trim or shorten the value before calling. |
+| `4200` | Unavailable | The device could not open the share sheet right now. Show selectable text or fall back to [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write). |
+| `4290` | Rate limited | More than 30 bridge requests in 10 seconds. Briefly disable the Share button after a tap. |
 
 See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how they reach your page.
 
 ## Example
 
 ```js
-await window.aksa.request({
-  method: "share.open",
-  params: { text: "I read 4 pages of the Qur'an today on Aksa" },
-});
+async function shareProgress(summary) {
+  try {
+    const { ok } = await window.aksa.request({
+      method: "share.open",
+      params: { text: summary },
+    });
+    return ok;
+  } catch (err) {
+    if (err.code === 4200) {
+      // Fall back to copying so the user can still share manually.
+      await window.aksa.request({
+        method: "clipboard.write",
+        params: { text: summary },
+      });
+      toast("Share sheet unavailable. Copied to clipboard instead.");
+      return false;
+    }
+    if (err.code === 4290) {
+      toast("Please wait a moment before sharing again.");
+      return false;
+    }
+    toast("Could not open share sheet right now.");
+    return false;
+  }
+}
 ```
 
 ### JSON-RPC Request Envelope
@@ -65,9 +89,7 @@ await window.aksa.request({
 {
   "jsonrpc": "2.0",
   "id": 12,
-  "result": {
-    "ok": true
-  }
+  "result": { "ok": true }
 }
 ```
 
@@ -76,7 +98,7 @@ await window.aksa.request({
 ```json
 {
   "jsonrpc": "2.0",
-  "id": 12,
+  "id": 13,
   "error": {
     "code": 4200,
     "message": "The share sheet could not be opened right now"
@@ -94,11 +116,8 @@ await AksaMini.share("I read 4 pages of the Qur'an today on Aksa");
 
 ## Notes
 
-> [!NOTE] Privacy
-> Share only text the person expects to leave the app. Never silently include personal data they did not enter.
-
-- This is an open method: you do not need to declare any scope in `manifest.json`.
-- If the phone cannot open the share sheet right now (`4200`), show the text in a selectable box or fall back to [clipboard.write](/docs/mini-apps/bridge/clipboard-write).
+- Only call `share.open` from an explicit user gesture such as a **Share** button tap. Never trigger the share sheet on page load.
+- If the phone cannot open the share sheet right now (`4200`), show the text in a selectable box or fall back to [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write).
 
 ## Used By
 
