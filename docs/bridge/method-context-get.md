@@ -7,13 +7,16 @@ pitch: Tells your app where it was opened from and, with consent, who the person
 generated: true
 ---
 
-Returns the app id and, when your app was opened from an Action or a Room, which one. The per-app `userId` is included only after the person has granted `profile.basic`.
+`context.get` tells your mini app where it was launched from—returning your `appId`, the bridge version, and optional `actionId` or `roomId` values when opened from an Action or Room. Call it once on startup before invoking `actions.checkIn`.
 
 | Property | Value |
 |---|---|
 | Scope | None (open method) |
 | Who can use it | Any developer |
 | Status | Available |
+
+> [!NOTE] Standalone Launches
+> When a user opens your app from the catalog or a direct link outside an Action, `actionId` and `roomId` are omitted. Keep your app usable in both modes.
 
 ## Parameters
 
@@ -43,6 +46,29 @@ See [Error Codes](/docs/mini-apps/reference/error-codes) for every code and how 
 const ctx = await window.aksa.request({ method: "context.get" });
 if (ctx.actionId) {
   // Opened from an Action: no need to ask the person to link one.
+  enableCheckInButton(ctx.actionId);
+}
+```
+
+### Example Response (Opened From A Room Action)
+
+```json
+{
+  "v": 1,
+  "appId": "glass-counter",
+  "userId": null,
+  "actionId": "act_water_8_glasses",
+  "roomId": "room_morning_habits"
+}
+```
+
+### Example Response (Standalone Launch)
+
+```json
+{
+  "v": 1,
+  "appId": "glass-counter",
+  "userId": null
 }
 ```
 
