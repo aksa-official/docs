@@ -81,7 +81,7 @@ Response:
 
 - Call `bridge.version` once at startup and cache the result instead of polling it before every request.
 - Every method also fails with `-32601` on a host that does not recognize it, so you can combine version checks with graceful error handling.
-- Pair this with [context.get](/docs/mini-apps/bridge/context-get) when your app needs both host capability info and launch context.
+- Pair this with [context.get](/docs/mini-apps/bridge/method-context-get) when your app needs both host capability info and launch context.
 
 ## Used By
 
