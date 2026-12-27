@@ -7,13 +7,16 @@ pitch: Asks the person to confirm a Star gift or spend in your app.
 generated: true
 ---
 
-The payment hook for the Stars economy. The page only asks with empty params; Aksa owns the confirmation sheet, the preset amounts, and the ledger transfer.
+`stars.spend` opens the host-owned Aksa wallet sheet so a user can send a Star gift or spend Stars in your app. Your page never sets an amount, item, or recipient—Aksa owns the confirmation sheet, preset amounts, and ledger transfer.
 
 | Property | Value |
 |---|---|
 | Scope | None (open method) |
 | Who can use it | Any developer |
 | Status | Available |
+
+> [!NOTE] Keep Core Flows Free
+> Stars spending is optional and may be unavailable for signed-out visitors, minor accounts, or builds where Stars are disabled. Never block your app's primary habit loop behind `stars.spend`.
 
 ## Parameters
 
@@ -45,6 +48,28 @@ try {
   if (e.code === 4200) hideStarsOffer();
 }
 ```
+
+### Example Responses
+
+Confirmed in the Aksa wallet sheet:
+
+```json
+{
+  "ok": true
+}
+```
+
+Cancelled or ineligible (signed-out visitor, minor account, or Stars disabled):
+
+```json
+{
+  "ok": false
+}
+```
+
+> [!CHECKPOINT] Before Shipping Stars
+> - Confirm your app sends no `params` to `stars.spend`.
+> - Handle both `{ "ok": false }` and error code `4200` gracefully without interrupting the user.
 
 ## Notes
 
