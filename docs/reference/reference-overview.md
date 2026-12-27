@@ -11,6 +11,16 @@ Use the Reference section to look up exact schemas, limits, error codes, and sec
 > [!NOTE] Exact Source Of Truth
 > All field limits, error codes, and MCP tool names in this section match the live server validators. When an automatic check or bridge call fails, compare the returned code directly against these tables.
 
+## Quick Lookup
+
+| Question | Go To |
+| --- | --- |
+| Why did my submission fail validation? | [Automatic Checks](/docs/mini-apps/reference/automatic-checks) |
+| What does error `4001`, `4200`, or `4290` mean? | [Error Codes](/docs/mini-apps/reference/error-codes) |
+| How large can my bundle or stored value be? | [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas) |
+| Which fields are allowed in `manifest.json`? | [Manifest](/docs/mini-apps/reference/manifest) |
+| How does my AI agent call Aksa tools? | [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) |
+
 ## Manifest And Checks
 
 - [Manifest](/docs/mini-apps/reference/manifest): every field of `manifest.json` and the rules the automatic checks enforce.
