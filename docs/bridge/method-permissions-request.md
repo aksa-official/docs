@@ -99,6 +99,9 @@ If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its
 const { supported, results } = await AksaMini.requestPermissions(["actions.checkin", "calendar.write"]);
 ```
 
+> [!TIP] Ask At The Moment Of Need
+> Wait until the person taps the feature that needs a scope before calling `permissions.request`. Requesting related scopes together in one prompt reduces interruptions and improves grant rates.
+
 ## Notes
 
 - `denied` is remembered. The person can only change it in Settings > Connected Apps, so do not ask again in a loop.
