@@ -46,7 +46,20 @@ await window.aksa.request({
 });
 ```
 
-### JSON-RPC Envelope
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "share.open",
+  "params": {
+    "text": "I read 4 pages of the Qur'an today on Aksa"
+  }
+}
+```
+
+### JSON-RPC Response Envelope
 
 ```json
 {
@@ -54,6 +67,19 @@ await window.aksa.request({
   "id": 12,
   "result": {
     "ok": true
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "error": {
+    "code": 4200,
+    "message": "The share sheet could not be opened right now"
   }
 }
 ```
