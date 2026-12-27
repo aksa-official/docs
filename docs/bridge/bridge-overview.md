@@ -70,6 +70,27 @@ If you use [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), `AksaMini.mode()
 
 - [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js): the small helper that wraps the bridge and falls back to the browser when there is no host, so you can test a page on its own.
 
+## Example JSON-RPC Envelope
+
+Every `window.aksa.request` call resolves with the method's result object or rejects with a JSON-RPC-style error object:
+
+```json
+// Request: context.get
+{
+  "method": "context.get",
+  "params": {}
+}
+
+// Response (opened from an Action)
+{
+  "v": "1",
+  "appId": "water-tracker",
+  "userId": null,
+  "actionId": "act_9k2mPq7",
+  "roomId": "room_3x8vLn2"
+}
+```
+
 ## Bridge Version & Errors
 
 Every manifest targets `bridge.version: 1` (check at runtime with [bridge.version](/docs/mini-apps/bridge/bridge-version)). Every failure the bridge can return is in [Error Codes](/docs/mini-apps/reference/error-codes).
