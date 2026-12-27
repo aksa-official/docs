@@ -6,7 +6,13 @@ order: 41
 pitch: Connect securely using OAuth 2.1, a Personal Access Key (aksa_pat_...), or Instinct Vault from the Aksa mobile app.
 ---
 
-Every AI agent connection starts inside the **Aksa mobile app -> Settings -> Connect Your Agent**. Aksa supports three authentication methods depending on your client.
+An AI agent needs your permission before it can read your Actions or post on your behalf. Every connection starts inside **Aksa mobile app -> Settings -> Connect Your Agent**, where you choose either automatic browser sign-in (OAuth 2.1) or a Personal Access Key (`aksa_pat_...`).
+
+| Method | Best For | Token Prefix | Setup Flow |
+| --- | --- | --- | --- |
+| **OAuth 2.1** | ChatGPT, Claude, Grok Bot | `aksa_oat_...` | Automatic discovery + Google sign-in |
+| **Personal Access Key** | Codex, Cursor, Claude Code, `curl` | `aksa_pat_...` | Copy key and send in `Authorization` header |
+| **Instinct Vault** | Instinct | `aksa_pat_...` | Key copied to clipboard and stored in Vault |
 
 ## 1. OAuth 2.1 Browser Sign-In (ChatGPT, Claude, Grok Bot)
 
@@ -29,15 +35,24 @@ The flow uses PKCE S256, authorization codes, and rotating refresh tokens. Issue
 | Token | `POST https://aksaspace.com/api/oauth/token` |
 | Revocation | `POST https://aksaspace.com/api/oauth/revoke` |
 
-Unauthenticated requests to `/api/mcp` return HTTP `401` with:
+### Unauthenticated Challenge Response
+
+Requests to `/api/mcp` without a valid bearer token return HTTP `401` so OAuth clients know where to begin discovery:
 
 ```http
+HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer resource_metadata="https://aksaspace.com/.well-known/oauth-protected-resource"
+Content-Type: application/json
+
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid bearer token."
+}
 ```
 
 ## 2. Personal Access Key (`aksa_pat_...`)
 
-Use a Personal Access Key for Codex, Cursor, Claude Code (with header), curl, and custom HTTP clients:
+Use a Personal Access Key for Codex, Cursor, Claude Code (with header), `curl`, and custom HTTP clients:
 
 1. Open **Aksa mobile app -> Settings -> Connect Your Agent**.
 2. Tap **Other** (or **Instinct**).
@@ -46,10 +61,24 @@ Use a Personal Access Key for Codex, Cursor, Claude Code (with header), curl, an
 Send it on every MCP request:
 
 ```http
+POST /api/mcp HTTP/1.1
+Host: aksaspace.com
 Authorization: Bearer aksa_pat_YOUR_KEY
 Content-Type: application/json
 Accept: application/json
 ```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+```
+
+> [!WARNING] Treat Personal Access Keys Like Passwords
+> Never commit an `aksa_pat_...` key to Git, paste it into a public issue, or include it in a query string. If a key leaks, revoke it immediately from **Settings -> Connect Your Agent -> Connected**.
 
 ## 3. Instinct Vault
 
@@ -57,4 +86,9 @@ When you tap **Instinct** in **Aksa mobile app -> Settings -> Connect Your Agent
 
 ## Revoking Access
 
-Open **Aksa mobile app -> Settings -> Connect Your Agent -> Connected** and revoke any key or OAuth session. Revocation takes effect immediately. See [Agent Security](/docs/mini-apps/reference/agent-security).
+Open **Aksa mobile app -> Settings -> Connect Your Agent -> Connected** and revoke any key or OAuth session. Revocation takes effect immediately on the next request.
+
+> [!CHECKPOINT] Verify Your Connection
+> After connecting, run a read-only call such as `tools/list` (HTTP `200`) and confirm the request appears in **Settings -> Agent Activity**.
+
+See [MCP Protocol](/docs/mini-apps/reference/agents-mcp-protocol) for the JSON-RPC wire format and [Agent Security](/docs/mini-apps/reference/agent-security) for token hygiene.
