@@ -7,6 +7,8 @@ pitch: Hindu digital 108 Japa Mala bead counter for sacred mantras (Gayatri & Ma
 generated: true
 ---
 
+Mantra Japa is a digital 108-bead Japa Mala counter for daily Hindu mantra practice (Gayatri and Maha Mrityunjaya) paired with a Puja Trisandya tracker. It models a fixed-length session where completing all 108 beads gates the next mala round.
+
 | Property | Value |
 |---|---|
 | Id | `mantra-japa` |
@@ -18,15 +20,28 @@ generated: true
 
 ## What It Teaches
 
-A fixed count (a mala of 108) that gates the next unit.
+- **Gated fixed count:** Only advance the completed Mala counter once the user reaches bead `108`.
+- **Selectable practice modes:** Switch between mantras and Puja Trisandya windows without losing progress.
+- **Large touch targets:** Keep the primary tap area easy to use eyes-closed on a phone screen.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with these options. A round advances only when a full 108-bead mala is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
 AksaMini.loop(KEY, { unit: "Mala", seed: legacyMalas });
 ```
+
+### Example Mode Table
+
+| Mode | Bead Goal | Typical Window |
+| --- | --- | --- |
+| Gayatri Mantra | 108 | Morning / Dawn |
+| Maha Mrityunjaya | 108 | Evening / Dusk |
+| Puja Trisandya | 3 windows | Dawn, Noon, Dusk |
+
+> [!CHECKPOINT] Guard Against Accidental Double-Taps
+> Debounce or space rapid taps only lightly so intentional counting stays responsive, and ask before resetting a partially completed mala.
 
 ## The Action It Is Built For
 
