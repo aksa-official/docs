@@ -33,9 +33,23 @@ All three storage methods are **open methods**: no scope declaration in `manifes
   }
 }
 
-// Response
+// Response (saved)
 {
-  "ok": true
+  "jsonrpc": "2.0",
+  "id": "save-1",
+  "result": {
+    "ok": true
+  }
+}
+
+// Response (quota full — resolves normally, does not reject)
+{
+  "jsonrpc": "2.0",
+  "id": "save-1",
+  "result": {
+    "ok": false,
+    "reason": "quota"
+  }
 }
 ```
 
@@ -101,4 +115,4 @@ Three additional open methods help your app hand control back to the person with
 | [`clipboard.write`](/docs/mini-apps/bridge/method-clipboard-write) | Copies text (up to 16,384 characters) to the clipboard. |
 | [`ui.close`](/docs/mini-apps/bridge/method-ui-close) | Closes the mini app WebView and returns to Aksa. |
 
-See also [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in) and [Error Codes](/docs/mini-apps/reference/error-codes).
+See also [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), and [Error Codes](/docs/mini-apps/reference/error-codes).
