@@ -6,35 +6,43 @@ order: 10
 pitch: How Stars reach your creator balance, and what Aksa does and does not promise about them.
 ---
 
-> [!WARNING] Coming Soon
-> Earnings and payouts are not available yet. You cannot earn or cash out Stars from a mini app today. This page describes how we plan for them to work, and that plan can change.
+**Stars** are Aksa's creator currency. You can receive Stars from user gifts or by building a mini app that people install and use consistently in their daily Actions. Every earned Star lands in your **creator balance**.
 
-**Stars** are Aksa's creator currency. You can receive Stars from user gifts or by building a mini app that people install and use constantly in their daily Actions. Every earned Star lands in your **creator balance**.
+> [!WARNING] Coming Soon
+> Earnings and payouts are not available yet. You cannot earn or cash out Stars from a mini app today. This page describes the planned model, which may change before launch.
 
 ## Two Balances
 
 | Balance | Whose it is | What it can do |
 |---|---|---|
 | Purchase balance | A person who bought Stars | Spend Stars on gifts. It is closed loop: it cannot be cashed out or sent to someone else. |
-| Creator balance | A creator who earned or received Stars | Can be paid out to an Indonesian bank account once it reaches 1,000 available Stars. |
+| Creator balance | A creator who earned or received Stars | Can be paid out to an Indonesian bank account once it reaches 1,000 available Stars (when payouts open). |
 
-A gift moves the same number of Stars from the giver's purchase balance to the creator's balance. Nothing is created or lost in between. The preset gift sizes are 10, 50, 100 and 500 Stars.
+You can see your creator balance in the **Earnings** tab of the [Developer Studio](/developers/apps). Gifted Stars stay in a rolling 21-day holding period before they become available for payout. See [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts).
 
-## How Stars Reach Your Balance
+## Example Creator Flow
 
-- **Constant Action usage (Engagement Milestone):** When a live mini app is installed and used consistently by a user in verified Actions, your account unlocks **1 Star** each time that user completes at least **10 verified check-ins across 7 distinct days**. One-off opens or repeated single-day check-ins do not trigger Stars.
-- **A Star button on a post:** People can thank the person who posted.
-- **Inside your mini app:** Through `stars.spend` on the bridge. See [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app).
+```js
+// Spend Stars inside your mini app (only when monetization opens).
+try {
+  const res = await window.aksa.request({
+    method: "stars.spend",
+    params: { amount: 10, itemId: "theme-night" },
+  });
+  if (res.ok) unlockItem("theme-night");
+} catch (err) {
+  if (err.code === 4200) showComingSoonBanner();
+}
+```
 
-## What Is Protected
-
-- Every movement is written to an immutable ledger. An entry is never edited. A refund or a fraud reversal is a new entry that exactly cancels the earlier one.
-- Aksa can set a daily gift cap per sender.
-- Stars gifted to you stay in the holding period before you can cash them out. See [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts).
+> [!CHECKPOINT] No External Payments Or Ads
+> Stars is the only monetization path allowed in Aksa mini apps. Do not embed third-party payment SDKs, crypto wallets, or ad networks.
 
 > [!WARNING] Stars Are Not A Promise Of Income
-> Aksa decides how Stars work, can change the rules, and can reverse Stars it believes came from fraud, automation, self-dealing or an error. Do not build a business that depends on a fixed amount.
+> Aksa sets the rules for Stars and can reverse Stars determined to come from fraud, automation, self-dealing, or technical errors. Do not build a business that relies on a fixed payout rate.
 
-## What Is Not Allowed
+## Related
 
-You may not add your own payment or ad code. Stars is the only way an app can earn, and it goes through Aksa. See [Payments And Ads](/docs/mini-apps/policies/payments-and-ads).
+- [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app)
+- [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts)
+- [Payments And Ads](/docs/mini-apps/policies/payments-and-ads)
