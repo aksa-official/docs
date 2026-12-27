@@ -18,14 +18,30 @@ generated: true
 
 ## What It Teaches
 
-Writing a message and handing it to the share sheet.
+The WhatsApp Check-In starter app formats a daily accountability message (`Day N`, habit name, optional note) and hands it to the native OS share sheet via [`share.open`](/docs/mini-apps/bridge/share-open) while counting the user's check-in streak.
+
+> [!NOTE] Restricted Scope Fallback
+> `profile.basic` is reserved for Aksa first-party apps today. If [`profile.get`](/docs/mini-apps/bridge/profile-get) is unavailable or declined, omit the display name or let the user type an optional signature line once and save it via [`storage.set`](/docs/mini-apps/bridge/storage-set).
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+The app calls the shared Loop with `oncePerDay: true` so the day counter advances at most once per calendar day. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Day", oncePerDay: true, seed: legacySeed, names: LEVEL_NAMES });
+AksaMini.loop(KEY, {
+  unit: "Day",
+  oncePerDay: true,
+  seed: legacySeed,
+  names: LEVEL_NAMES
+});
+```
+
+```js
+// Hand off the formatted message to the system share sheet
+await window.aksa.request({
+  method: "share.open",
+  params: { text: "Day " + rounds + " - Completed my daily habit." }
+});
 ```
 
 ## The Action It Is Built For
