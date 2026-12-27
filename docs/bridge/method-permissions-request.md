@@ -7,13 +7,16 @@ pitch: Asks for your declared scopes up front and reports one answer per scope.
 generated: true
 ---
 
-Presents the scopes your manifest declares in one go. Calling it grants nothing by itself: each scope still goes through the normal decision (declared scope, phone gate, remembered answer, consent sheet).
+`permissions.request` prompts the user for one or more scopes declared in your manifest in a single call and returns the decision for each scope. Calling it does not bypass consent—every scope still passes through manifest validation, the platform gate, remembered decisions, and the consent sheet.
 
 | Property | Value |
 |---|---|
 | Scope | None (open method) |
 | Who can use it | Any developer |
 | Status | Available |
+
+> [!WARNING] Respect Remembered Denials
+> If the user denies a scope, Aksa remembers that choice. Do not call `permissions.request` in a loop—hide or degrade the feature instead and let users re-enable it in **Settings > Connected Apps**.
 
 ## Parameters
 
@@ -44,6 +47,17 @@ const { results } = await window.aksa.request({
   params: { scopes: ["actions.checkin", "calendar.write"] },
 });
 if (results["calendar.write"] !== "granted") hideCalendarFeatures();
+```
+
+### Example Response
+
+```json
+{
+  "results": {
+    "actions.checkin": "granted",
+    "calendar.write": "denied"
+  }
+}
 ```
 
 ### With AksaMini
