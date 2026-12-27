@@ -18,15 +18,27 @@ generated: true
 
 ## What It Teaches
 
-A sourced text corpus walked in order, with a translation and a page tracker.
+The Qur'an Daily starter app demonstrates how to walk a sourced, sequential text corpus (Juz Amma) one ayah at a time alongside a translation and a 604-page mushaf progress tracker.
+
+> [!WARNING] Source Attribution Required
+> Scripture and translations must come from a verified source at build time, be embedded inside `index.html`, and cite that source on the page. Never type scripture from memory.
 
 ## How It Uses The Loop
 
-The app calls the shared Loop with these options. A round advances only when a unit is finished. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
+Each finished ayah completes one round and unlocks the next sequential ayah. Passing `legacyDays` as `seed` preserves existing users' levels. See [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable).
 
 ```js
-AksaMini.loop(KEY, { unit: "Ayah", seed: legacyDays });
+AksaMini.loop(KEY, { unit: "Ayah", seed: legacyDays }).then((loop) => {
+  const idx = loop.unit(AYAT.length); // sequential (shuffle omitted)
+  renderAyah(AYAT[idx]);
+});
 ```
+
+| Tracker Field | Purpose |
+|---|---|
+| `page` | Current position in the 604-page mushaf |
+| `dailyTarget` | Pages per day used to estimate khatam date |
+| `lastReadDate` | Local date string (`YYYY-MM-DD`) for streak calculation |
 
 ## The Action It Is Built For
 
