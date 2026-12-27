@@ -7,7 +7,10 @@ pitch: The official starter apps, what each one teaches and the Bridge methods i
 generated: true
 ---
 
-Aksa ships 15 starter mini apps. Each is one small self-contained HTML file with no network calls. Read them to see how a real app uses the Bridge, storage and the [Loop](/docs/mini-apps/guides/make-your-app-repeatable).
+Aksa ships **15 official starter mini apps**. Each is a single self-contained HTML file with no build step and no external network calls. Browse them to see real patterns for the Aksa Bridge, on-device storage, check-ins, and the [Loop](/docs/mini-apps/guides/make-your-app-repeatable).
+
+> [!NOTE] Learn By Pattern
+> Every starter app follows the exact same structure: inline `aksa-mini.css`, inline `aksa-mini.js`, a `manifest.json` declaring `actions.checkin`, and a Level strip that advances only when a unit is completed.
 
 | App | Category | Teaches |
 |---|---|---|
