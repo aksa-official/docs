@@ -6,7 +6,10 @@ order: 0.5
 pitch: Exact rules for manifest.json, automatic checks, security, error codes, quotas, and the Aksa MCP specification.
 ---
 
-The reference is for looking things up. It states the exact rules and contracts; the guides explain how to work with them.
+Use the Reference section to look up exact schemas, limits, error codes, and security boundaries. For walkthroughs and patterns, start in [Guides](/docs/mini-apps/guides/guides-overview).
+
+> [!NOTE] Exact Source Of Truth
+> All field limits, error codes, and MCP tool names in this section match the live server validators. When an automatic check or bridge call fails, compare the returned code directly against these tables.
 
 ## Manifest And Checks
 
