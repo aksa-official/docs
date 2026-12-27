@@ -49,7 +49,22 @@ const { results } = await window.aksa.request({
 if (results["calendar.write"] !== "granted") hideCalendarFeatures();
 ```
 
-### Raw JSON-RPC Response
+### Raw JSON-RPC Request & Response
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "permissions.request",
+  "params": {
+    "scopes": ["actions.checkin", "calendar.write"]
+  }
+}
+```
+
+Response:
 
 ```json
 {
