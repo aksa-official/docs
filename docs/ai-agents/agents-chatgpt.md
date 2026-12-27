@@ -6,7 +6,13 @@ order: 44
 pitch: Connect ChatGPT via browser OAuth 2.1 and build Aksa Mini Apps just by chatting.
 ---
 
-ChatGPT connects to Aksa MCP using OAuth 2.1 — you never need to copy or paste a token.
+ChatGPT connects to Aksa MCP using browser OAuth 2.1, so you never need to copy, paste, or rotate a Personal Access Key manually. Once connected, you can design, upload, inspect, and submit Aksa Mini Apps by chatting in plain English.
+
+| Property | Value |
+| --- | --- |
+| Auth method | OAuth 2.1 (browser sign-in) |
+| Server URL | `https://aksaspace.com/api/mcp` |
+| Token rotation | Automatic |
 
 ## Setup
 
@@ -19,6 +25,9 @@ https://aksaspace.com/api/mcp
 
 3. Sign in with Google on the Aksa consent page and tap **Allow**.
 
+> [!CHECKPOINT] Verify Your Connection
+> After connecting, ask ChatGPT to run `get_me` first. Confirm it returns the Aksa account you expect before creating drafts or Actions.
+
 ## Starter Prompt
 
 ```text
@@ -30,3 +39,9 @@ ChatGPT automatically shares clickable `studioUrl` links so you can inspect your
 ## Disconnecting
 
 Revoke ChatGPT anytime in **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**.
+
+## Related
+
+- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools)
+- [Agent Security](/docs/mini-apps/reference/agents-security)
