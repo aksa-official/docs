@@ -6,11 +6,14 @@ order: 16
 pitch: Build an app that shows a new unit each time the last one is finished, and checks in when it is.
 ---
 
-[Build Your First App](/docs/mini-apps/guides/build-your-first-app) made a counter. This guide makes the other kind of app: one that walks through content. Each time the person finishes a unit, the next one unlocks, and finishing also checks in to their Action. It is the idea behind [Make Your App Repeatable](/docs/mini-apps/guides/make-your-app-repeatable), written with only the bridge so you can see every part.
+> [!CHECKPOINT] Before You Start
+> Make sure you know the basic manifest and bridge request shape from [Build Your First App](/docs/mini-apps/guides/build-your-first-app). Everything in this guide runs offline (`data.network: "none"`) with zero external dependencies.
+
+[Build Your First App](/docs/mini-apps/guides/build-your-first-app) built a counter. This guide builds the second core Aksa pattern: a **daily content app** that walks through a sequence of units one completion at a time, unlocking the next unit and checking in to the user's Action when they finish.
 
 ## The Rule To Build Around
 
-The app moves to the next unit **when a unit is finished, not when the app is opened**. If it moved on every open, a person could skip ahead by opening the app twice, and a unit they never read would count as done.
+Advance to the next unit **only when the user finishes a unit, never when the app opens**. Advancing on open lets someone skip unread units simply by reopening the app twice.
 
 ## Step 1: The Manifest
 
