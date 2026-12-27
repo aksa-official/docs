@@ -57,7 +57,17 @@ async function captureProofPhoto() {
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "method": "camera.takePhoto"
+}
+```
+
+### JSON-RPC Error Envelope
 
 ```json
 {
