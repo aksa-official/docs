@@ -6,17 +6,50 @@ order: 62
 pitch: Streamable HTTP JSON-RPC 2.0, 409 confirmation_required, 3-tier Agent Notifications, 90-day Agent Activity, errors, and rate limits.
 ---
 
-Aksa MCP speaks **JSON-RPC 2.0 over Streamable HTTP** at `POST https://aksaspace.com/api/mcp`.
+The Aksa MCP server is the single door AI agents use to read your Actions, post check-ins, or manage mini apps. It speaks **JSON-RPC 2.0 over Streamable HTTP** at `POST https://aksaspace.com/api/mcp`.
 
 ## Request Headers
 
 ```http
+POST /api/mcp HTTP/1.1
+Host: aksaspace.com
 Authorization: Bearer aksa_pat_YOUR_KEY
 Content-Type: application/json
 Accept: application/json
 ```
 
-OAuth 2.1 clients send `Authorization: Bearer aksa_oat_...` instead.
+OAuth 2.1 clients send `Authorization: Bearer aksa_oat_...` instead. See [Authentication](/docs/mini-apps/ai-agents/agents-authentication) for how to obtain either token.
+
+## Example `tools/call` Request & Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "get_action_link",
+    "arguments": {
+      "actionId": "act_morning_read"
+    }
+  }
+}
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"shortUrl\":\"https://aksaspace.com/a/K9P4Q\"}"
+      }
+    ]
+  }
+}
+```
 
 ## Confirmation Handshake (`409 confirmation_required`)
 
@@ -30,7 +63,20 @@ Five high-impact writes use a two-step confirmation handshake:
 - `join_room`
 - `leave_room`
 
-On the first call without `confirmed: true`, the server returns `409 confirmation_required` with `details.summary`. Show that summary to the person, wait for an explicit **yes**, then resend the exact call with `confirmed: true`.
+On the first call without `confirmed: true`, the server returns `409 confirmation_required`:
+
+```json
+{
+  "ok": false,
+  "code": "confirmation_required",
+  "details": {
+    "summary": "Archive action 'Morning Read' and stop future reminders?"
+  }
+}
+```
+
+> [!CHECKPOINT] Always Wait For Explicit Consent
+> Show `details.summary` to the person, wait for an explicit **yes**, and only then resend the exact call with `"confirmed": true`.
 
 ## 3-Tier Agent Notifications
 
