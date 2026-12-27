@@ -2,7 +2,7 @@
 title: Grok Bot
 tab: guides
 group: AI Agents
-order: 46
+order: 44
 pitch: Connect Grok Bot to Aksa MCP over OAuth 2.1 to build Mini Apps and check in on your Actions.
 ---
 

@@ -2,7 +2,7 @@
 title: ChatGPT
 tab: guides
 group: AI Agents
-order: 44
+order: 42
 pitch: Connect ChatGPT via browser OAuth 2.1 and build Aksa Mini Apps just by chatting.
 ---
 
