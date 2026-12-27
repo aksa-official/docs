@@ -42,6 +42,20 @@ This repo contains the official Aksa for Developers documentation, which can be 
 
 `aksaspace.com/docs/mini-apps` loads directly from `docs.json` and the categorized Markdown files under `docs/`.
 
+## Documentation Sections
+
+Browse the documentation by category, or read the consolidated [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md):
+
+| Section | Overview | Contents |
+|---|---|---|
+| [Guides](docs/guides/) | [Guides Overview](docs/guides/guides-overview.md) | Getting started, local testing, error handling, listing, and publishing |
+| [AI Agents](docs/ai-agents/) | [AI Agents Overview](docs/ai-agents/ai-agents-overview.md) | Authentication and client setup (Claude, ChatGPT, Codex, Cursor, Grok, Instinct) |
+| [Bridge SDK](docs/bridge/) | [Bridge Overview](docs/bridge/bridge-overview.md) | `aksa-mini.js`, permissions, storage, context, actions, and method references |
+| [Reference](docs/reference/) | [Reference Overview](docs/reference/reference-overview.md) | MCP protocol, tools, resources, prompts, security, error codes, and quotas |
+| [Examples](docs/examples/) | [Examples Overview](docs/examples/examples-overview.md) | End-to-end mini-app blueprints and action-family recipes |
+| [Monetization](docs/monetization/) | [Monetization Overview](docs/monetization/monetization-overview.md) | Earning Stars, payouts, holding periods, bank accounts, and refunds |
+| [Policies](docs/policies/) | [Policies Overview](docs/policies/policies-overview.md) | Developer terms, platform policies, privacy, age ratings, and enforcement |
+
 ## Local Validation
 
 Before opening a pull request, validate `docs.json`, frontmatter fields, and draft markers locally with Node.js:
