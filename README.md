@@ -1,13 +1,20 @@
 # Aksa Developer Documentation
 
-Official documentation source for [Aksa Mini-Apps](https://aksaspace.com/docs/mini-apps) and the Aksa Developer Platform. Content in this repository powers the live documentation site at `aksaspace.com/docs/mini-apps`.
+This repo contains the official Aksa for Developers documentation, which can be viewed online [HERE](https://aksaspace.com/docs/mini-apps). Before submitting pull requests, please remember to _fully_ read the [Contributing](CONTRIBUTING.md) guidelines.
 
-## Live Links
+## We welcome your contributions!
+
+* **Issue tracker:** [Aksa Docs & API bugs](https://github.com/aksa-official/docs/issues)
+* **Discussions:** [Aksa feature and improvement requests](https://github.com/aksa-official/docs/discussions)
+* **Pull Requests:** See [CONTRIBUTING.md](https://github.com/aksa-official/docs/blob/main/CONTRIBUTING.md) for types of changes accepted and specific markdown syntax used in the documentation.
+
+## Live Links & Endpoints
 
 - **Documentation:** https://aksaspace.com/docs/mini-apps
 - **Developer Studio:** https://aksaspace.com/developers/apps
-- **LLM Index (`llms.txt`):** https://aksaspace.com/docs/mini-apps/llms.txt
-- **MCP Endpoint:** https://aksaspace.com/api/mcp
+- **LLM Index:** https://aksaspace.com/docs/mini-apps/llms.txt
+- **Full LLM Context:** https://aksaspace.com/docs/mini-apps/llms-full.txt
+- **Remote MCP Server:** https://aksaspace.com/api/mcp
 
 ## Repository Layout
 
@@ -24,15 +31,34 @@ Official documentation source for [Aksa Mini-Apps](https://aksaspace.com/docs/mi
 │   ├── monetization/          # Payments and monetization guides
 │   └── policies/              # Developer terms and platform policies
 ├── CONTRIBUTING.md            # Contribution guidelines and style rules
-└── .github/                   # Issue and pull request templates
+├── CODE_OF_CONDUCT.md         # Contributor Covenant Code of Conduct
+├── SECURITY.md                # Security policy and vulnerability reporting
+├── LICENSE                    # CC BY-SA 4.0 license for documentation
+├── LICENSE-CODE               # MIT license for code samples
+└── .github/                   # Workflows, issue templates, and PR template
 ```
 
 `aksaspace.com/docs/mini-apps` loads directly from `docs.json` and the categorized Markdown files under `docs/`.
 
-## Contributing
+## Local Validation
 
-Found a typo, broken link, outdated example, or missing detail? Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Before opening a pull request, validate `docs.json`, frontmatter fields, and draft markers locally with Node.js:
 
-## Reporting Issues
+```sh
+node scripts/validate-docs.mjs
+```
 
-To report documentation bugs or request new guides, open an issue using the [Documentation Issue template](.github/ISSUE_TEMPLATE/docs-issue.md).
+## Need Some Help?
+
+- Manage your apps and credentials in [Developer Studio](https://aksaspace.com/developers/apps).
+- Connect an AI agent from the Aksa mobile app via **Settings -> Connect Your Agent**.
+- Ask questions, share feedback, or propose improvements in [GitHub Discussions](https://github.com/aksa-official/docs/discussions) or report bugs in [GitHub Issues](https://github.com/aksa-official/docs/issues).
+
+## License
+
+This repository is dual-licensed:
+
+- **Documentation:** Licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](LICENSE) (CC BY-SA 4.0).
+- **Code Samples:** Licensed under the [MIT License](LICENSE-CODE).
+
+Aksa trademarks, logos, and brand assets are not covered by these licenses. See the [Aksa Developer Terms](https://aksaspace.com/docs/mini-apps/policies/developer-terms) for trademark and brand usage guidelines.
