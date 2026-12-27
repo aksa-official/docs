@@ -49,7 +49,20 @@ try {
 }
 ```
 
-### Raw JSON-RPC Error (current behavior)
+### Raw JSON-RPC Request & Error (current behavior)
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 22,
+  "method": "notifications.status",
+  "params": {}
+}
+```
+
+Error:
 
 ```json
 {
