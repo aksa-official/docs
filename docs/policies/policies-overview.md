@@ -6,7 +6,10 @@ order: 0.5
 pitch: The rules for everyone who publishes a mini app, and what happens when one is broken.
 ---
 
-These pages are the rules behind the checks and the review. Read the agreements before you submit your first app.
+These pages define the rules behind Aksa's automatic submission checks and human app review. Read them before you submit your first mini app so your version passes review on the first try.
+
+> [!NOTE] Automated Checks First
+> Many policy rules (network origins, banned payment/ad SDKs, age rating, and manifest scopes) are enforced automatically on submit. Review the exact error codes in [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
 
 ## Agreements
 
