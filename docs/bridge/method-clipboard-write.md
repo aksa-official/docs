@@ -104,10 +104,19 @@ If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its
 const copied = await AksaMini.copy(shareLink);
 ```
 
+> [!TIP] Show Confirmation State Briefly
+> After `clipboard.write` resolves with `{ ok: true }`, swap the button label to **Copied** for 2 seconds and disable re-taps during that window to match the host throttle and avoid `4290`.
+
 ## Notes
 
 - Only call `clipboard.write` from an explicit user gesture such as a **Copy** button tap. Never copy silently on page load.
 - For sharing links or text to other apps, prefer [share.open](/docs/mini-apps/bridge/method-share-open) instead of the clipboard.
+
+## See Also
+
+- [share.open](/docs/mini-apps/bridge/method-share-open) — Open the native share sheet for links and text.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes including `4200` and `4290`.
+- [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) — Helper wrapper exposing `AksaMini.copy()`.
 
 ## Used By
 
