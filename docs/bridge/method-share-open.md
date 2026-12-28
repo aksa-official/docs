@@ -114,10 +114,23 @@ If your page embeds [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js), use its
 await AksaMini.share("I read 4 pages of the Qur'an today on Aksa");
 ```
 
+> [!TIP] Keep Shared Text Concise And Actionable
+> Include a clear summary and avoid dumping raw IDs or internal state. If the user is on a device where `share.open` returns `4200`, fall back to [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) so they can still paste it elsewhere.
+
+> [!CHECKPOINT] Before Calling `share.open`
+> - Only invoke `share.open` directly inside a user gesture handler (such as a **Share** button click).
+> - Handle `4200` and `4290` gracefully, and trim `text` so it stays well under the 16,384-character limit.
+
 ## Notes
 
 - Only call `share.open` from an explicit user gesture such as a **Share** button tap. Never trigger the share sheet on page load.
 - If the phone cannot open the share sheet right now (`4200`), show the text in a selectable box or fall back to [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write).
+
+## See Also
+
+- [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) — Copy text as a fallback when the share sheet is unavailable.
+- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in before offering to share progress.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes and retry guidance.
 
 ## Used By
 
