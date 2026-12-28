@@ -21,12 +21,31 @@ You do not need command-line tools to validate a bundle:
 1. Ask your connected AI agent: *"Check if my Mini App is ready to go live."*
 2. Your agent calls `upload_mini_app_bundle` (running the exact `checkMiniAppSubmission` validation rules) and `check_mini_app_live` to verify bundle health, manifest fields, scopes, and serving status.
 
+Request:
+
 ```json
 {
-  "name": "check_mini_app_live",
-  "arguments": {
-    "appId": "app_daily_steps"
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "check_mini_app_live",
+    "arguments": {
+      "appId": "app_daily_steps"
+    }
   }
+}
+```
+
+Response:
+
+```json
+{
+  "ok": true,
+  "status": "ready",
+  "bundleBytes": 18432,
+  "errors": [],
+  "warnings": []
 }
 ```
 
@@ -56,5 +75,10 @@ Once your app is approved and live, open **Applications -> `<Your App>` -> Test 
 
 To iterate on an existing app, ask your agent to load the current source with `get_mini_app({ appId, includeBundle: true })`, apply your changes, bump `manifest.version`, re-upload with `upload_mini_app_bundle`, and run `check_mini_app_live({ appId })` before resubmitting.
 
+> [!TIP] Test Both Color Modes Early
+> Toggle light and dark themes in browser preview before uploading. Hardcoded hex colors that look fine on light backgrounds often fail contrast checks in Aksa dark mode.
+
 > [!CHECKPOINT] Ready For Review?
 > Before submitting, confirm the app renders cleanly at 390 px width, handles `no_host` / `4001` / `4200` gracefully, and passes `check_mini_app_live`.
+
+See also [Automatic Checks](/docs/mini-apps/reference/automatic-checks), [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting), and [Review And Publishing](/docs/mini-apps/guides/review-and-publishing).
