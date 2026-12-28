@@ -94,6 +94,10 @@ try {
 > [!TIP] Design A Name-Optional UI
 > Build your greeting and empty states so they look finished without a name, username, or photo. That keeps your app ready for both denied consent (`4001`) and the current reserved state (`4200`).
 
+> [!CHECKPOINT] Before Requesting Profile Data
+> - Do not declare `profile.basic` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Always wrap `profile.get` in `try/catch` and handle both `4001` and `4200` with a neutral fallback greeting.
+
 ## Notes
 
 - The first call opens a consent sheet. A denial is remembered and reported as `4001`.
@@ -102,6 +106,8 @@ try {
 
 ## See Also
 
+- [identity.claim](/docs/mini-apps/bridge/method-identity-claim) — Signed per-app identity proof under the same `profile.basic` consent.
+- [profile.getEmail](/docs/mini-apps/bridge/method-profile-getemail) — Separate opt-in email scope.
 - [context.get](/docs/mini-apps/bridge/method-context-get) — Launch context and per-app `userId`.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling personal data.
