@@ -6,7 +6,9 @@ order: 60
 pitch: Exact reference for all 31 Aksa MCP tools, confirmation rules, notification tiers, URLs, shortlinks, and Undo eligibility.
 ---
 
-Aksa MCP exposes **31 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
+Aksa MCP lets connected AI agents read your Aksa context, create Actions, submit check-ins, and build Mini Apps on your behalf—while keeping destructive or sensitive steps behind explicit confirmations.
+
+It exposes **31 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
 
 - **Tier 1 (`push_and_in_app`):** Mobile push + in-app notification + `agentActivity`.
 - **Tier 2 (`in_app_only`):** In-app notification + `agentActivity` (no push buzz; never mentions "undo").
@@ -80,7 +82,12 @@ Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 > [!NOTE] Total Tool Count
 > 11 read + 2 diagnostics/analytics + 5 actions/posts + 4 mini apps + 5 rooms/social + 4 account/utility = **31 MCP tools**.
 
+> [!TIP] Search Before Creating Actions
+> Call `discover({ section: "actions", query })` before `create_action` so your agent can reuse an existing bundled Action template instead of creating a duplicate.
+
 ## Example `tools/call` (`get_action_link`)
+
+### Request
 
 ```json
 {
@@ -96,8 +103,46 @@ Both are read-only, Tier 3 (`activity_only`), and never trigger Undo.
 }
 ```
 
+### Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 21,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"actionId\":\"act_morning_walk_01\",\"shortUrl\":\"https://aksaspace.com/a/MWK01\",\"requiresApp\":false,\"completionMode\":\"direct\",\"proofType\":\"self_confirm\"}"
+      }
+    ]
+  }
+}
+```
+
+### Confirmation Required (`409 confirmation_required`)
+
+Tools marked **409 confirmation_required** return a structured preview on the first call. Ask the user to confirm in plain English, then resend the same arguments with `confirmed: true`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 22,
+  "result": {
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"status\":409,\"code\":\"confirmation_required\",\"summary\":\"Archive Morning Walk? History is preserved and you can create a new Action anytime.\"}"
+      }
+    ]
+  }
+}
+```
+
 ## Related
 
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
 - [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts)
 - [Agent Security](/docs/mini-apps/reference/agents-security)
+- [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas)
