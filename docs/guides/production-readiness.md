@@ -6,7 +6,7 @@ order: 22
 pitch: A checklist to run through before you submit a version that real people will open.
 ---
 
-Passing automated checks only gets your build into the review queue. Use this checklist to clear human review quickly and ship a mini app that holds up when real people open it inside Aksa.
+Passing automated checks only gets your build into the review queue. Use this checklist—on your own or by asking your connected AI agent—to clear human review quickly and ship a mini app that holds up when real people open it inside Aksa.
 
 ## Minimal Production `manifest.json`
 
@@ -73,5 +73,30 @@ Passing automated checks only gets your build into the review queue. Use this ch
 - Upload a clean, square logo (PNG, JPEG, or WebP, at least `256×256` px). It is shown in a rounded square, so keep the edges free.
 - Confirm your universal share links use `https://aksaspace.com/app/<id>` (not `apps.aksaspace.com`).
 
+### Example: Ready-To-Publish `check_mini_app_live` Response
+
+```json
+{
+  "appId": "daily-water-log",
+  "live": true,
+  "status": "live",
+  "liveVersion": "1.0.0",
+  "ageRating": 0,
+  "publicCatalog": true,
+  "universalLink": "https://aksaspace.com/app/daily-water-log",
+  "checks": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  }
+}
+```
+
 > [!CHECKPOINT] After Launch
 > Once published, call `check_mini_app_live({ appId })` to confirm the live version and `ageRating`, scan the QR code in **Applications -> Test On Device**, and enable **Show In Public Catalog** in **Applications -> Settings** when you want your app listed on `aksaspace.com/apps`. Keep your contact email current so reviewers can reach you.
+
+## See Also
+
+- [Automatic Checks](/docs/mini-apps/reference/automatic-checks) — Exact validations run on upload and submit.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Every Bridge and JSON-RPC error code your app should handle.
+- [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas) — Bundle size, storage, and Bridge rate limits.
