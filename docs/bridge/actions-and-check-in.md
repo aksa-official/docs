@@ -6,7 +6,7 @@ order: 3
 pitch: How your app opens from an Action and how a check-in completes it.
 ---
 
-In Aksa, a mini app does its real work inside an **Action**—a recurring habit or task that people track together in a Room. When someone picks your app for their Action, your page opens right inside Aksa, knows which Action launched it, and posts a check-in card back to the Room when they finish.
+In Aksa, a mini app does its real work inside an **Action**—a recurring habit or task that people track together in a Room. When someone picks your app for their Action, your page opens right inside Aksa, automatically knows which Action launched it, and posts a check-in card back to the Room when they finish. No separate login or manual link pasting is required inside an Action.
 
 ## How An Action Opens Your App
 
@@ -49,6 +49,7 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
 ```json
 // Request: actions.checkIn
 {
+  "jsonrpc": "2.0",
   "id": "checkin-1",
   "method": "actions.checkIn",
   "params": {
@@ -65,7 +66,11 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
 
 // Response
 {
-  "ok": true
+  "jsonrpc": "2.0",
+  "id": "checkin-1",
+  "result": {
+    "ok": true
+  }
 }
 ```
 
@@ -103,5 +108,8 @@ Outside Aksa, or when someone opens your app directly from a link or the [Public
 > - You read `context.get` instead of asking for an Action link inside an Action.
 > - `actions.checkIn` sends real fields (`actionId`, `summary`, `score`), not unrecognised keys.
 > - `actions.checkin` is declared in `manifest.bridge.scopes`.
+
+> [!TIP] Handle Check-In Errors Gracefully
+> If `actions.checkIn` fails (for example, `4200` when the scope is missing or `4290` on rate limit), keep the user's progress saved in storage and show a clear retry button. See [Error Codes](/docs/mini-apps/reference/error-codes) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully).
 
 See also [Storage And Context](/docs/mini-apps/bridge/storage-and-context) and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
