@@ -6,7 +6,7 @@ order: 15
 pitch: Give your app a level and a next unit with the shared Loop, so every visit is new.
 ---
 
-Aksa habits are built to be repeated day after day. The shared **Loop** helper in `aksa-mini.js` gives any Mini App honest progression: one **round** equals one completed unit of the habit, finishing a round unlocks the next unit, and cumulative rounds map to levels.
+Think of the shared **Loop** helper in `aksa-mini.js` like a smart bookmark for a daily habit: it remembers where someone left off, only turns the page when they finish today's round, and rewards steady progress with levels.
 
 All official starter apps use this pattern. Browse working implementations in [Examples](/docs/mini-apps/examples/examples-overview).
 
