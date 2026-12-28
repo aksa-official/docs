@@ -6,9 +6,14 @@ order: 20
 pitch: Decision table mapping all 24 Aksa Action proof types to MCP direct submit vs. mobile app handoff.
 ---
 
+Think of an **Action proof type** as the way someone proves they finished a habit—whether by tapping a button, logging a number, uploading a photo, or running a timer. Some proof types can be completed directly by an AI agent over MCP, while others need the Aksa mobile app so a camera, timer, or location sensor can verify the work.
+
 Before calling `create_action`, benchmark against `discover({ section: "actions", query })` and deduplicate against `list_actions`. Then pick the proof type whose verification level matches the habit.
 
 Every MCP write goes to `POST https://aksaspace.com/api/mcp` with JSON-RPC 2.0. `create_action` and direct `submit` execute in **1 step** with **1-tap Undo** in Agent Activity.
+
+> [!NOTE] Direct Submit vs. App Handoff
+> Use `mcp_direct` types when an agent already has the proof (like a count, short note, or completed digest). Use `app_required` types when the person must do something on their phone (like running a timer or scanning a QR code).
 
 ## Proof Type Decision Table
 
