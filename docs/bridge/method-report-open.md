@@ -92,11 +92,24 @@ reportButton.addEventListener("click", openReportSheet);
 }
 ```
 
+> [!TIP] Keep Reporting Easy To Find
+> Place a clearly labeled **Report** button in your settings or footer menu so users can always reach the host's report sheet in one or two taps without hunting through nested screens.
+
+> [!CHECKPOINT] Before Wiring `report.open`
+> - Pass no `params` (or `{}`): any parameter triggers `-32602`.
+> - Only show a submission confirmation message when `ok` is `true`; cancellation returns `ok: false`.
+
 ## Notes
 
 - Trigger `report.open` only from a clear user action, such as a **Report** link in your settings or footer menu.
 - Never show a fake confirmation when `ok` is `false`.
 - See [Developer Policy](/docs/mini-apps/policies/developer-policy) for safety and reporting requirements.
+
+## See Also
+
+- [ui.close](/docs/mini-apps/bridge/method-ui-close) — Return the user to Aksa when appropriate.
+- [Developer Policy](/docs/mini-apps/policies/developer-policy) — Safety, moderation, and in-app reporting requirements.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes including `-32602` and `4200`.
 
 ## Used By
 
