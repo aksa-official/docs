@@ -6,7 +6,7 @@ order: 62
 pitch: Streamable HTTP JSON-RPC 2.0, 409 confirmation_required, 3-tier Agent Notifications, 90-day Agent Activity, errors, and rate limits.
 ---
 
-The Aksa MCP server is the single door AI agents use to read your Actions, post check-ins, or manage mini apps. You do not need to write HTTP requests by hand when using a connected agent; this page documents the underlying **JSON-RPC 2.0 over Streamable HTTP** contract at `POST https://aksaspace.com/api/mcp`.
+The Aksa MCP server is the single door AI agents use to read your Actions, post check-ins, or manage mini apps. You do not need to write HTTP requests by hand when using a connected agent; think of **JSON-RPC 2.0 over Streamable HTTP** as a simple request-and-reply envelope sent to `POST https://aksaspace.com/api/mcp`.
 
 ## Request Headers
 
@@ -19,6 +19,17 @@ Accept: application/json
 ```
 
 OAuth 2.1 clients send `Authorization: Bearer aksa_oat_...` instead. See [Authentication](/docs/mini-apps/ai-agents/agents-authentication) for how to obtain either token.
+
+## Example `tools/list` Discovery Request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+```
 
 ## Example `tools/call` Request & Response
 
