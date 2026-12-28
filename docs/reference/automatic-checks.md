@@ -11,6 +11,26 @@ Every Mini App bundle passes through automated validation in **App Checker**, du
 > [!NOTE] Run Checks Before Submitting
 > Use the `check_mini_app` MCP tool or **App Checker** in Developer Studio to catch manifest and CSP issues locally before creating a submission version. See [Local Testing](/docs/mini-apps/guides/local-testing).
 
+### Example MCP Validation Call
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 42,
+  "method": "tools/call",
+  "params": {
+    "name": "check_mini_app",
+    "arguments": {
+      "appId": "app_daily_steps"
+    }
+  }
+}
+```
+
+Response:
+
 ```json
 {
   "ok": false,
@@ -44,8 +64,15 @@ Every Mini App bundle passes through automated validation in **App Checker**, du
 
 ## Warnings
 
-- The page uses a network API and you declared origins: check it only reaches those origins.
-- The page uses `localStorage` or similar directly: served apps run sandboxed where DOM storage may not work. Use the bridge.
-- You declared network origins: declared-network apps are not served yet.
-- The page navigates away: off-origin navigation is handed to the system browser.
-- New scopes since the live version: a full review is needed.
+| Warning | Why it appears |
+|---|---|
+| Network API used with declared origins | Confirms the page only calls the origins listed in `data.network.allow`. |
+| Direct `localStorage` usage | Served apps run sandboxed where DOM storage may be unavailable. Prefer [Bridge Storage](/docs/mini-apps/bridge/storage-and-context). |
+| Declared network origins present | Declared-network apps are not served yet. |
+| Off-origin navigation | External links open in the system browser instead of the Mini App WebView. |
+| New scopes since the live version | Triggers a full human review before publishing. |
+
+> [!TIP] Fix Errors Top To Bottom
+> Manifest errors (like `manifest.id` or `manifest.ageRating`) are checked first and can hide downstream warnings until resolved. Re-run `check_mini_app` after each fix until `errors` is empty.
+
+See also [Error Codes](/docs/mini-apps/reference/error-codes), [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas), and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
