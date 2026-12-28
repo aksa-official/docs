@@ -81,11 +81,24 @@ async function pickContact() {
 }
 ```
 
+> [!TIP] Support Manual Entry First
+> Build contact-related forms so typing a name, handle, or phone number works without `contacts.pick`. That keeps your app shippable today and resilient if a user declines permission later.
+
+> [!CHECKPOINT] Before Using `contacts.pick`
+> - Do not declare `contacts.pick` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap calls in `try/catch` and handle both `4001` and `4200` with a manual entry fallback.
+
 ## Notes
 
 - Do not declare `contacts.pick` in your submission manifest while the scope is closed, or review will reject the build.
-- When `contacts.pick` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
+- When `contacts.pick` opens, it will require a verified developer and a first-call consent sheet that users can revoke in **Settings > Connected Apps**.
 - See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
+
+## See Also
+
+- [share.open](/docs/mini-apps/bridge/method-share-open) — Share text with any contact via the system share sheet without needing address book access.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling personal and contact data.
 
 ## Used By
 
