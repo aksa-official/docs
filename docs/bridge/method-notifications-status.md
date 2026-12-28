@@ -7,7 +7,7 @@ pitch: Reads whether notifications are on.
 generated: true
 ---
 
-Checks whether the signed-in user currently has notifications turned on for your mini app so you can keep your settings screen accurate. This scope is currently reserved and returns `4200` until it opens to verified developers.
+Checks whether the signed-in user currently has notifications turned on for your mini app so your settings screen can reflect the real state without guessing. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
 > The `notifications` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `notifications` are rejected, and calls on device return error `4200`.
@@ -73,11 +73,26 @@ try {
 }
 ```
 
+> [!TIP] Hide Unavailable Controls
+> Check notification status once when your settings screen opens. When the bridge answers `4200`, hide the notification toggle completely instead of showing a switch that cannot be turned on yet.
+
+> [!CHECKPOINT] Before Checking Notification Status
+> - Do not declare `notifications` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap `notifications.status` in `try/catch` and treat `4200` as unavailable and `4001` as disabled.
+
 ## Notes
 
 - Check [bridge.version](/docs/mini-apps/bridge/method-bridge-version) and handle `4200` gracefully before showing notification UI.
 - When it ships, users can revoke permission anytime in **Settings > Connected Apps**.
-- Requires a verified developer account. See [notifications.subscribe](/docs/mini-apps/bridge/method-notifications-subscribe) and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
+- Requires a verified developer account.
+
+## See Also
+
+- [notifications.subscribe](/docs/mini-apps/bridge/method-notifications-subscribe) — Ask the user for permission to send notifications.
+- [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
+- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 
 ## Used By
 
