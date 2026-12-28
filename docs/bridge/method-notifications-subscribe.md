@@ -7,7 +7,7 @@ pitch: Asks to send notifications through Aksa.
 generated: true
 ---
 
-Asks the signed-in user for permission to send notifications through Aksa, such as habit reminders or streak alerts. This scope is currently reserved and will open to verified developers in a future release.
+Asks the signed-in user for permission to send notifications through Aksa, such as habit reminders or streak alerts. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
 > The `notifications` scope is not open to developer apps yet. Sensitive permissions are rolling out step by step; for now, apps can use check-in and calendar scopes. Submissions declaring `notifications` are rejected, and calls on device return error `4200`.
@@ -73,11 +73,26 @@ try {
 }
 ```
 
+> [!TIP] Use Calendar Reminders As A Fallback
+> While `notifications` is reserved, offer [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) when a user taps a reminder button so they still get a working reminder without a dead end.
+
+> [!CHECKPOINT] Before Requesting Notifications
+> - Do not declare `notifications` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Only call `notifications.subscribe` from an explicit user action, and handle both `4001` and `4200` without blocking core app flows.
+
 ## Notes
 
 - Do not make core features depend on this method while it returns `4200`. Check [bridge.version](/docs/mini-apps/bridge/method-bridge-version) and handle `4200` gracefully.
 - When it ships, the first call opens a consent sheet and users can revoke it anytime in **Settings > Connected Apps**.
-- Requires a verified developer account. See [notifications.status](/docs/mini-apps/bridge/method-notifications-status) and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
+- Requires a verified developer account.
+
+## See Also
+
+- [notifications.status](/docs/mini-apps/bridge/method-notifications-status) — Check whether notifications are already enabled.
+- [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
+- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 
 ## Used By
 
