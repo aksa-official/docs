@@ -81,11 +81,25 @@ async function readDailySteps() {
 }
 ```
 
+> [!TIP] Keep Manual Logging As Primary
+> Design activity and step trackers so manual entry works smoothly on its own. When `health.read` opens, it can pre-fill the input rather than blocking the screen on a permission grant.
+
+> [!CHECKPOINT] Before Using `health.read`
+> - Do not declare `health.read` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap calls in `try/catch` and fall back to manual step or activity entry on both `4001` and `4200`.
+
 ## Notes
 
 - Do not declare `health.read` in your submission manifest while the scope is closed, or review will reject the build.
-- When `health.read` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
+- When `health.read` opens, it will require a verified developer and a first-call consent sheet that users can revoke in **Settings > Connected Apps**.
 - See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
+
+## See Also
+
+- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a completed daily check-in after logging steps.
+- [storage.set](/docs/mini-apps/bridge/method-storage-set) — Persist manually logged step counts locally on the device.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling sensitive health and activity data.
 
 ## Used By
 
