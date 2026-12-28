@@ -95,13 +95,13 @@ await AksaMini.store.remove("draft");
 > [!NOTE] Idempotent Cleanup
 > Calling `storage.remove` on an unset key returns `{ ok: true }`. Use it freely when resetting drafts or pruning old records to free up quota for [storage.set](/docs/mini-apps/bridge/method-storage-set).
 
-## Related
+## See Also
 
-- [storage.get](/docs/mini-apps/bridge/method-storage-get)
-- [storage.set](/docs/mini-apps/bridge/method-storage-set)
-- [Storage And Context](/docs/mini-apps/bridge/storage-and-context)
+- [storage.get](/docs/mini-apps/bridge/method-storage-get) — Read a stored value before deciding whether to remove it.
+- [storage.set](/docs/mini-apps/bridge/method-storage-set) — Write or overwrite a value in on-device storage.
+- [Storage And Context](/docs/mini-apps/bridge/storage-and-context) — Overview of isolated per-app storage and quotas.
 
-> [!TIP] Safe To Call On Reset
+> [!TIP] Clear In-Memory State After Removal
 > Because `storage.remove` succeeds cleanly even when a key is missing, you can run it unconditionally during a Reset Progress flow and then clear your in-memory copy of that key.
 
 ## Used By
