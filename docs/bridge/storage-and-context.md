@@ -53,6 +53,38 @@ All three storage methods are **open methods**: no scope declaration in `manifes
 }
 ```
 
+### Example: Read A Key (`storage.get`)
+
+```json
+// Request: storage.get
+{
+  "jsonrpc": "2.0",
+  "id": "get-1",
+  "method": "storage.get",
+  "params": {
+    "key": "water.glasses"
+  }
+}
+
+// Response (key found)
+{
+  "jsonrpc": "2.0",
+  "id": "get-1",
+  "result": {
+    "value": "3"
+  }
+}
+
+// Response (key not set)
+{
+  "jsonrpc": "2.0",
+  "id": "get-1",
+  "result": {
+    "value": null
+  }
+}
+```
+
 ```js
 const raw = await window.aksa.request({
   method: "storage.get",
