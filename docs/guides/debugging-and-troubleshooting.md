@@ -8,6 +8,11 @@ pitch: Fix Mini App issues quickly with your AI agent, check_mini_app_live, and 
 
 If your mini app looks fine in a browser but behaves strangely inside Aksa, it is almost always a security policy, storage, or missing-permission rule. Start by asking your AI agent to inspect your live app—or jump straight to the symptom tables below.
 
+> [!TIP] Fastest Path To A Fix
+> 1. Run `check_mini_app_live({ appId })` to rule out status, `ageRating`, or catalog issues.
+> 2. Check the exact Bridge error `code` in the table below.
+> 3. Confirm you handle both rejected JSON-RPC errors and resolved `{ ok: false }` results.
+
 ## Ask Your AI Agent To Diagnose (No Coding Needed)
 
 Connect your agent in **Aksa mobile app -> Settings -> Connect Your Agent** and describe what looks wrong. Your agent can:
@@ -63,6 +68,19 @@ Start with the symptom tables below if you want to diagnose a problem directly. 
   "error": {
     "code": 4001,
     "message": "User denied permission for actions.checkin"
+  }
+}
+```
+
+### Example Cancellation Result (`ok: false`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "ok": false,
+    "reason": "cancelled"
   }
 }
 ```
