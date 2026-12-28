@@ -6,7 +6,7 @@ order: 62
 pitch: Streamable HTTP JSON-RPC 2.0, 409 confirmation_required, 3-tier Agent Notifications, 90-day Agent Activity, errors, and rate limits.
 ---
 
-The Aksa MCP server is the single door AI agents use to read your Actions, post check-ins, or manage mini apps. It speaks **JSON-RPC 2.0 over Streamable HTTP** at `POST https://aksaspace.com/api/mcp`.
+The Aksa MCP server is the single door AI agents use to read your Actions, post check-ins, or manage mini apps. You do not need to write HTTP requests by hand when using a connected agent; this page documents the underlying **JSON-RPC 2.0 over Streamable HTTP** contract at `POST https://aksaspace.com/api/mcp`.
 
 ## Request Headers
 
@@ -77,6 +77,21 @@ On the first call without `confirmed: true`, the server returns `409 confirmatio
 
 > [!CHECKPOINT] Always Wait For Explicit Consent
 > Show `details.summary` to the person, wait for an explicit **yes**, and only then resend the exact call with `"confirmed": true`.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "method": "tools/call",
+  "params": {
+    "name": "archive_action",
+    "arguments": {
+      "actionId": "act_morning_read",
+      "confirmed": true
+    }
+  }
+}
+```
 
 ## 3-Tier Agent Notifications
 
