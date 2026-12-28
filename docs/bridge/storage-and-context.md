@@ -61,6 +61,35 @@ const raw = await window.aksa.request({
 // raw => { value: "3" } (or { value: null } when the key is not set)
 ```
 
+With the [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) helper, you can read and write JSON objects directly:
+
+```js
+await AksaMini.store.setJSON("app.state.v1", { glasses: 3, goal: 8 });
+const state = await AksaMini.store.getJSON("app.state.v1", { glasses: 0, goal: 8 });
+```
+
+### Example: Remove A Key
+
+```json
+// Request: storage.remove
+{
+  "id": "rm-1",
+  "method": "storage.remove",
+  "params": {
+    "key": "water.glasses"
+  }
+}
+
+// Response
+{
+  "jsonrpc": "2.0",
+  "id": "rm-1",
+  "result": {
+    "ok": true
+  }
+}
+```
+
 > [!WARNING] Use The Bridge, Not `localStorage`
 > Served mini apps run in a sandboxed WebView where direct DOM storage (`localStorage` / `sessionStorage`) may be cleared or blocked. The [Automatic Checks](/docs/mini-apps/reference/automatic-checks) warn when a page calls `localStorage` directly.
 
