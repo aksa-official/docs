@@ -6,7 +6,7 @@ order: 0.5
 pitch: How your page talks to Aksa, and which page to open for what.
 ---
 
-Your mini app is a single self-contained web page, and the **Aksa Bridge** (`window.aksa`) is the only channel it has to talk to the host app: who opened it, which Action it belongs to, saving data on the device, and recording check-ins. Every call outside the page goes through the bridge, and scoped methods require a matching declaration in `manifest.json`.
+Your mini app is a single self-contained web page, and the **Aksa Bridge** (`window.aksa`) is the only channel it has to talk to the host app: who opened it, which Action it belongs to, saving data on the device, and recording check-ins. In plain terms, think of the bridge as a secure post office between your web page and the Aksa app—every call outside the page goes through it, and scoped methods require a matching declaration in `manifest.json`.
 
 > [!NOTE] Check Before Calling
 > `window.aksa` is injected before your first script runs inside Aksa and the Studio Simulator, and is `undefined` in a normal browser tab. Always guard calls so your page keeps running cleanly outside Aksa.
@@ -106,6 +106,9 @@ Every `window.aksa.request` call resolves with the method's result object or rej
   }
 }
 ```
+
+> [!WARNING] Check Scope Availability Before Shipping
+> Scopes like `profile.basic`, `camera.takePhoto`, and `location.whenInUse` are not open to developer apps yet. Calling them on a phone returns `4200` and declaring them blocks submission. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
 
 ## Bridge Version & Errors
 
