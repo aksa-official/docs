@@ -16,6 +16,20 @@ You can submit and iterate on a mini app without manually editing files or forms
 2. Ask your agent to submit your app for review. It calls `submit_mini_app_for_review` and asks for your explicit **yes** before sending (`409 confirmation_required`).
 3. If a reviewer leaves feedback, say *"Fix the review feedback on my Mini App."* Your agent runs `fix_mini_app_review_feedback`, reads `versions[].reviewerNote`, bumps `manifest.version`, re-uploads, verifies with `check_mini_app_live`, and resubmits.
 
+### Example: `409 confirmation_required` On Submit
+
+```json
+{
+  "ok": false,
+  "code": "confirmation_required",
+  "details": {
+    "summary": "Submit 'Glass Counter' v1.0.1 for review (publicCatalog: false)?"
+  }
+}
+```
+
+Once the person explicitly agrees, your agent resends `submit_mini_app_for_review` with `"confirmed": true`.
+
 ## Lifecycle From Submit To Live
 
 | Stage | Status | What happens |
@@ -57,3 +71,10 @@ Every developer starts on **Basic**, which allows `actions.checkin` and `calenda
 
 > [!WARNING] Suspension
 > Aksa can suspend an app at any time. A suspended app leaves the picker and shows "This Mini App Is Not Available". See [Enforcement](/docs/mini-apps/policies/enforcement).
+
+## See Also
+
+- [Listing Your App](/docs/mini-apps/guides/listing-your-app) — Control `/apps` Public Catalog visibility and universal links.
+- [Automatic Checks](/docs/mini-apps/reference/automatic-checks) — Inspect the automated checks that run before review.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Check which scopes are open today vs. coming later.
+- [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting) — Diagnose live serving and submission issues.
