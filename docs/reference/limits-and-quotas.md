@@ -76,4 +76,58 @@ if (result && result.ok === false && result.reason === "quota") {
 - **Treat a full quota as normal.** Show a clear message and drop the oldest history entries first.
 - **Stay small.** A typical starter app is 40 to 160 KB. Treat 2 MB as a ceiling, not a target.
 
+## HTTP Rate Limits and Backoff
+
+When calling Aksa HTTP endpoints (such as agent or API routes), responses include standard rate-limit headers so clients can pace requests before hitting a limit:
+
+| Header | Meaning |
+|---|---|
+| `X-RateLimit-Limit` | Maximum number of requests allowed in the current window. |
+| `X-RateLimit-Remaining` | Number of requests remaining in the current window. |
+| `X-RateLimit-Reset-After` | Seconds until the current rate-limit window resets. |
+| `Retry-After` | Seconds to wait before retrying (included on `429` responses). |
+
+### `429 Too Many Requests` Payload
+
+When a client exceeds the rate limit, the server responds with HTTP `429 Too Many Requests` and a JSON error payload:
+
+```json
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "Too many requests. Please retry after the indicated delay.",
+    "retryAfter": 5
+  }
+}
+```
+
+### Retry with Exponential Backoff (TypeScript)
+
+Respect `Retry-After` when present, and fall back to exponential backoff with jitter for transient `429` responses:
+
+```ts
+async function fetchWithBackoff(
+  url: string,
+  init?: RequestInit,
+  maxRetries = 3,
+): Promise<Response> {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const res = await fetch(url, init);
+    if (res.status !== 429 || attempt === maxRetries) {
+      return res;
+    }
+
+    const retryAfter = Number(res.headers.get("Retry-After"));
+    const baseDelayMs = Number.isFinite(retryAfter) && retryAfter > 0
+      ? retryAfter * 1000
+      : 1000 * 2 ** attempt;
+    const jitterMs = Math.floor(Math.random() * 250);
+
+    await new Promise((resolve) => setTimeout(resolve, baseDelayMs + jitterMs));
+  }
+
+  throw new Error("Unreachable");
+}
+```
+
 See also [Error Codes](/docs/mini-apps/reference/error-codes), [Storage And Context](/docs/mini-apps/bridge/storage-and-context), and [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
