@@ -21,12 +21,33 @@ Read [Error Codes](/docs/mini-apps/reference/error-codes) first if you have not.
 ### Typical Bridge Error Envelope
 
 ```json
+// Rejected: consent denied (4001)
 {
   "jsonrpc": "2.0",
   "id": "checkin-1",
   "error": {
     "code": 4001,
     "message": "The person did not allow this"
+  }
+}
+
+// Rejected: rate limited (4290)
+{
+  "jsonrpc": "2.0",
+  "id": "save-2",
+  "error": {
+    "code": 4290,
+    "message": "Too many requests"
+  }
+}
+
+// Resolved (not rejected): storage quota full
+{
+  "jsonrpc": "2.0",
+  "id": "save-3",
+  "result": {
+    "ok": false,
+    "reason": "quota"
   }
 }
 ```
