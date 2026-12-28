@@ -6,10 +6,24 @@ order: 2
 pitch: What you must declare, what the person is asked, and which scopes need a verified developer.
 ---
 
-A **scope** is a permission your mini app asks a person for before it can use a protected feature on their phone. If you only need local storage, sharing, or the clipboard, you do not need any scopes at all—only actions that touch a person's Aksa account or device hardware require one.
+A **scope** is a permission your mini app asks a person for before it can use a protected feature on their phone—such as posting a check-in to their Room or saving an event to their calendar. If your app only uses local storage, sharing, or the clipboard, you do not need any scopes at all.
 
 > [!NOTE] Open Methods Require Zero Consent
 > Methods like `bridge.version`, `context.get`, `permissions.request`, `storage.*`, `clipboard.write`, `share.open`, `ui.close`, `report.open`, and `stars.spend` need no scope in your manifest and never prompt the user.
+
+## Declaring Scopes In Your Manifest
+
+List every protected scope your app calls inside `manifest.bridge.scopes`:
+
+```json
+{
+  "name": "Daily Walk",
+  "version": "1.0.0",
+  "bridge": {
+    "scopes": ["actions.checkin", "calendar.write"]
+  }
+}
+```
 
 ## The Rules
 
@@ -89,6 +103,9 @@ Calling a protected method whose scope is missing or not granted returns a JSON-
 ```
 
 A host without `permissions.request` answers with `-32601` (unknown method), and `AksaMini.requestPermissions` resolves with `supported: false`. Gate features on the returned answers rather than assuming a call will succeed.
+
+> [!TIP] Request Scopes In Context
+> Trigger `permissions.request` when the person taps the button that needs the feature—not on initial page load. People are much more likely to allow a permission when they understand why you need it.
 
 > [!WARNING] Ask For Less
 > Every extra scope is a reason for a longer review and a reason for a person to say no. Declare only what your app actively uses.
