@@ -17,6 +17,13 @@ In Aksa, a mini app does its real work inside an **Action**—a recurring habit 
 Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read that context. It returns `v`, `appId`, `userId` (`null` until `profile.basic` opens), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, never ask the person to link an Action manually.
 
 ```json
+// Request: context.get
+{
+  "id": "ctx-1",
+  "method": "context.get",
+  "params": {}
+}
+
 // Response: context.get
 {
   "v": 1,
@@ -26,6 +33,12 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
   "roomId": "room_3x8vLn2"
 }
 ```
+
+| Launch Mode | `actionId` | `roomId` | Recommended UI |
+|---|---|---|---|
+| Opened from an Action in Aksa | Present | Present | Show your app directly and check in automatically. |
+| Opened from the Public Catalog or link | Absent | Absent | Keep the app usable standalone; optionally mount `AksaMini.mountActionLink`. |
+| Plain browser tab (`web`) | Absent | Absent | Fall back to `localStorage` via `AksaMini.store`. |
 
 ## Checking In
 
