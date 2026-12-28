@@ -6,7 +6,7 @@ order: 4
 pitch: Where your app keeps data and what it can learn about where it was opened.
 ---
 
-When someone closes your app and comes back tomorrow, they expect their progress to still be there. **Storage** is your app's private notebook on the person's device, and **Context** tells your app where it was opened—such as which Action or Room launched it.
+When someone closes your app and comes back tomorrow, they expect their progress to still be there. **Storage** is your app's private notebook on the person's device (other apps cannot peek inside), and **Context** is the launch note that tells your app where it was opened—such as which Action or Room started it.
 
 ## Storage
 
@@ -114,5 +114,8 @@ Three additional open methods help your app hand control back to the person with
 | [`share.open`](/docs/mini-apps/bridge/method-share-open) | Opens the device share sheet with text up to 16,384 characters. |
 | [`clipboard.write`](/docs/mini-apps/bridge/method-clipboard-write) | Copies text (up to 16,384 characters) to the clipboard. |
 | [`ui.close`](/docs/mini-apps/bridge/method-ui-close) | Closes the mini app WebView and returns to Aksa. |
+
+> [!CHECKPOINT] Before You Submit
+> Confirm your app uses `storage.*` (never `localStorage`), checks `result.ok === false` for full quota, and handles `context.get` returning `actionId: null` when opened outside an Action.
 
 See also [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), and [Error Codes](/docs/mini-apps/reference/error-codes).
