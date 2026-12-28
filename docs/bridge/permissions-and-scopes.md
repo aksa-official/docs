@@ -115,15 +115,16 @@ Calling a protected method whose scope is missing or not granted returns a JSON-
 }
 ```
 
-At submission time, declaring a scope that is not yet open (such as `profile.basic` or `location.foreground`) fails automated checks before review:
+At submission time, declaring a scope that is not yet open (such as `profile.basic` or `location.foreground`) fails automated checks with HTTP `422` before review (approving or publishing an older version with that scope returns HTTP `409` with the same code):
 
 ```json
 {
   "ok": false,
   "code": "scope_not_open",
-  "details": {
-    "scope": "profile.basic",
-    "message": "Only actions.checkin and calendar.write are open today."
+  "checks": {
+    "errors": [
+      "Scope \"profile.basic\" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar."
+    ]
   }
 }
 ```
