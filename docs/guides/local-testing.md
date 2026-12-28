@@ -6,7 +6,7 @@ order: 4
 pitch: Verify your app with your AI agent, check_mini_app_live, Test On Device, and standalone browser previews.
 ---
 
-You can verify your mini app locally before submitting — either through your connected AI agent, in a regular browser using standalone fallbacks, or directly on your phone via **Test On Device** once live.
+Think of testing like a dress rehearsal before opening day: you check that your mini app loads cleanly, follows Aksa rules, and feels right on a phone screen before real users see it. You can verify your mini app locally before submitting — either through your connected AI agent, in a regular browser using standalone fallbacks, or directly on your phone via **Test On Device** once live.
 
 | Testing Mode | Best For | Requires Live Listing? |
 | --- | --- | --- |
