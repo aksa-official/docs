@@ -6,7 +6,7 @@ order: 63
 pitch: Key handling, revocation via Settings -> Connect Your Agent, 1-tap Undo, visibility checks, and v1 Bridge scope boundaries.
 ---
 
-Aksa MCP is designed so your AI agent can be genuinely helpful while keeping your account, data, and Mini Apps strictly bounded.
+Connect an AI agent to Aksa without giving up control of your account. Aksa MCP bounds every session with revocable credentials, explicit confirmation prompts, 1-tap Undo for proactive writes, and strict Room and block checks.
 
 ## Key Handling
 
@@ -53,4 +53,24 @@ Proactive 1-step writes (`create_action` and `submit`) are reversible with **1-t
 
 ## v1 Bridge Scope Boundary
 
-Agents can only declare currently open v1 basic Bridge Scopes (`actions.checkin`, `calendar.write`). Any attempt to create, update, upload, or submit a Mini App with a closed scope is rejected with `scope_not_open`. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the authoritative table.
+Agents can only declare currently open v1 basic Bridge Scopes (`actions.checkin`, `calendar.write`). Any attempt to create, update, upload, or submit a Mini App with a closed scope is rejected with `scope_not_open`:
+
+```json
+{
+  "ok": false,
+  "status": 422,
+  "code": "scope_not_open",
+  "message": "Scope \"location.foreground\" is not open yet. For now apps can use check-in and calendar."
+}
+```
+
+> [!TIP] Audit Agent Actions Anytime
+> Every MCP call is recorded in **Settings -> Agent Activity** for 90 days. Review it after setting up a new client to confirm only the tools you expect are running.
+
+See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the authoritative table.
+
+## Related
+
+- [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools)
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes)
