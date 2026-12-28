@@ -55,14 +55,24 @@ Proactive 1-step writes (`create_action` and `submit`) are reversible with **1-t
 
 Agents can only declare currently open v1 basic Bridge Scopes (`actions.checkin`, `calendar.write`). Any attempt to create, update, upload, or submit a Mini App with a closed scope is rejected with `scope_not_open`:
 
+Example HTTP `422` response when declaring a closed scope:
+
 ```json
 {
   "ok": false,
-  "status": 422,
   "code": "scope_not_open",
-  "message": "Scope \"location.foreground\" is not open yet. For now apps can use check-in and calendar."
+  "checks": {
+    "errors": [
+      "Scope \"location.foreground\" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar."
+    ]
+  }
 }
 ```
+
+> [!CHECKPOINT] Security Readiness
+> - Store `aksa_pat_...` keys in an environment variable or agent vault, never in source control.
+> - Confirm revoked keys immediately return JSON-RPC `-32001` (`Unauthorized`).
+> - Review **Settings -> Agent Activity** after connecting a new MCP client.
 
 > [!TIP] Audit Agent Actions Anytime
 > Every MCP call is recorded in **Settings -> Agent Activity** for 90 days. Review it after setting up a new client to confirm only the tools you expect are running.
