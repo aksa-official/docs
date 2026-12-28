@@ -54,6 +54,19 @@ Every Aksa mini app runs inside a strict sandbox so it stays fast on every phone
 }
 ```
 
+### JSON-RPC Error Envelope (Bridge Rate Limit `4290`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "error": {
+    "code": 4290,
+    "message": "Too many requests"
+  }
+}
+```
+
 ```js
 const result = await window.aksa.request({
   method: "storage.set",
@@ -129,5 +142,10 @@ async function fetchWithBackoff(
   throw new Error("Unreachable");
 }
 ```
+
+> [!CHECKPOINT] Checkpoint
+> - Bundle is a single `index.html` under 2 MB (typical starter apps are 40–160 KB).
+> - App state is stored under one key and saved on user action rather than on a polling timer.
+> - Both soft storage quota (`{ ok: false, reason: "quota" }`) and `429` / `4290` rate limits are handled gracefully.
 
 See also [Error Codes](/docs/mini-apps/reference/error-codes), [Storage And Context](/docs/mini-apps/bridge/storage-and-context), and [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
