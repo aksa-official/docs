@@ -7,7 +7,7 @@ pitch: Every error a bridge call can fail with, and how to handle it.
 generated: true
 ---
 
-When something goes wrong in a bridge call—such as a denied permission, an older Aksa version, or a rate limit—the Promise rejects with a numeric `code` and a human-readable `message`. Always branch on `code` in your logic; treat `message` as log output only.
+Bridge errors are how the Aksa app tells your Mini App that a call could not finish—for example, when a person declines a permission, a phone lacks a feature, or an app sends too many requests at once. Every rejected call gives you a numeric `code` and a human-readable `message`. Always branch on `code` in your logic; treat `message` as log output only.
 
 ## Error Envelope
 
@@ -48,6 +48,19 @@ Every rejected bridge call uses the standard JSON-RPC 2.0 error envelope. When u
   "error": {
     "code": 4200,
     "message": "Not available on this phone"
+  }
+}
+```
+
+### JSON-RPC Error Envelope (`-32602` Invalid Params)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params"
   }
 }
 ```
@@ -93,6 +106,20 @@ The submit endpoint responds with HTTP `422`, `ok: false`, a `checks.errors` lis
 |---|---|---|
 | `scope_not_open` | Scope "<scope>" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar. | The manifest declares a scope not yet open to developer apps. Remove it from `manifest.bridge.scopes`. Approving or publishing an older version with that scope returns HTTP `409` with the same code. |
 
+Example HTTP `422` response when submitting a bundle with a closed scope:
+
+```json
+{
+  "ok": false,
+  "code": "scope_not_open",
+  "checks": {
+    "errors": [
+      "Scope \"location.foreground\" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar."
+    ]
+  }
+}
+```
+
 > [!WARNING] Outside Aksa: String Error Code
 > When your page runs in a normal browser without the Aksa host, `AksaMini.call` rejects with `code: "no_host"` (a string). Check for `"no_host"` before comparing numeric error codes.
 
@@ -102,5 +129,8 @@ The submit endpoint responds with HTTP `422`, `ok: false`, a `checks.errors` lis
 - **Do not retry `4001`.** The person already decided; they can reverse it later in **Settings > Connected Apps**.
 - **`4290` is per app.** The limit is 30 requests per 10 seconds. Batch state updates instead of looping.
 - **`ok: false` is a resolved result, not an error.** Methods like `storage.set` report a full quota this way. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+
+> [!CHECKPOINT] Before You Submit
+> Confirm your app handles `4001`, `4200`, `4290`, and `"no_host"` without displaying raw `e.message` text to users.
 
 See also [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully), [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), and [Debugging And Troubleshooting](/docs/mini-apps/guides/debugging-and-troubleshooting).
