@@ -56,9 +56,46 @@ AksaMini.ready(async function () {
 
 Inside an Action, `context()` returns an `actionId`, so you can check in without asking the user to link anything. Outside an Action the helper shows a "Link An Action" row where the person pastes the Action link once.
 
+```js
+const ctx = await AksaMini.context();
+if (ctx && ctx.actionId) {
+  const res = await AksaMini.checkIn({
+    title: "Daily Water Log",
+    score: 8,
+    summary: "8 glasses today",
+  });
+  // { ok: true }
+}
+```
+
 ## Gate Features On Answers
 
 `requestPermissions` returns one answer per scope: `granted`, `denied` or `unavailable`. A host without the method resolves `supported: false`. Gate features on the answers, not on the call succeeding.
+
+```js
+const { supported, results } = await AksaMini.requestPermissions([
+  "notifications",
+  "location.whenInUse",
+]);
+// {
+//   supported: true,
+//   results: { notifications: "granted", "location.whenInUse": "denied" }
+// }
+
+if (supported && results.notifications === "granted") {
+  enableReminders();
+}
+```
+
+> [!TIP] Design For All Three Modes
+> Check `AksaMini.mode()` (`"host"`, `"page"`, or `"web"`) when rendering optional controls so your app stays useful in a plain browser tab without showing dead buttons.
+
+> [!CHECKPOINT] Checkpoint
+> - `aksa-mini.js` is pasted inline inside `<script>`—no external `src=` tags.
+> - Storage calls go through `AksaMini.store` so browser testing falls back to `localStorage`.
+> - Permission-gated features check the per-scope answer (`granted` \| `denied` \| `unavailable`).
+
+See also [Bridge Overview](/docs/mini-apps/bridge/bridge-overview), [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), and [Storage And Context](/docs/mini-apps/bridge/storage-and-context).
 
 ## Download And Use It
 
