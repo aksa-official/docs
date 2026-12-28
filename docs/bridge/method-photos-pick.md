@@ -7,7 +7,7 @@ pitch: Lets the person pick photos.
 generated: true
 ---
 
-Opens the system photo picker so the user can choose specific photos to share with your app. Your app never gets broad library access.
+Opens the system photo picker so the signed-in user can choose specific photos to share with your mini app. Your app never receives broad access to the user's photo library.
 
 > [!WARNING] Not Open Yet
 > The `photos.pick` scope is not open to developer apps yet. Sensitive permissions are rolled out step by step; today apps can use check-in and calendar scopes. Submissions declaring `photos.pick` are rejected, and calls from developer apps return error `4200`.
@@ -68,7 +68,7 @@ async function selectPhotos() {
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Error Envelope
 
 ```json
 {
@@ -81,11 +81,24 @@ async function selectPhotos() {
 }
 ```
 
+> [!TIP] Keep Attachments Optional
+> Design forms and proof screens so submitting without a photo works cleanly. Returning an empty array on `4001` or `4200` prevents broken UI state.
+
+> [!CHECKPOINT] Before Opening The Photo Picker
+> - Do not declare `photos.pick` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap `photos.pick` in `try/catch` and handle both `4001` and `4200` by keeping the flow usable without an attachment.
+
 ## Notes
 
-- Do not declare `photos.pick` in your submission manifest while the scope is closed, or review will reject the build.
-- When `photos.pick` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
-- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
+- When `photos.pick` opens, it will require a verified developer and a first-call consent sheet that users can revoke in **Settings > Connected Apps**.
+- The system picker shares only the photos the user explicitly selects.
+
+## See Also
+
+- [camera.takePhoto](/docs/mini-apps/bridge/method-camera-takephoto) — Capture a new photo directly with the device camera.
+- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in without requiring photo access.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling user media and personal data.
 
 ## Used By
 
