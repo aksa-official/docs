@@ -115,6 +115,7 @@ Cancelled or ineligible (signed-out visitor, minor account, or Stars disabled):
 
 - [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app) — Product rules for optional Star gifts.
 - [Earning Stars](/docs/mini-apps/monetization/earning-stars) — How creators receive Stars from mini apps.
+- [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts) — When received Stars become eligible for payout.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full bridge error code reference.
 
 ## Used By
