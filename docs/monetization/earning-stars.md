@@ -6,7 +6,7 @@ order: 10
 pitch: How Stars reach your creator balance, and what Aksa does and does not promise about them.
 ---
 
-**Stars** are Aksa's creator currency. You can receive Stars from user gifts or by building a mini app that people install and use consistently in their daily Actions. Every earned Star lands in your **creator balance**.
+**Stars** work like a creator tip jar inside Aksa. Supporters send Stars from their purchase balance as a gift or thank-you, and every earned Star lands in your **creator balance** for future payout.
 
 > [!WARNING] Coming Soon
 > Earnings and payouts are not available yet. You cannot earn or cash out Stars from a mini app today. This page describes the planned model, which may change before launch.
@@ -27,11 +27,47 @@ You can see your creator balance in the **Earnings** tab of the [Developer Studi
 try {
   const res = await window.aksa.request({
     method: "stars.spend",
-    params: { amount: 10, itemId: "theme-night" },
+    params: {},
   });
-  if (res.ok) unlockItem("theme-night");
+  if (res.ok) showThankYou();
 } catch (err) {
-  if (err.code === 4200) showComingSoonBanner();
+  if (err && err.code === 4200) showComingSoonBanner();
+}
+```
+
+### JSON-RPC Request Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "stars.spend",
+  "params": {}
+}
+```
+
+### JSON-RPC Response Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "result": {
+    "ok": true
+  }
+}
+```
+
+### JSON-RPC Error Envelope
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "error": {
+    "code": 4200,
+    "message": "Not available on this phone"
+  }
 }
 ```
 
@@ -43,6 +79,7 @@ try {
 
 ## Related
 
-- [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app)
-- [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts)
-- [Payments And Ads](/docs/mini-apps/policies/payments-and-ads)
+- [Stars In Your App](/docs/mini-apps/monetization/stars-in-your-app) — How your mini app calls `stars.spend`.
+- [Holding Period And Payouts](/docs/mini-apps/monetization/holding-period-and-payouts) — When held Stars become withdrawable.
+- [Bank Account And Requests](/docs/mini-apps/monetization/bank-account-and-requests) — Supported Indonesian banks and verification.
+- [Payments And Ads](/docs/mini-apps/policies/payments-and-ads) — Full monetization policy.
