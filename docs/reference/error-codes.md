@@ -7,7 +7,7 @@ pitch: Every error a bridge call can fail with, and how to handle it.
 generated: true
 ---
 
-Bridge errors are how the Aksa app tells your Mini App that a call could not finish—for example, when a person declines a permission, a phone lacks a feature, or an app sends too many requests at once. Every rejected call gives you a numeric `code` and a human-readable `message`. Always branch on `code` in your logic; treat `message` as log output only.
+Bridge errors are how the Aksa app tells your Mini App that a call could not finish—for example, when a person declines a permission, a phone lacks a feature, or an app sends too many requests at once. Think of each error code like a polite road sign: it tells your app whether to hide a button, wait a moment, or show a calm message. Every rejected call gives you a numeric `code` and a human-readable `message`. Always branch on `code` in your logic; treat `message` as log output only.
 
 ## Error Envelope
 
@@ -129,6 +129,9 @@ Example HTTP `422` response when submitting a bundle with a closed scope:
 - **Do not retry `4001`.** The person already decided; they can reverse it later in **Settings > Connected Apps**.
 - **`4290` is per app.** The limit is 30 requests per 10 seconds. Batch state updates instead of looping.
 - **`ok: false` is a resolved result, not an error.** Methods like `storage.set` report a full quota this way. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+
+> [!TIP] Map Codes To Plain Language
+> Keep one small lookup function in your app that translates `4001`, `4200`, `4290`, and `"no_host"` into short, friendly messages written for people. That way every button responds calmly and consistently.
 
 > [!CHECKPOINT] Before You Submit
 > Confirm your app handles `4001`, `4200`, `4290`, and `"no_host"` without displaying raw `e.message` text to users.
