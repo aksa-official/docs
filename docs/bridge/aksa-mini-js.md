@@ -6,7 +6,7 @@ order: 5
 pitch: The small helper that wraps the bridge and falls back to the browser when there is no host.
 ---
 
-The 15 official starter apps share one zero-dependency helper, `mini-apps/_shared/aksa-mini.js`. It exposes `window.AksaMini` and wraps the raw `window.aksa` bridge with browser fallbacks so the exact same HTML file runs inside Aksa, inside an uploaded Action page, and in a plain browser tab.
+The 15 official starter apps share one zero-dependency helper, `mini-apps/_shared/aksa-mini.js`. It exposes `window.AksaMini` and wraps the raw `window.aksa` bridge with browser fallbacks so the exact same HTML file runs inside Aksa, inside an uploaded Action page, and in a plain browser tab without rewriting your app logic for each environment.
 
 > [!NOTE] Inline Only
 > Mini apps cannot load external scripts or stylesheets. Paste `aksa-mini.js` and `aksa-mini.css` directly into your single `index.html` file instead of referencing them with `src=` or `href=`. See [Download And Use It](#download-and-use-it).
@@ -86,6 +86,14 @@ if (supported && results.notifications === "granted") {
   enableReminders();
 }
 ```
+
+## Runtime Mode Comparison
+
+| Mode | Where It Runs | Storage Backend | Check-In Behavior |
+|---|---|---|---|
+| `"host"` | Aksa Mini App host / Studio Simulator | Bridge `storage.*` | Calls `actions.checkIn` automatically when `actionId` is present. |
+| `"page"` | Uploaded Action page | Browser `localStorage` | Shows Action link helper when needed. |
+| `"web"` | Plain browser tab | Browser `localStorage` | Runs standalone for local testing. |
 
 > [!TIP] Design For All Three Modes
 > Check `AksaMini.mode()` (`"host"`, `"page"`, or `"web"`) when rendering optional controls so your app stays useful in a plain browser tab without showing dead buttons.
