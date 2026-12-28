@@ -21,7 +21,7 @@ Continue below only if you want to write `manifest.json` and `index.html` manual
 
 ## Manual Walkthrough: Write Your Files By Hand
 
-A mini app is one `index.html` and one `manifest.json`. This walkthrough builds a small counter using the exact format Aksa validates on upload and submit.
+A mini app is just two files: `manifest.json` (the app's ID card: name, age rating, and permissions) and `index.html` (the screen people see and interact with). This walkthrough builds a small counter using the exact format Aksa validates on upload and submit.
 
 ### Step 0: Get Ready
 
@@ -121,6 +121,33 @@ Save this as `index.html`. It talks to Aksa only through the bridge, `window.aks
 
 > [!WARNING] No Inline Handlers
 > Use `addEventListener`. Attributes such as `onclick=` are blocked by the host CSP, and the automatic checks reject them. External scripts, styles and images are blocked too, so keep everything in this one file.
+
+### What The Bridge Sends And Receives
+
+When the user taps **Check In**, `window.aksa.request` sends a JSON-RPC 2.0 request to the Aksa host and resolves with the check-in result:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "actions.checkIn",
+  "params": {
+    "actionId": "act_water_daily",
+    "summary": "4 glasses"
+  }
+}
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "ok": true,
+    "checkInId": "chk_9f3a2c"
+  }
+}
+```
 
 > [!CHECKPOINT] Step 2 Checkpoint
 > - The page is one file under 2 MB.
