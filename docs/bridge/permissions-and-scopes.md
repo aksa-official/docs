@@ -6,7 +6,7 @@ order: 2
 pitch: What you must declare, what the person is asked, and which scopes need a verified developer.
 ---
 
-A **scope** is a permission your mini app asks a person for before it can use a protected feature on their phone—such as posting a check-in to their Room or saving an event to their calendar. If your app only uses local storage, sharing, or the clipboard, you do not need any scopes at all.
+A **scope** is a permission your mini app asks a person for before it can use a protected feature on their phone—such as posting a check-in to their Room or saving an event to their calendar. Think of it like a door key: the user decides whether to hand it over the first time your app asks, and they can take it back at any time. If your app only uses local storage, sharing, or the clipboard, you do not need any scopes at all.
 
 > [!NOTE] Open Methods Require Zero Consent
 > Methods like `bridge.version`, `context.get`, `permissions.request`, `storage.*`, `clipboard.write`, `share.open`, `ui.close`, `report.open`, and `stars.spend` need no scope in your manifest and never prompt the user.
@@ -53,6 +53,19 @@ What each scope lets your app do, who may use it, and whether it works on the ph
 ## Asking Up Front With `permissions.request`
 
 Call `permissions.request` when you want to check or ask for a scope before the person taps a button that depends on it.
+
+### Request (JSON-RPC)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "perm-1",
+  "method": "permissions.request",
+  "params": {
+    "scopes": ["actions.checkin", "calendar.write"]
+  }
+}
+```
 
 ### Request (Bridge SDK)
 
@@ -113,4 +126,4 @@ A host without `permissions.request` answers with `-32601` (unknown method), and
 > [!CHECKPOINT] Before You Submit
 > Confirm that every scope in `manifest.bridge.scopes` is actually called by your code, is currently listed as **Open now: Yes**, and has a calm fallback when the answer is `denied` or `unavailable`.
 
-See [Bridge Methods](/docs/mini-apps/bridge/bridge-methods) for the scope each method needs, and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) for a complete fallback pattern.
+See [Bridge Methods](/docs/mini-apps/bridge/bridge-methods) for the scope each method needs, [Error Codes](/docs/mini-apps/reference/error-codes) for the full `4001` and `scope_not_open` contract, and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) for a complete fallback pattern.
