@@ -74,6 +74,18 @@ Start with the symptom tables below if you want to diagnose a problem directly. 
 
 `context.get` returns an `actionId` only when the app was opened from an Action. If it is missing, the person opened the app from somewhere else. Let them use the app, and show how to link an Action instead of failing.
 
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "actionId": null,
+    "theme": "light",
+    "locale": "en"
+  }
+}
+```
+
 ## Live Serving & Listing Issues
 
 | Symptom | Likely cause | What to do |
@@ -82,6 +94,11 @@ Start with the symptom tables below if you want to diagnose a problem directly. 
 | Wrong link shared outside Aksa | Shared `apps.aksaspace.com/app/<id>` (serve origin) instead of `aksaspace.com/app/<id>`. | Always share `https://aksaspace.com/app/<id>` or your `/apps/<id>` catalog page. |
 | App missing from `/apps` catalog | **Show In Public Catalog** is off (`publicCatalog` defaults to `false` via MCP), or the app is not currently `live` with an `ageRating`. | Enable **Show In Public Catalog** in **Applications -> Settings**. |
 
+> [!CHECKPOINT] Before Asking For Help
+> - Run `check_mini_app_live({ appId })` and confirm `checks.errors` is empty.
+> - Confirm your `manifest.version` matches the version you tested on device.
+> - Note the exact JSON-RPC error `code` and `message` if a Bridge call failed.
+
 ## Verification Checklist
 
 - Run `check_mini_app_live({ appId })` via MCP before and after publishing.
@@ -89,7 +106,9 @@ Start with the symptom tables below if you want to diagnose a problem directly. 
 - Test with data from an older version. Clear your storage once, and once keep an old save, and check that both work.
 - Once live, scan the QR code in **Applications -> Test On Device** to verify on a real phone.
 
-## Still Stuck
+## See Also
 
-- Read the failing check in [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
-- Compare with a working app in the [Examples](/docs/mini-apps/examples/examples-overview).
+- [Automatic Checks](/docs/mini-apps/reference/automatic-checks) — Read the exact check that blocked your upload or submit.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for Bridge and JSON-RPC error codes.
+- [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) — Patterns for handling rejections and `{ ok: false }` results.
+- [Examples](/docs/mini-apps/examples/examples-overview) — Compare your app with a working blueprint.
