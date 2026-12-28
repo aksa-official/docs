@@ -6,7 +6,7 @@ order: 17
 pitch: Build an app that keeps working when a call is refused, unavailable or too fast.
 ---
 
-A bridge call can fail, and most of the time that is normal: the person said no, the phone cannot do it, or an older Aksa does not know the method. An app that treats every failure as a crash feels broken. This guide builds a small notes app that answers each failure with a clear message and a fallback.
+A bridge call can fail, and most of the time that is completely normal: the person tapped Cancel, the phone cannot do it yet, or an older version of Aksa does not know the method. Think of a good error handler like a helpful clerk—instead of shutting the door, it explains what happened in plain words and offers the next best option. This guide builds a small notes app that answers each failure with a clear message and a fallback.
 
 Read [Error Codes](/docs/mini-apps/reference/error-codes) first if you have not. This guide uses the five outcomes you will meet most:
 
@@ -162,6 +162,9 @@ Failures are easy to skip because they are hard to cause. Cause them:
 - Open the page as a plain file. Every button should answer with a message, not do nothing.
 - In the [simulator](/docs/mini-apps/guides/local-testing), watch what each call returns and check that every button leaves a message on the page.
 - On a phone, tap Save and Check In many times in a row to reach the rate limit (30 requests in 10 seconds) and check that the message is calm. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+
+> [!CHECKPOINT] Before You Submit
+> Confirm every button shows a calm message when `window.aksa` is missing (`no_host`), when a permission is denied (`4001`), when a feature is unavailable (`4200`), and when `storage.set` returns `ok: false`.
 
 > [!TIP] Test The `no_host` Path In A Normal Browser
 > Open `index.html` directly in a desktop browser where `window.aksa` is undefined. Every button should show a calm fallback message instead of throwing an unhandled Promise rejection.
