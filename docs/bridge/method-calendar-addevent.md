@@ -87,8 +87,19 @@ async function addReminderToCalendar() {
 - When the handler ships, the first call opens a consent sheet and users can revoke access anytime in Settings > Connected Apps.
 - Use [bridge.version](/docs/mini-apps/bridge/bridge-version) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) to keep reserved-method fallbacks resilient.
 
-> [!CHECKPOINT]
-> Verify that tapping your calendar action today shows a helpful fallback instead of an unhandled promise rejection.
+> [!TIP] Offer A Manual Fallback
+> Until `calendar.addEvent` ships, provide a copyable event summary or plain-text schedule using [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) so users can still save reminders without leaving your app.
+
+> [!CHECKPOINT] Before Using Calendar Actions
+> - Do not block core app flows on `calendar.addEvent` while it returns `4200`.
+> - Verify that tapping your calendar action today shows a helpful fallback instead of an unhandled promise rejection.
+
+## See Also
+
+- [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) — Copy event details as a fallback while `calendar.addEvent` is reserved.
+- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) — Patterns for handling `4001` and `4200` errors.
 
 ## Used By
 
