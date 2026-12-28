@@ -100,7 +100,7 @@ You get one answer per requested scope:
 | `denied` | The person said no. Their choice is remembered. | Explain briefly and note they can change it in **Settings -> Connected Apps**. Never prompt in a loop. |
 | `unavailable` | The phone or current host cannot offer this scope yet. | Hide or disable the feature cleanly without showing an error. |
 
-### Error Response (Undeclared or Unopened Scope)
+### Error Response (Denied, Undeclared, Or Unopened Scope)
 
 Calling a protected method whose scope is missing or not granted returns a JSON-RPC error envelope:
 
@@ -111,6 +111,19 @@ Calling a protected method whose scope is missing or not granted returns a JSON-
   "error": {
     "code": 4001,
     "message": "The person did not allow this"
+  }
+}
+```
+
+At submission time, declaring a scope that is not yet open (such as `profile.basic` or `location.foreground`) fails automated checks before review:
+
+```json
+{
+  "ok": false,
+  "code": "scope_not_open",
+  "details": {
+    "scope": "profile.basic",
+    "message": "Only actions.checkin and calendar.write are open today."
   }
 }
 ```
