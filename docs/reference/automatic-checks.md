@@ -6,7 +6,7 @@ order: 2
 pitch: Every error and warning the submit checks can raise, and how to fix it.
 ---
 
-Every Mini App bundle passes through automated validation in **App Checker**, during **Submit App**, and again on the server. Any **error** blocks submission immediately; **warnings** allow submission but are surfaced to human reviewers.
+Every Mini App bundle passes through automated validation in **App Checker**, during **Submit App**, and again on the server. Think of it as a pre-flight safety check: any **error** blocks submission immediately until fixed, while **warnings** allow submission and are surfaced to human reviewers during review.
 
 > [!NOTE] Run Checks Before Submitting
 > Use the `check_mini_app` MCP tool or **App Checker** in Developer Studio to catch manifest and CSP issues locally before creating a submission version. See [Local Testing](/docs/mini-apps/guides/local-testing).
@@ -74,5 +74,10 @@ Response:
 
 > [!TIP] Fix Errors Top To Bottom
 > Manifest errors (like `manifest.id` or `manifest.ageRating`) are checked first and can hide downstream warnings until resolved. Re-run `check_mini_app` after each fix until `errors` is empty.
+
+> [!CHECKPOINT] Pre-Submission Checkpoint
+> - `check_mini_app` returns `"ok": true` with an empty `errors` array.
+> - Every declared scope in `bridge.scopes` is open today (`actions.checkin` or `calendar.write`).
+> - No inline event handlers, external scripts, or `eval()` calls remain in `index.html`.
 
 See also [Error Codes](/docs/mini-apps/reference/error-codes), [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas), and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
