@@ -7,7 +7,7 @@ pitch: Takes a photo with the camera.
 generated: true
 ---
 
-Opens the device camera and returns the photo taken by the user.
+Opens the device camera so the signed-in user can capture a photo inside your mini app. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
 > The `camera` scope is not open to developer apps yet. Sensitive permissions are rolled out step by step; today apps can use check-in and calendar scopes. Submissions declaring `camera` are rejected, and calls from developer apps return error `4200`.
@@ -80,11 +80,24 @@ async function captureProofPhoto() {
 }
 ```
 
+> [!TIP] Design A Photo-Optional Flow
+> Build check-in and submission screens so they stay useful without a camera capture. That keeps your app ready for both denied consent (`4001`) and the current reserved state (`4200`).
+
+> [!CHECKPOINT] Before Using The Camera
+> - Do not declare `camera` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap `camera.takePhoto` in `try/catch` and give the user a clear fallback message on `4001` or `4200`.
+
 ## Notes
 
-- Do not declare `camera` in your submission manifest while the scope is closed, or review will reject the build.
-- When `camera` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
-- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
+- When `camera` opens, it will require a verified developer and a first-call consent sheet that users can revoke in **Settings > Connected Apps**.
+- Only open the camera in response to a direct user tap.
+
+## See Also
+
+- [photos.pick](/docs/mini-apps/bridge/method-photos-pick) — Let the user pick existing photos instead of capturing a new one.
+- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in without requiring camera access.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling user media and personal data.
 
 ## Used By
 
