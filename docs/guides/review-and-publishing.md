@@ -6,7 +6,7 @@ order: 21
 pitch: What happens between Submit and Live, whether you publish with your AI agent or in Developer Studio.
 ---
 
-Every mini app version follows the same lifecycle from draft to live — whether you submit through your connected AI agent or in [Developer Studio](/developers/apps).
+Publishing a mini app works much like submitting an app to a storefront: automated checks run first, a human reviewer checks quality and safety, and only after approval is it published live. Every mini app version follows the same lifecycle from draft to live — whether you submit through your connected AI agent or in [Developer Studio](/developers/apps).
 
 ## Submit With Your AI Agent
 
