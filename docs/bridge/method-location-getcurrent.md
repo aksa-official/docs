@@ -7,7 +7,7 @@ pitch: Reads the current location while the app is open.
 generated: true
 ---
 
-Returns the device's current location while the user has your mini app open in the foreground.
+Returns the device's current location while the signed-in user has your mini app open in the foreground. This scope is currently reserved and returns `4200` until it opens to verified developers.
 
 > [!WARNING] Not Open Yet
 > The `location.foreground` scope is not open to developer apps yet. Sensitive permissions are rolled out step by step; today apps can use check-in and calendar scopes. Submissions declaring `location.foreground` are rejected, and calls from developer apps return error `4200`.
@@ -68,7 +68,7 @@ async function getUserLocation() {
 }
 ```
 
-### Error Envelope Today
+### JSON-RPC Error Envelope
 
 ```json
 {
@@ -81,11 +81,24 @@ async function getUserLocation() {
 }
 ```
 
+> [!TIP] Pair With A Manual Picker
+> Always provide a manual city or region picker alongside location lookup. Users who decline location access (`4001`)—and every user while the scope returns `4200`—can still complete the flow cleanly.
+
+> [!CHECKPOINT] Before Requesting Location
+> - Do not declare `location.foreground` in `manifest.json` while the scope is closed—submissions that include it are rejected.
+> - Wrap `location.getCurrent` in `try/catch` and fall back to manual selection on `4001` or `4200`.
+
 ## Notes
 
-- Do not declare `location.foreground` in your submission manifest while the scope is closed, or review will reject the build.
-- When `location.foreground` opens, it will require a verified developer and a first-call consent sheet that users can revoke in Settings > Connected Apps.
-- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) for the full rollout table.
+- When `location.foreground` opens, it will require a verified developer and a first-call consent sheet that users can revoke in **Settings > Connected Apps**.
+- Location is only read while the mini app is open in the foreground.
+
+## See Also
+
+- [permissions.request](/docs/mini-apps/bridge/method-permissions-request) — Request open scopes explicitly from a user action.
+- [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
+- [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling location and personal data.
+- [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 
 ## Used By
 
