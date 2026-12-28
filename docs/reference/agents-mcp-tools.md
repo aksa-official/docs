@@ -8,6 +8,8 @@ pitch: Exact reference for all 31 Aksa MCP tools, confirmation rules, notificati
 
 Aksa MCP lets connected AI agents read your Aksa context, create Actions, submit check-ins, and build Mini Apps on your behalf—while keeping destructive or sensitive steps behind explicit confirmations.
 
+In plain terms: **read tools** look things up silently, **direct write tools** act immediately and log the change, and **confirmation-required tools** pause with a preview until you say yes.
+
 It exposes **31 tools** over `POST https://aksaspace.com/api/mcp`. Every call is logged into `agentActivity` (90-day retention). Notification tiers come directly from `AGENT_NOTIFICATION_POLICY`:
 
 - **Tier 1 (`push_and_in_app`):** Mobile push + in-app notification + `agentActivity`.
@@ -139,6 +141,27 @@ Tools marked **409 confirmation_required** return a structured preview on the fi
   }
 }
 ```
+
+```json
+// Retry after explicit user confirmation
+{
+  "jsonrpc": "2.0",
+  "id": 23,
+  "method": "tools/call",
+  "params": {
+    "name": "archive_action",
+    "arguments": {
+      "actionId": "act_morning_walk_01",
+      "confirmed": true
+    }
+  }
+}
+```
+
+> [!CHECKPOINT] Checkpoint
+> - Search with `discover({ section: "actions", query })` before calling `create_action`.
+> - Share `shortUrl` (`https://aksaspace.com/a/<CODE>`) whenever an Action requires the Aksa app.
+> - Only send `confirmed: true` after the user explicitly approves the preview summary.
 
 ## Related
 
