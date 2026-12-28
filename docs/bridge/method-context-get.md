@@ -117,6 +117,7 @@ if (ctx.actionId) {
 
 ## See Also
 
+- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge protocol version on startup.
 - [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in using `ctx.actionId`.
 - [profile.get](/docs/mini-apps/bridge/method-profile-get) — Reserved scope that will unlock `userId`.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes and retry guidance.
