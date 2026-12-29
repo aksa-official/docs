@@ -3,20 +3,47 @@ title: AI Agents Overview
 tab: guides
 group: AI Agents
 order: 40
-pitch: Connect Codex, Claude, ChatGPT, Cursor, Grok Bot, or Instinct to build Mini Apps and manage Aksa just by chatting.
+pitch: Connect your AI assistant to Aksa via MCP to manage actions and habit streaks, check unread notifications, chat in rooms, discover people and apps, and build Mini Apps.
 ---
 
-Connecting an AI agent to **Aksa MCP** is the fastest way to build, check, upload, and publish Aksa Mini Apps with zero manual boilerplate. Your agent reads Aksa's live docs over MCP, writes the single-file bundle, runs automatic validation, and returns clickable links to [Developer Studio](/developers/apps).
+**Aksa MCP** lets your AI assistant connect securely to your Aksa account using the open [Model Context Protocol](https://modelcontextprotocol.io). Once connected, your assistant can manage actions and habit streaks, check unread notifications, chat in rooms, discover people and apps, and build or update Mini Apps—just by chatting.
 
 > [!CHECKPOINT] Fast Track
-> Every Aksa account can connect an AI agent directly from **Aksa mobile app -> Settings -> Connect Your Agent**. Basic Mini Apps can be created, validated, and submitted for review right away without waiting for publisher verification.
+> Every Aksa account can connect an AI assistant directly from **Aksa mobile app -> Settings -> Connect Your Agent**. Basic Mini Apps can be created, validated, and submitted for review right away without waiting for publisher verification.
+
+## What You Can Do with Aksa MCP
+
+Connect Claude, ChatGPT, Codex, Cursor, Grok Bot, or Instinct to turn everyday Aksa workflows into natural conversation:
+
+- **Manage your daily habits:** Create new Actions, check what is due today, submit text or self-confirm check-ins, and get curated `/a/<CODE>` shortlinks whenever a proof needs the mobile app (like camera, timer, or GPS).
+- **Catch up on unread room messages:** Check your unread notifications, review active Rooms you belong to, read recent room context, and post updates or replies without switching tabs.
+- **Build a Mini App without coding:** Describe the app you want in plain language. Your assistant reads Aksa's live docs, generates the single-file bundle, runs automatic validation, uploads new versions, and returns clickable links to [Developer Studio](/developers/apps).
+- **Keep streaks safe:** Review your current streak and habit progress before the day ends, adjust schedules or notification quiet hours, and rely on **1-tap Undo** in **Settings -> Agent Activity** if a proactive write ever needs to be reversed.
+
+## 42 Bounded, Notification-First Tools Across 9 Domains
+
+Aksa MCP exposes **42 bounded, notification-first tools** organized across **9 domains**, plus **5 resources** and **4 guided prompts**:
+
+| Domain | What It Covers |
+| --- | --- |
+| **Profile** | Inspect your connected account, player stats, and streaks; update your display name, username, or bio. |
+| **Notifications** | Read recent notifications (with blocked actors filtered out) and manage push categories, quiet hours, and time zone. |
+| **Social / Rooms** | Browse active Rooms you hold a seat in, view room details, join open Rooms, and send messages. |
+| **Discover & Search** | Search published public Rooms, bundled Action templates, and People You May Know before creating new Actions. |
+| **Actions & Habits** | Create, list, edit, and archive Actions across all 24 proof types, and mint curated `/a/<CODE>` shortlinks. |
+| **Share** | Generate invite links and shareable links for Actions and rooms. |
+| **Posts** | Submit check-in proofs, comment on posts, and react to updates with full visibility and block checks. |
+| **Utility** | Report issues and run diagnostics to keep your connected workflows reliable. |
+| **Mini Apps** | List, inspect (including bundle source), create, update, validate, upload bundles, check live readiness, and submit Mini Apps for review. |
+
+Every tool call is logged to **Settings -> Agent Activity** (90-day retention) and follows a strict notification policy: silent reads, in-app logs for routine updates, and push alerts with **1-tap Undo** for proactive writes.
 
 ## Quick Setup (1 Minute)
 
 1. Open the **Aksa mobile app -> Settings -> Connect Your Agent**.
-2. Choose your AI agent (ChatGPT, Claude, Grok Bot, Instinct, or Other for Codex / Cursor / custom MCP clients).
-3. Complete sign-in (OAuth 2.1 for ChatGPT, Claude, and Grok Bot; or copy your private Personal Access Key `aksa_pat_...` for Codex, Cursor, Claude Code, and Instinct).
-4. Start chatting! Ask: *"Build me an Aksa Mini App that tracks my daily reading streak."*
+2. Choose your AI assistant (ChatGPT, Claude, Grok Bot, Instinct, or Other for Codex / Cursor / custom MCP clients).
+3. Complete sign-in (**OAuth 2.1** for ChatGPT, Claude, and Grok Bot; or copy your private Personal Access Key `aksa_pat_...` for Codex, Cursor, Claude Code, and Instinct).
+4. Start chatting! Try: *"Check my unread notifications, show my habits due today, and build me a Mini App to track my daily reading streak."*
 
 ## MCP Server Endpoint
 
@@ -55,21 +82,7 @@ A valid key returns HTTP `200` with a JSON-RPC result envelope:
 }
 ```
 
-If the key is missing, revoked, or malformed, the endpoint returns HTTP `401 Unauthorized`:
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "error": {
-    "code": -32001,
-    "message": "Invalid or expired Personal Access Key"
-  }
-}
-```
-
-> [!TIP] Rotating Keys
-> If you get `401`, generate a fresh Personal Access Key in **Settings -> Connect Your Agent** and update your client config. See [Authentication](/docs/mini-apps/guides/authentication) for token scopes and revocation.
+If the key is missing, revoked, or malformed, the endpoint returns HTTP `401 Unauthorized`. Generate a fresh Personal Access Key in **Settings -> Connect Your Agent** and update your client config.
 
 For raw machine-readable docs outside MCP, use:
 
@@ -80,7 +93,7 @@ For raw machine-readable docs outside MCP, use:
 ## Pick Your Client Guide
 
 | Client | Auth Method | Guide |
-|---|---|---|
+| --- | --- | --- |
 | Codex CLI / custom MCP | Personal Access Key (`aksa_pat_...`) | [Other Clients](/docs/mini-apps/guides/codex-and-other-clients) |
 | Claude (Web, Desktop, Code) | OAuth 2.1 or Personal Access Key | [Claude](/docs/mini-apps/guides/claude) |
 | ChatGPT | OAuth 2.1 browser connector | [ChatGPT](/docs/mini-apps/guides/chatgpt) |
@@ -88,22 +101,16 @@ For raw machine-readable docs outside MCP, use:
 | Grok Bot | OAuth 2.1 remote MCP | [Grok Bot](/docs/mini-apps/guides/grok-bot) |
 | Instinct | Vault connection | [Instinct](/docs/mini-apps/guides/instinct) |
 
-See [Authentication](/docs/mini-apps/guides/authentication) for a side-by-side comparison of OAuth 2.1, Personal Access Keys, and Vault tokens.
+## Next Steps
 
-## What Your Agent Can Do
-
-Aksa MCP exposes **31 tools**, **5 resources**, and **4 guided prompts**:
-
-- **Build & manage Mini Apps (8 tools):** `list_my_mini_apps`, `get_mini_app` (supports `includeBundle: true` and `version`), `get_mini_app_analytics`, `check_mini_app_live`, `create_mini_app`, `update_mini_app`, `upload_mini_app_bundle`, `submit_mini_app_for_review`.
-- **Track Actions & proofs (all 24 proof types):** `create_action` (1-step proactive, protected by 1-tap Undo, returns `/a/<CODE>` shortlink), `get_action_link` (mints curated `https://aksaspace.com/a/<CODE>` shortlink), `list_actions`, `edit_action`, `archive_action`, `submit` (with or without `actionId`; returns `app_submission_required` + `shortUrl` for app-required proofs), `list_posts`.
-- **Discover, Rooms & social:** `discover`, `list_rooms`, `get_room`, `join_room`, `leave_room`, `send_room_message`, `comment_post`, `react_post`.
-- **Account & settings:** `get_me`, `get_profile`, `update_profile`, `list_notifications`, `get_notification_settings`, `update_notification_settings`, `get_invite_link`, `report_problem`.
-
-See [MCP Tools](/docs/mini-apps/reference/mcp-tools), [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts), [MCP Protocol](/docs/mini-apps/reference/mcp-protocol), and [Agent Security](/docs/mini-apps/reference/agent-security) for the full contract.
+- [Authentication](/docs/mini-apps/guides/authentication) — Connect securely with OAuth 2.1, Personal Access Keys, or Instinct Vault.
+- [Supported Tools (MCP Tools)](/docs/mini-apps/reference/mcp-tools) — Exact parameters, confirmation rules, notification tiers, and Undo eligibility.
+- [Security Best Practices (Agent Security)](/docs/mini-apps/reference/agent-security) — Key handling, instant revocation, visibility checks, and v1 Bridge scope boundaries.
+- [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts) and [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — Reference details for custom client builders.
 
 ## Developer Studio: Your Monitor & Control Console
 
-After your agent creates a draft, [Developer Studio](/developers/apps) gives you three focused tabs:
+After your assistant creates a draft, [Developer Studio](/developers/apps) gives you three focused tabs:
 
 - **Home:** Welcome checklist, quick jump to your latest app, and connection guidance.
 - **Applications:** Version history, reviewer notes, analytics, **Test On Device** QR code (once live), and **Settings** (edit metadata, logo, **Show In Public Catalog**, **Withdraw From Review**, **Unpublish App**, **Publish Live**, **Remove App**).
