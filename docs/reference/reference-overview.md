@@ -23,10 +23,21 @@ Use the Reference section to look up exact schemas, limits, error codes, and sec
 
 ### Standard Bridge Error Envelope
 
-When a Bridge call fails, the host returns a JSON-RPC error object with a numeric `code` and readable `message`:
+When a Bridge call fails, the host returns a JSON-RPC 2.0 error object with a numeric `code` and readable `message`:
 
 ```json
+// Request
 {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "actions.checkIn",
+  "params": { "actionId": "act_9k2mPq7", "score": 1 }
+}
+
+// Error Response
+{
+  "jsonrpc": "2.0",
+  "id": 1,
   "error": {
     "code": 4001,
     "message": "Permission denied for scope actions.checkin"
@@ -54,7 +65,7 @@ When a Bridge call fails, the host returns a JSON-RPC error object with a numeri
 
 ## Aksa MCP
 
-- [MCP Tools](/docs/mini-apps/reference/mcp-tools): complete reference for all 30 Aksa MCP tools, confirmation rules, notification tiers, and Undo eligibility.
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools): complete reference for all 42 Aksa MCP tools, confirmation rules, notification tiers, and Undo eligibility.
 - [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts): all 5 native MCP resources and 4 guided prompts with arguments and examples.
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol): Streamable HTTP JSON-RPC 2.0, `409 confirmation_required`, 3-tier Agent Notifications, 90-day Agent Activity, error codes, and rate limits.
 - [Agent Security](/docs/mini-apps/reference/agent-security): key handling, revocation via **Settings -> Connect Your Agent**, 1-tap Undo, visibility enforcement, and v1 Bridge scope boundaries.
