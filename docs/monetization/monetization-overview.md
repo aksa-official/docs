@@ -39,14 +39,43 @@ A mini app cannot take payments or show ads. The one way it earns is **Stars**: 
 
 When Stars launch, your page requests a tip or unlock with [`stars.spend`](/docs/mini-apps/bridge/method-stars-spend)—Aksa always shows a native confirmation sheet before charging the person:
 
+```json
+// Request
+{
+  "jsonrpc": "2.0",
+  "id": "star-1",
+  "method": "stars.spend",
+  "params": { "amount": 10, "reason": "Support this mini app" }
+}
+
+// Response (confirmed)
+{
+  "jsonrpc": "2.0",
+  "id": "star-1",
+  "result": { "ok": true, "amount": 10 }
+}
+
+// Response (cancelled by user)
+{
+  "jsonrpc": "2.0",
+  "id": "star-1",
+  "result": { "ok": false, "reason": "cancelled" }
+}
+```
+
 ```js
 const res = await window.aksa.request({
   method: "stars.spend",
   params: { amount: 10, reason: "Support this mini app" },
 });
-// res => { ok: true, amount: 10 } or { ok: false, reason: "cancelled" }
+if (res.ok) {
+  showThankYou(res.amount);
+}
 ```
+
+> [!TIP] Design For Cancelled Prompts
+> Always treat `{ ok: false, reason: "cancelled" }` as a normal choice—never lock core content or re-prompt immediately when someone closes the Stars sheet.
 
 ## Related Rules
 
-Why payments and ads are not allowed is in [Payments And Ads](/docs/mini-apps/policies/payments-and-ads).
+Why payments and ads are not allowed is in [Payments And Ads](/docs/mini-apps/policies/payments-and-ads). For full Bridge error envelopes, see [Error Codes](/docs/mini-apps/reference/error-codes).
