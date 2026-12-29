@@ -81,8 +81,8 @@ Five high-impact writes use a two-step confirmation handshake:
 - `create_mini_app` (includes Developer Terms acknowledgement)
 - `submit_mini_app_for_review` (`publicCatalog` defaults to `false`)
 - `archive_action`
+- `create_room`
 - `join_room`
-- `leave_room`
 
 On the first call without `confirmed: true`, the server returns `409 confirmation_required`:
 
@@ -120,7 +120,7 @@ Notifications use category `"agent"` (enabled unless opted out via `"off:agent"`
 
 | Tier | Behavior | Tools |
 | --- | --- | --- |
-| `push_and_in_app` | Mobile push + in-app notification + `agentActivity` | `submit`, `create_action`, `join_room`, `leave_room`, `send_room_message`, `comment_post`, `create_mini_app`, `submit_mini_app_for_review`, `publish_mini_app`, `hide_mini_app` |
+| `push_and_in_app` | Mobile push + in-app notification + `agentActivity` | `submit`, `create_action`, `create_room`, `join_room`, `send_room_message`, `comment_post`, `create_mini_app`, `submit_mini_app_for_review`, `publish_mini_app`, `hide_mini_app` |
 | `in_app_only` | In-app notification + `agentActivity` (no push buzz; never mentions "undo") | `update_profile`, `update_notification_settings`, `edit_action`, `archive_action`, `react_post`, `update_mini_app`, `upload_mini_app_bundle` |
 | `activity_only` | `agentActivity` only (no notification, no push) | `get_invite_link`, `report_problem`, and all read-only / analytics / diagnostics tools |
 

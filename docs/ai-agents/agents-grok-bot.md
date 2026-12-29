@@ -31,10 +31,10 @@ https://aksaspace.com/api/mcp
 - *"Build me a simple Aksa Mini App for counting breaths during a 2-minute break."*
 - *"Check my recent notifications and summarize what needs my attention."*
 
-Every `create_action` runs in 1 step with 1-tap Undo in **Agent Activity**. Sensitive operations like `create_mini_app`, `submit_mini_app_for_review`, `archive_action`, `join_room`, and `leave_room` always ask for your explicit yes first (`409 confirmation_required`).
+Every `create_action` runs in 1 step with 1-tap Undo in **Agent Activity**. Sensitive operations like `create_mini_app`, `submit_mini_app_for_review`, `archive_action`, `create_room`, and `join_room` always ask for your explicit yes first (`409 confirmation_required`).
 
 > [!CHECKPOINT] Review High-Impact Confirmations
-> Never approve `submit_mini_app_for_review`, `archive_action`, or `leave_room` until you review the summary Grok Bot presents from the `409 confirmation_required` response.
+> Never approve `submit_mini_app_for_review`, `archive_action`, or `create_room` until you review the summary Grok Bot presents from the `409 confirmation_required` response.
 
 ## Related
 
