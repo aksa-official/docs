@@ -6,7 +6,7 @@ order: 0.5
 pitch: The rules for everyone who publishes a mini app, and what happens when one is broken.
 ---
 
-These pages define the rules behind Aksa's automatic submission checks and human app review. Read them before you submit your first mini app so your version passes review on the first try.
+These pages explain the rules for publishing a mini app on Aksa in plain language—what your app can access, how you protect people's data, and what happens if a rule is broken. Read them before you submit your first version so both automated checks and human reviewers approve it on the first try.
 
 > [!NOTE] Automated Checks First
 > Many policy rules (network origins, banned payment/ad SDKs, age rating, and manifest scopes) are enforced automatically on submit. Review the exact error codes in [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
@@ -24,7 +24,27 @@ These pages define the rules behind Aksa's automatic submission checks and human
 
 ## How The Rules Are Checked
 
-Many rules are checked automatically on submit. The errors and warnings are listed in [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
+Every submission runs through automated policy checks before reaching human review. For example, if a `manifest.json` declares a scope that is not open yet, the server returns HTTP `422`:
+
+```json
+{
+  "ok": false,
+  "code": "scope_not_open",
+  "checks": {
+    "errors": [
+      "Scope \"location.foreground\" is not open yet. We are opening sensitive permissions step by step. For now apps can use check-in and calendar."
+    ]
+  }
+}
+```
+
+| Enforcement Layer | When It Runs | What Happens |
+| --- | --- | --- |
+| Automated checks | On save and submit (`check_mini_app`) | Errors block submission immediately; warnings are flagged for review. |
+| Human review | Before a new version or new scope goes live | Reviewers verify age rating, content, and user experience. |
+| Post-publish enforcement | After launch, if a rule is broken | Warning, pause, removal, or developer restriction per [Enforcement](/docs/mini-apps/policies/enforcement). |
 
 > [!CHECKPOINT] Before You Submit
 > Confirm your `manifest.json` declares only open scopes (`actions.checkin`, `calendar.write`), matches your app's real age rating, and contains no external ad or payment SDKs.
+
+See also [Automatic Checks](/docs/mini-apps/reference/automatic-checks), [Error Codes](/docs/mini-apps/reference/error-codes), and [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
