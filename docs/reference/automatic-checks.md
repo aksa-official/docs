@@ -29,19 +29,30 @@ Request:
 }
 ```
 
-Response:
+Response (`jsonrpc: "2.0"` envelope):
 
 ```json
 {
-  "ok": false,
-  "errors": [
-    "Scope \"location.foreground\" is not open yet"
-  ],
-  "warnings": [
-    "The page uses localStorage directly; use the bridge storage methods instead."
-  ]
+  "jsonrpc": "2.0",
+  "id": 42,
+  "result": {
+    "ok": false,
+    "errors": [
+      "Scope \"location.foreground\" is not open yet"
+    ],
+    "warnings": [
+      "The page uses localStorage directly; use the bridge storage methods instead."
+    ]
+  }
 }
 ```
+
+## Severity Levels
+
+| Level | Blocks Submission? | What It Means |
+|---|---|---|
+| **Error** | Yes | Violates a required manifest, size, CSP, scope, or policy rule. Fix before submitting. |
+| **Warning** | No | Allowed to submit, but surfaced to human reviewers for extra context. |
 
 ## Errors
 
