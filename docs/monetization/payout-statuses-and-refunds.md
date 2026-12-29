@@ -27,11 +27,23 @@ Every payout request moves through four predictable states visible under **Payou
   "payoutId": "po_9f2a4c1e",
   "status": "Failed",
   "amountStars": 5000,
+  "amountIdr": 50000,
+  "bankCode": "BCA",
+  "accountLast4": "4821",
   "failureReason": "bank_account_name_mismatch",
   "refundLedgerEntryId": "le_7b3d10a2",
   "updatedAt": "2026-12-28T01:15:00Z"
 }
 ```
+
+### Common Failure Reasons
+
+| `failureReason` | Meaning | How To Fix |
+|---|---|---|
+| `bank_account_name_mismatch` | The account holder name does not match the bank's records. | Update the name exactly as printed on your bank statement. |
+| `invalid_account_number` | The account number was rejected by the receiving bank. | Remove spaces or typos and verify the bank code. |
+| `account_closed` | The destination bank account is closed or inactive. | Add a different active Indonesian bank account. |
+| `transfer_limit_exceeded` | The receiving bank rejected the transfer due to an account limit. | Retry with a smaller payout or another account. |
 
 ## How A Failure Is Refunded
 
