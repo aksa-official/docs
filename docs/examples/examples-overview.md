@@ -6,12 +6,43 @@ order: 1
 pitch: Categorized, copy-paste Mini App Blueprints and executable Aksa MCP JSON-RPC recipes for all 24 proof types.
 ---
 
-Pick a **Mini App Blueprint** for a complete single-file `index.html` + `manifest.json` that passes submission checks, or an **Agent Recipe** for ready-to-run JSON-RPC calls against `POST https://aksaspace.com/api/mcp`.
+Whether you are building an interactive web page for people inside Aksa or automating habit check-ins with an AI agent, start here with working, copy-paste examples. Pick a **Mini App Blueprint** for a complete single-file `index.html` + `manifest.json` that passes submission checks, or an **Agent Recipe** for ready-to-run JSON-RPC calls against `POST https://aksaspace.com/api/mcp`.
 
 > [!TIP] Start With What You Are Building
 > - **Building an interactive page** that runs inside Aksa? Start with a [Mini App Blueprint](#mini-app-blueprints).
 > - **Automating Actions or proofs** from an AI agent? Start with an [Agent Recipe](#agent-recipes-mcp-json-rpc).
 > - **Want the full ship loop** from draft to review? Open [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end).
+
+## Quick Example (MCP JSON-RPC)
+
+Every Agent Recipe uses standard JSON-RPC 2.0 `tools/call` envelopes against `POST https://aksaspace.com/api/mcp`:
+
+```json
+// Request
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "list_mini_apps",
+    "arguments": { "limit": 5 }
+  }
+}
+
+// Response
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"apps\":[{\"id\":\"water-tracker\",\"status\":\"live\"}]}"
+      }
+    ]
+  }
+}
+```
 
 ## Mini App Blueprints
 
@@ -43,3 +74,9 @@ Executable `tools/call` examples covering all 24 Aksa Action proof types, Undo p
 | [Check-In Family Recipes](/docs/mini-apps/examples/check-in-family-recipes) | `location` (GPS), `qr` | App |
 | [AI Agent Family Recipe](/docs/mini-apps/examples/ai-agent-family-recipe) | `ai_agent` | Direct |
 | [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) | `create_mini_app` -> `upload_mini_app_bundle` -> `check_mini_app_live` -> `submit_mini_app_for_review` | 409 Flow |
+
+> [!CHECKPOINT] Before Copying A Blueprint
+> - Replace the example `manifest.id` with your own unique lowercase slug (2–48 chars).
+> - Run `check_mini_app` or **App Checker** before submitting so `errors` is empty.
+
+See also [Bridge SDK Overview](/docs/mini-apps/bridge/bridge-overview), [Aksa MCP Overview](/docs/mini-apps/ai-agents/ai-agents-overview), and [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
