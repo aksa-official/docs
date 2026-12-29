@@ -36,8 +36,8 @@ Instinct always asks for your explicit yes (`409 confirmation_required`) before:
 - `create_mini_app`
 - `submit_mini_app_for_review`
 - `archive_action`
+- `create_room`
 - `join_room`
-- `leave_room`
 
 > [!NOTE] Revoking Access
 > Disconnect Instinct anytime in **Aksa mobile app -> Settings -> Connect Your Agent -> Connected**. All historical entries remain visible in **Agent Activity** for 90 days.
