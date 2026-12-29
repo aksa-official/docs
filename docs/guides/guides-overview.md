@@ -22,10 +22,20 @@ Build Aksa Mini Apps by chatting with your AI agent in plain English—no coding
 > When your app opens inside Aksa, read the current Action and Room with a single `context.get` call:
 > ```json
 > // Request
-> { "id": "ctx-1", "method": "context.get" }
+> { "jsonrpc": "2.0", "id": "ctx-1", "method": "context.get", "params": {} }
 >
 > // Response
-> { "v": 1, "appId": "mini_abc123", "userId": null, "actionId": "act_9k2mPq7", "roomId": "room_3x8vLn2" }
+> {
+>   "jsonrpc": "2.0",
+>   "id": "ctx-1",
+>   "result": {
+>     "v": "1",
+>     "appId": "mini_abc123",
+>     "userId": null,
+>     "actionId": "act_9k2mPq7",
+>     "roomId": "room_3x8vLn2"
+>   }
+> }
 > ```
 
 ## Start Here
@@ -65,4 +75,4 @@ Build Aksa Mini Apps by chatting with your AI agent in plain English—no coding
 
 ## Looking For Something Else?
 
-Bridge calls are in [Bridge SDK](/docs/mini-apps/bridge/bridge-methods), exact schemas and all 30 MCP tools are in [Reference](/docs/mini-apps/reference/manifest), and Stars earnings are in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).
+Bridge calls are in [Bridge SDK](/docs/mini-apps/bridge/bridge-methods), exact schemas and all 42 MCP tools are in [Reference](/docs/mini-apps/reference/manifest), and Stars earnings are in [Monetization](/docs/mini-apps/monetization/monetization-and-stars).
