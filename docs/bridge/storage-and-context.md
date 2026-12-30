@@ -125,11 +125,65 @@ const state = await AksaMini.store.getJSON("app.state.v1", { glasses: 0, goal: 8
 > [!WARNING] Use The Bridge, Not `localStorage`
 > Served mini apps run in a sandboxed WebView where direct DOM storage (`localStorage` / `sessionStorage`) may be cleared or blocked. The [Automatic Checks](/docs/mini-apps/reference/automatic-checks) warn when a page calls `localStorage` directly.
 
-### Key And Value Rules
+### Key And Value Constraints
 
-- **Key format:** 1 to 128 characters using letters, digits, and `. _ : -`.
-- **Value format:** Text only, up to 65,536 characters per value. Serialize numbers and objects with `JSON.stringify`, or use `AksaMini.store.getJSON` and `AksaMini.store.setJSON` from [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js).
-- **Total quota:** About 256 KB per app. When full, `storage.set` resolves with `{ ok: false, reason: "quota" }` instead of rejecting. See [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
+All three storage methods share the same key rules: keys must match `^[A-Za-z0-9._:-]{1,128}$` (no spaces, slashes, emoji, or leading/trailing whitespace).
+
+| Method | `key` | `value` | Invalid or missing params | Quota full |
+|---|---|---|---|---|
+| [`storage.get`](/docs/mini-apps/bridge/method-storage-get) | 1 to 128 characters: `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-` | Not accepted | Rejects with `-32602` (Invalid params) | Read-only; an unset key resolves `{ value: null }` |
+| [`storage.set`](/docs/mini-apps/bridge/method-storage-set) | Same | String, up to 65,536 characters | Rejects with `-32602` (Invalid params) | Resolves `{ ok: false, reason: "quota" }` |
+| [`storage.remove`](/docs/mini-apps/bridge/method-storage-remove) | Same | Not accepted | Rejects with `-32602` (Invalid params) | Resolves `{ ok: true }`, even when the key is absent |
+
+- **Total quota:** About 256 KB of text across all keys for one app. `storage.set` resolves normally with `{ ok: false, reason: "quota" }` when a write would exceed it—it does not throw. Prune old keys or history and retry; see [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas) for a TypeScript example.
+- **Bridge message ceiling:** One bridge message is 64 KB. Keep serialized values comfortably below 65,536 characters (especially with multi-byte Unicode) so the full JSON-RPC request fits.
+- **Key hygiene:** Use short, versioned keys such as `app.state.v1` or `day:2026-12-30` so future schema changes can migrate cleanly.
+
+### JSON Serialization Rules
+
+Storage holds **text only**: `params.value` must be a `string`, and `storage.get` returns `string | null`. Serialize objects with `JSON.stringify` and parse them defensively, or use `AksaMini.store.getJSON` and `AksaMini.store.setJSON` from [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) (which returns the fallback when a key is missing or holds invalid JSON).
+
+| Input | `JSON.stringify` behavior | What to do |
+|---|---|---|
+| Plain objects, arrays, strings, finite numbers, booleans, `null` | Produces JSON text | Check the resulting string length before calling `storage.set`. |
+| `undefined`, functions, symbols | Omitted from objects; become `null` in arrays; a standalone value returns `undefined` (not a string) | Replace or strip them first. Passing `undefined` as `value` rejects with `-32602`. |
+| Circular references, `BigInt` | Throws `TypeError` before the bridge call | Catch locally; break the cycle or convert `BigInt` to a string. |
+| `NaN`, `Infinity` | Becomes `null` | Validate numbers before saving. |
+| `Date` | ISO-8601 string | Convert back to `Date` after parsing if needed. |
+| `Map`, `Set`, class instances | Serialize as `{}` (only own enumerable data properties are included) | Convert explicitly to plain objects or arrays. |
+
+```js
+const KEY = "app.state.v1";
+
+function serializeState(state) {
+  const text = JSON.stringify(state); // Throws TypeError on circular references or BigInt.
+  if (typeof text !== "string") {
+    throw new TypeError("State has no JSON representation");
+  }
+  if (text.length > 65536) {
+    throw new RangeError("Value exceeds the 65,536-character limit");
+  }
+  return text;
+}
+
+async function loadState() {
+  const { value } = await window.aksa.request({
+    method: "storage.get",
+    params: { key: KEY },
+  });
+  if (value === null) return { glasses: 0 };
+  try {
+    return JSON.parse(value);
+  } catch {
+    return { glasses: 0 }; // Ignore corrupt or outdated JSON.
+  }
+}
+
+await window.aksa.request({
+  method: "storage.set",
+  params: { key: KEY, value: serializeState(await loadState()) },
+});
+```
 
 > [!TIP] Store State Under One Key
 > Keeping your app state as a single JSON object under one key (for example, `app.state.v1`) uses one bridge call per save and avoids half-written updates.
@@ -177,6 +231,6 @@ Three additional open methods help your app hand control back to the person with
 | [`ui.close`](/docs/mini-apps/bridge/method-ui-close) | Closes the mini app WebView and returns to Aksa. |
 
 > [!CHECKPOINT] Before You Submit
-> Confirm your app uses `storage.*` (never `localStorage`), checks `result.ok === false` for full quota, and handles `context.get` returning `actionId: null` when opened outside an Action.
+> Confirm your app uses `storage.*` (never `localStorage`), serializes values to strings within 65,536 characters, checks `result.ok === false` for full quota, and handles `context.get` returning `actionId: null` when opened outside an Action.
 
 See also [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), and [Error Codes](/docs/mini-apps/reference/error-codes).
