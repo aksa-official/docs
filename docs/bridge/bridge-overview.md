@@ -20,6 +20,14 @@ Your mini app is a single self-contained web page, and the **Aksa Bridge** (`win
 | [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in) | How your app opens from an Action and how `actions.checkIn` completes it. |
 | [Storage And Context](/docs/mini-apps/bridge/storage-and-context) | Where your app stores data on-device and what launch context it receives. |
 
+## Availability Tiers At A Glance
+
+| Tier | Scope Required | Available Today | Examples |
+|---|---|---|---|
+| **Open** | None | Yes | `bridge.version`, `context.get`, `storage.*`, `share.open`, `clipboard.write`, `ui.close`, `report.open` |
+| **Basic** | Declared in `manifest.bridge.scopes` | Yes | `actions.checkIn` (`actions.checkin`), `stars.spend` (host confirmation sheet) |
+| **Reserved** | Not open to developer apps yet | Simulator only (`4200` on phone) | `profile.*`, `identity.claim`, `camera.takePhoto`, `photos.pick`, `location.getCurrent`, `contacts.pick`, `notifications.*`, `health.read`, `calendar.addEvent` |
+
 ## The Methods
 
 One page for every method, with its scope, parameters, result, errors and an example.
@@ -88,7 +96,7 @@ Every `window.aksa.request` call resolves with the method's result object or rej
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "v": "1",
+    "v": 1,
     "appId": "water-tracker",
     "userId": null,
     "actionId": "act_9k2mPq7",
@@ -109,6 +117,9 @@ Every `window.aksa.request` call resolves with the method's result object or rej
 
 > [!WARNING] Check Scope Availability Before Shipping
 > Scopes like `profile.basic`, `camera.takePhoto`, and `location.whenInUse` are not open to developer apps yet. Calling them on a phone returns `4200` and declaring them blocks submission. See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes).
+
+> [!TIP] New To Mini Apps?
+> Start with [Build Your First App](/docs/mini-apps/guides/build-your-first-app) and test in the simulator using [Local Testing](/docs/mini-apps/guides/local-testing) before wiring up additional bridge methods.
 
 ## Bridge Version & Errors
 
