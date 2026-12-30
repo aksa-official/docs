@@ -19,6 +19,7 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
 ```json
 // Request: context.get
 {
+  "jsonrpc": "2.0",
   "id": "ctx-1",
   "method": "context.get",
   "params": {}
@@ -26,11 +27,15 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
 
 // Response: context.get
 {
-  "v": 1,
-  "appId": "mini_waterlog",
-  "userId": null,
-  "actionId": "act_9k2mPq7",
-  "roomId": "room_3x8vLn2"
+  "jsonrpc": "2.0",
+  "id": "ctx-1",
+  "result": {
+    "v": 1,
+    "appId": "mini_waterlog",
+    "userId": null,
+    "actionId": "act_9k2mPq7",
+    "roomId": "room_3x8vLn2"
+  }
 }
 ```
 
@@ -64,12 +69,22 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
   }
 }
 
-// Response
+// Response (success)
 {
   "jsonrpc": "2.0",
   "id": "checkin-1",
   "result": {
     "ok": true
+  }
+}
+
+// Error (rate limited: more than 30 calls in 10 seconds)
+{
+  "jsonrpc": "2.0",
+  "id": "checkin-1",
+  "error": {
+    "code": 4290,
+    "message": "Too many requests"
   }
 }
 ```
@@ -110,6 +125,6 @@ Outside Aksa, or when someone opens your app directly from a link or the [Public
 > - `actions.checkin` is declared in `manifest.bridge.scopes`.
 
 > [!TIP] Handle Check-In Errors Gracefully
-> If `actions.checkIn` fails (for example, `4200` when the scope is missing or `4290` on rate limit), keep the user's progress saved in storage and show a clear retry button. See [Error Codes](/docs/mini-apps/reference/error-codes) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully).
+> Disable the check-in button while a request is in flight to avoid duplicate taps. If `actions.checkIn` fails (for example, `4200` when the scope is missing or `4290` on rate limit), keep the user's progress saved in storage and show a clear retry button. See [Error Codes](/docs/mini-apps/reference/error-codes) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully).
 
 See also [Storage And Context](/docs/mini-apps/bridge/storage-and-context) and [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas).
