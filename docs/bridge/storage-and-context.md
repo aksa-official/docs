@@ -25,6 +25,7 @@ All three storage methods are **open methods**: no scope declaration in `manifes
 ```json
 // Request: storage.set
 {
+  "jsonrpc": "2.0",
   "id": "save-1",
   "method": "storage.set",
   "params": {
@@ -105,6 +106,7 @@ const state = await AksaMini.store.getJSON("app.state.v1", { glasses: 0, goal: 8
 ```json
 // Request: storage.remove
 {
+  "jsonrpc": "2.0",
   "id": "rm-1",
   "method": "storage.remove",
   "params": {
@@ -195,23 +197,29 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) when your app lo
 ```json
 // Request: context.get
 {
+  "jsonrpc": "2.0",
   "id": "ctx-1",
-  "method": "context.get"
+  "method": "context.get",
+  "params": {}
 }
 
 // Response (opened from an Action)
 {
-  "v": "1",
-  "appId": "water-tracker",
-  "userId": null,
-  "actionId": "act_9k2mPq7",
-  "roomId": "room_3x8vLn2"
+  "jsonrpc": "2.0",
+  "id": "ctx-1",
+  "result": {
+    "v": 1,
+    "appId": "water-tracker",
+    "userId": null,
+    "actionId": "act_9k2mPq7",
+    "roomId": "room_3x8vLn2"
+  }
 }
 ```
 
 | Field | Type | Description |
 |---|---|---|
-| `v` | `string` | Current bridge protocol version. |
+| `v` | `number` | Current bridge protocol version. |
 | `appId` | `string` | Your mini app's identifier. |
 | `userId` | `string \| null` | Per-app pseudonymous user ID. Currently `null` until `profile.basic` opens to developer apps. |
 | `actionId` | `string \| null` | The Action that launched your app, or `null` if opened directly. |
