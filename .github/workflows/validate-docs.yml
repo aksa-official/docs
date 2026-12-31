@@ -1,0 +1,17 @@
+# The one check this repo has: scripts/validate-docs.mjs keeps docs.json and the pages in step and rejects draft
+# markers. Nothing ran it before, so a broken manifest or a stray "working draft" could merge.
+name: Validate docs
+
+on:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Node built-ins only: no install step, so this job costs one short minute.
+      - run: node scripts/validate-docs.mjs
