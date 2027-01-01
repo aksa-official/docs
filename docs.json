@@ -236,6 +236,7 @@
     "docs/reference/automatic-checks.md",
     "docs/reference/error-codes.md",
     "docs/reference/limits-and-quotas.md",
-    "docs/reference/reference-overview.md"
+    "docs/reference/reference-overview.md",
+    "docs/reference/webhook-signatures.md"
   ]
 }
