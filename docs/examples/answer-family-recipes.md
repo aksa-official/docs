@@ -6,13 +6,19 @@ order: 22
 pitch: Executable JSON-RPC recipes for question, note, text, choice, ai_quiz, and recite proof types.
 ---
 
-The **answer** family verifies reflection or recall. Written answers (`question`, `note`, `text`) and multiple-choice (`choice`) can be submitted directly via MCP. `ai_quiz` and `recite` require the Aksa mobile app.
+The **answer** family verifies reflection and recall: written answers (`question`, `note`, `text`), a quick pick from options (`choice`), an AI-generated quiz (`ai_quiz`), and a spoken recitation check (`recite`). These proof types turn "did you actually think about it today?" into something checkable—your agent can collect the answer in chat and record it directly over MCP for written and multiple-choice proofs, while `ai_quiz` and `recite` finish inside the Aksa app.
 
-- **Endpoint:** `POST https://aksaspace.com/api/mcp`
-- **Direct MCP submit:** `question`, `note`, `text`, `choice`
-- **App handoff required:** `ai_quiz`, `recite`
+| Property | Value |
+| --- | --- |
+| Endpoint | `POST https://aksaspace.com/api/mcp` |
+| Proof Types | `question`, `note`, `text`, `choice`, `ai_quiz`, `recite` |
+| Completion Mode | `question`/`note`/`text`/`choice`: `mcp_direct` · `ai_quiz`, `recite`: `app_required` |
+| Direct MCP `submit` | `question`, `note`, `text`, `choice` |
+| App Handoff Required | `ai_quiz`, `recite` (share the returned `shortUrl`) |
 
 ## `question` / `note` / `text` — Written Answer
+
+### Create Action
 
 ```json
 {
@@ -29,6 +35,20 @@ The **answer** family verifies reflection or recall. Written answers (`question`
       "cadence": "daily",
       "visibility": "private"
     }
+  }
+}
+```
+
+### Expected Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "ok": true,
+    "actionId": "act_mcp_example_q",
+    "shortUrl": "https://aksaspace.com/a/GRATID5"
   }
 }
 ```
@@ -51,9 +71,33 @@ The **answer** family verifies reflection or recall. Written answers (`question`
 }
 ```
 
-**Undo:** Both calls support 1-tap Undo in Agent Activity.
+### Expected Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "ok": true,
+    "actionId": "act_mcp_example_q",
+    "postId": "post_mcp_example_q",
+    "url": "https://aksaspace.com/post/post_mcp_example_q"
+  }
+}
+```
+
+### Argument Reference
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `prompt` | `string` | No | The question the person answers each day. |
+| `minWords` | `number` | No | Minimum length of the written answer. |
+| `note` | `string` | `submit` | The person's written answer, quoted as they gave it. |
+| `visibility` | `string` | No | `private` keeps journaling answers out of feeds. |
 
 ## `choice` — Single Or Multiple Selection
+
+### Create Action
 
 ```json
 {
@@ -74,7 +118,9 @@ The **answer** family verifies reflection or recall. Written answers (`question`
 }
 ```
 
-Submit with `choice` (or `choices` array when `multiple: true`):
+### Submit Progress
+
+Submit with `choice`, or `choices` (an array) when the Action was created with `multiple: true`:
 
 ```json
 {
@@ -88,6 +134,21 @@ Submit with `choice` (or `choices` array when `multiple: true`):
       "caption": "Energy logged: High",
       "choice": "High"
     }
+  }
+}
+```
+
+### Expected Response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "ok": true,
+    "actionId": "act_mcp_example_choice",
+    "postId": "post_mcp_example_choice",
+    "url": "https://aksaspace.com/post/post_mcp_example_choice"
   }
 }
 ```
@@ -112,7 +173,24 @@ Submit with `choice` (or `choices` array when `multiple: true`):
 }
 ```
 
-Calling `submit` returns `app_submission_required` with `shortUrl` (`https://aksaspace.com/a/<CODE>`).
+Calling `submit` on an `ai_quiz` Action returns `app_submission_required`, because the quiz is generated and taken inside the Aksa app:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "ok": false,
+    "code": "app_submission_required",
+    "requiresApp": true,
+    "actionId": "act_mcp_example_quiz",
+    "proofType": "ai_quiz",
+    "proofFamily": "answer",
+    "shortUrl": "https://aksaspace.com/a/QUIZ421",
+    "instruction": "Share https://aksaspace.com/a/QUIZ421 with the user so they can open and complete this AI quiz required in Aksa."
+  }
+}
+```
 
 ## `recite` — Voice Recitation Check (App Handoff)
 
@@ -135,17 +213,39 @@ Calling `submit` returns `app_submission_required` with `shortUrl` (`https://aks
 }
 ```
 
-Expected `submit` response:
+### Expected Response
 
 ```json
 {
-  "ok": false,
-  "code": "app_submission_required",
-  "requiresApp": true,
-  "actionId": "act_mcp_example_recite",
-  "proofType": "recite",
-  "proofFamily": "answer",
-  "shortUrl": "https://aksaspace.com/a/RECITE88",
-  "instruction": "Share https://aksaspace.com/a/RECITE88 with the user so they can open and complete this Voice recitation check required in Aksa."
+  "jsonrpc": "2.0",
+  "id": 6,
+  "result": {
+    "ok": false,
+    "code": "app_submission_required",
+    "requiresApp": true,
+    "actionId": "act_mcp_example_recite",
+    "proofType": "recite",
+    "proofFamily": "answer",
+    "shortUrl": "https://aksaspace.com/a/RECITE88",
+    "instruction": "Share https://aksaspace.com/a/RECITE88 with the user so they can open and complete this Voice recitation check required in Aksa."
+  }
 }
 ```
+
+> [!NOTE] One Proof, Three Names
+> `question`, `note`, and `text` configure the same written-answer proof. Pick the one that reads best in your agent's prompt and use it consistently, then submit with `note`.
+
+> [!TIP] Ask Before You Write
+> Collect the person's answer in chat first, then submit it. A written proof should be the person's words—your agent records them, it does not compose them.
+
+> [!NOTE] Always Share `shortUrl`
+> For `ai_quiz` and `recite`, give the person the returned `shortUrl` link. The quiz and the voice check can only be completed in the Aksa app.
+
+> [!CHECKPOINT] Before You Ship
+> - Confirm `choice` submissions match the exact `options` strings from `create_action`.
+> - Use `multiple: true` and the `choices` array together—never send `choices` to a single-select Action.
+> - Keep `visibility: "private"` for journal-style prompts until the person opts into sharing.
+
+If your agent's key was revoked or expired, every call returns JSON-RPC error `-32001` until a new key is issued—see [Agent Security](/docs/mini-apps/reference/agent-security).
+
+See also [Choosing The Right Action Type](/docs/mini-apps/examples/choosing-the-right-action-type), [Confirm Family Recipes](/docs/mini-apps/examples/confirm-family-recipes), [Submit & Media Family Recipes](/docs/mini-apps/examples/submit-media-family-recipes), and [MCP Tools](/docs/mini-apps/reference/mcp-tools).
