@@ -6,7 +6,7 @@ order: 61
 pitch: Complete reference for all 5 native Aksa MCP resources and 4 guided prompts.
 ---
 
-Aksa MCP advertises `capabilities: { tools: {}, resources: {}, prompts: {} }` on `POST https://aksaspace.com/api/mcp`. AI agents can read live documentation directly via `resources/read` and launch guided multi-step workflows via `prompts/get` without hard-coding rules or templates.
+Aksa MCP advertises `capabilities: { tools: {}, resources: {}, prompts: {} }` on `POST https://aksaspace.com/api/mcp`. Two extras come with the tools: **resources** are documents your AI agent can read on demand (the live developer docs, the Bridge scope rules, the starter template), and **prompts** are guided, multi-step workflows your agent can launch instead of improvising. Agents read resources with `resources/read` and start workflows with `prompts/get`, so behavior stays consistent without hard-coding rules or templates into the client.
 
 ## Native MCP Resources (5)
 
@@ -52,6 +52,19 @@ Read resources with `resources/list` and `resources/read`. All return `mimeType:
 > [!CHECKPOINT] Always Read Scopes Before Uploading
 > Have your agent read `aksa://docs/mini-apps/bridge-scopes` before calling `create_mini_app` or `upload_mini_app_bundle` so it requests only allowed v1 scopes.
 
+Reading a resource is read-only: it never changes your account or apps. An unknown URI returns a standard JSON-RPC error:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "error": {
+    "code": -32602,
+    "message": "Invalid params: unknown resource URI"
+  }
+}
+```
+
 ## Native MCP Prompts (4)
 
 Invoke prompts with `prompts/list` and `prompts/get`.
@@ -81,8 +94,32 @@ Invoke prompts with `prompts/list` and `prompts/get`.
 }
 ```
 
+The response is the guided workflow as a message list your agent follows step by step (abbreviated):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "result": {
+    "messages": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "Read aksa://docs/mini-apps/bridge-scopes and aksa://docs/mini-apps/starter-template, then propose a Mini App plan for 'Daily Stretch'."
+        }
+      }
+    ]
+  }
+}
+```
+
+> [!TIP] Prefer Prompts Over Free-Form Requests
+> When a prompt exists for your goal (`build_mini_app`, `fix_mini_app_review_feedback`), use it. The prompt encodes the correct order of operations—read scopes, confirm terms, upload, verify, submit—so the agent is far less likely to skip a required step.
+
 ## Related
 
-- [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
-- [MCP Tools](/docs/mini-apps/reference/mcp-tools)
-- [Agent Security](/docs/mini-apps/reference/agents-security)
+- [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — Envelope format, confirmation handshake, errors, and rate limits.
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools) — All 42 tools with parameters and confirmation rules.
+- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model, confirmation handshakes, and revocation.
+- [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) — The `build_mini_app` workflow shown call by call.
