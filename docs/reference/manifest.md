@@ -203,7 +203,7 @@ if (!isObj(bridge)) {
       bridge.methods.forEach((method, i) => {
         if (typeof method !== "string" || !METHODS.includes(method)) {
           bad("bridge.methods[" + i + "]", "unknown method " + JSON.stringify(method));
-        } else if (scopesOk && !bridge.scopes.includes(METHOD_SCOPES[method])) {
+        } else if (METHOD_SCOPES[method] && scopesOk && !bridge.scopes.includes(METHOD_SCOPES[method])) {
           bad(
             "bridge.methods[" + i + "]",
             JSON.stringify(method) + " needs scope \"" + METHOD_SCOPES[method] + "\" in bridge.scopes"
