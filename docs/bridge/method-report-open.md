@@ -107,7 +107,7 @@ reportButton.addEventListener("click", openReportSheet);
 
 ## See Also
 
-- [ui.close](/docs/mini-apps/bridge/method-ui-close) — Return the user to Aksa when appropriate.
+- [ui.close](/docs/mini-apps/bridge/ui-close) — Return the user to Aksa when appropriate.
 - [Developer Policy](/docs/mini-apps/policies/developer-policy) — Safety, moderation, and in-app reporting requirements.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes including `-32602` and `4200`.
 

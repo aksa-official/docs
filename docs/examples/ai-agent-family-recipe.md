@@ -99,4 +99,4 @@ The **ai_agent** family is for Actions that a connected AI agent can finish and 
 > - Confirm you reuse an existing `actionId` from `list_actions` before creating a duplicate Action.
 > - Keep `visibility: "private"` during testing until you are ready to post to a Room.
 
-See also [Choosing The Right Action Type](/docs/mini-apps/examples/choosing-the-right-action-type) and [Agent Security](/docs/mini-apps/reference/agents-security).
+See also [Choosing The Right Action Type](/docs/mini-apps/examples/choosing-the-right-action-type) and [Agent Security](/docs/mini-apps/reference/agent-security).

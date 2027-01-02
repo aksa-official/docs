@@ -37,7 +37,7 @@ A mini app cannot take payments or show ads. The one way it earns is **Stars**: 
 
 ## Preview: Requesting Stars In Your App
 
-When Stars launch, your page requests a tip or unlock with [`stars.spend`](/docs/mini-apps/bridge/method-stars-spend)—Aksa always shows a native confirmation sheet before charging the person:
+When Stars launch, your page requests a tip or unlock with [`stars.spend`](/docs/mini-apps/bridge/stars-spend)—Aksa always shows a native confirmation sheet before charging the person:
 
 ```json
 // Request

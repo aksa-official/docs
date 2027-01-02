@@ -82,15 +82,15 @@ try {
 
 ## Notes
 
-- Check [bridge.version](/docs/mini-apps/bridge/method-bridge-version) and handle `4200` gracefully before showing notification UI.
+- Check [bridge.version](/docs/mini-apps/bridge/bridge-version) and handle `4200` gracefully before showing notification UI.
 - When it ships, users can revoke permission anytime in **Settings > Connected Apps**.
 - Requires a verified developer account.
 
 ## See Also
 
-- [notifications.subscribe](/docs/mini-apps/bridge/method-notifications-subscribe) — Ask the user for permission to send notifications.
-- [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
-- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [notifications.subscribe](/docs/mini-apps/bridge/notifications-subscribe) — Ask the user for permission to send notifications.
+- [calendar.addEvent](/docs/mini-apps/bridge/calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
+- [bridge.version](/docs/mini-apps/bridge/bridge-version) — Check the host bridge version before calling newer methods.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 

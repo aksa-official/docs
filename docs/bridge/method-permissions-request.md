@@ -111,22 +111,22 @@ const { supported, results } = await AksaMini.requestPermissions(["actions.check
 - `unavailable` means the phone cannot offer that scope (for example an iOS-restricted native scope). No sheet is shown.
 - Only scopes in your manifest's `bridge.scopes` can come back `granted`.
 - A host that does not know this method answers `-32601`. `AksaMini.requestPermissions` turns that into `supported: false`.
-- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), [context.get](/docs/mini-apps/bridge/method-context-get), and [Error Codes](/docs/mini-apps/reference/error-codes).
+- See [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes), [context.get](/docs/mini-apps/bridge/context-get), and [Error Codes](/docs/mini-apps/reference/error-codes).
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

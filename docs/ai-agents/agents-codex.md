@@ -62,7 +62,7 @@ Codex runs the entire Mini App lifecycle through Aksa MCP:
 5. **Submit for review (`submit_mini_app_for_review`):** First call returns `409 confirmation_required` (`publicCatalog` defaults to `false`). Confirm with an explicit yes, then resend with `confirmed: true`.
 
 > [!WARNING] Never Confirm On The User's Behalf
-> `create_mini_app` and `submit_mini_app_for_review` return `409 confirmation_required` until you resend with `confirmed: true`. Show the summary to the person and wait for an explicit yes—confirming silently is a reviewable security violation. See [Agent Security](/docs/mini-apps/reference/agents-security) and the full [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) walkthrough.
+> `create_mini_app` and `submit_mini_app_for_review` return `409 confirmation_required` until you resend with `confirmed: true`. Show the summary to the person and wait for an explicit yes—confirming silently is a reviewable security violation. See [Agent Security](/docs/mini-apps/reference/agent-security) and the full [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) walkthrough.
 
 ## Copy-Paste Prompts
 
@@ -135,9 +135,9 @@ For all 42 tools, 24 Aksa proof types, curated `/a/<CODE>` shortlinks, and schem
 
 ## Related
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication) — Personal Access Keys and OAuth 2.1 tokens.
+- [Authentication](/docs/mini-apps/guides/authentication) — Personal Access Keys and OAuth 2.1 tokens.
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools) — All 42 tools with parameters, confirmation rules, and tiers.
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — Envelope format, `409 confirmation_required`, errors, and rate limits.
 - [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts) — The five resources and four guided prompts.
 - [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) — Every envelope from `create_mini_app` to review.
-- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model and revocation.
+- [Agent Security](/docs/mini-apps/reference/agent-security) — Threat model and revocation.

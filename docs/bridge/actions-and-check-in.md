@@ -14,7 +14,7 @@ In Aksa, a mini app does its real work inside an **Action**—a recurring habit 
 2. In the **Choose Mini App** drawer, they search or pick your app under **Suggested Mini Apps**. Aksa links your app and fills in the Action defaults from your `manifest.json` (`action.title` and `action.minMinutes`).
 3. When they open the Action, your app launches inside Aksa with the Action and Room context ready.
 
-Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read that context. It returns `v`, `appId`, `userId` (`null` until `profile.basic` opens), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, never ask the person to link an Action manually.
+Call [`context.get`](/docs/mini-apps/bridge/context-get) on load to read that context. It returns `v`, `appId`, `userId` (`null` until `profile.basic` opens), plus `actionId` and `roomId` when opened from an Action or Room. When `actionId` is present, never ask the person to link an Action manually.
 
 ```json
 // Request: context.get
@@ -47,7 +47,7 @@ Call [`context.get`](/docs/mini-apps/bridge/method-context-get) on load to read 
 
 ## Checking In
 
-[`actions.checkIn`](/docs/mini-apps/bridge/method-actions-checkin) posts a completion check-in to the Action's Room once the minimum minutes on the page have passed. It requires the `actions.checkin` scope (basic tier—available to every developer).
+[`actions.checkIn`](/docs/mini-apps/bridge/actions-checkin) posts a completion check-in to the Action's Room once the minimum minutes on the page have passed. It requires the `actions.checkin` scope (basic tier—available to every developer).
 
 ### Request And Response
 

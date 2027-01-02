@@ -96,7 +96,7 @@ async function pickContact() {
 
 ## See Also
 
-- [share.open](/docs/mini-apps/bridge/method-share-open) — Share text with any contact via the system share sheet without needing address book access.
+- [share.open](/docs/mini-apps/bridge/share-open) — Share text with any contact via the system share sheet without needing address book access.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling personal and contact data.
 

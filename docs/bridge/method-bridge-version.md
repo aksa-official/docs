@@ -97,13 +97,13 @@ if (version < 1) showFallback();
 
 - Call `bridge.version` once at startup and cache the result instead of polling it before every request.
 - Every method also fails with `-32601` on a host that does not recognize it, so you can combine version checks with graceful error handling.
-- Pair this with [context.get](/docs/mini-apps/bridge/method-context-get) when your app needs both host capability info and launch context.
+- Pair this with [context.get](/docs/mini-apps/bridge/context-get) when your app needs both host capability info and launch context.
 
 ## See Also
 
-- [context.get](/docs/mini-apps/bridge/method-context-get) — Inspect `appId`, `actionId`, and `roomId` launch context.
+- [context.get](/docs/mini-apps/bridge/context-get) — Inspect `appId`, `actionId`, and `roomId` launch context.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes including `-32601` and `4290`.
-- [Bridge Overview](/docs/mini-apps/bridge/bridge-overview) — How mini apps talk to the Aksa host over JSON-RPC.
+- [Bridge Overview](/docs/mini-apps/bridge/bridge-sdk-overview) — How mini apps talk to the Aksa host over JSON-RPC.
 
 ## Used By
 

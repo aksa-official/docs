@@ -257,4 +257,4 @@ Once approved and live, `get_mini_app` and `check_mini_app_live` return `liveUrl
 - [Review And Publishing](/docs/mini-apps/guides/review-and-publishing) — what reviewers check and the submission lifecycle.
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools) — the complete catalog of all 42 Aksa MCP tools.
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — envelopes, confirmation handshake, errors, and rate limits.
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication) — Personal Access Keys and OAuth 2.1 for agents.
+- [Authentication](/docs/mini-apps/guides/authentication) — Personal Access Keys and OAuth 2.1 for agents.

@@ -18,7 +18,7 @@ Content-Type: application/json
 Accept: application/json
 ```
 
-OAuth 2.1 clients send `Authorization: Bearer aksa_oat_...` instead. See [Authentication](/docs/mini-apps/ai-agents/agents-authentication) for how to obtain either token.
+OAuth 2.1 clients send `Authorization: Bearer aksa_oat_...` instead. See [Authentication](/docs/mini-apps/guides/authentication) for how to obtain either token.
 
 ## Example `tools/list` Discovery Request
 
@@ -170,7 +170,7 @@ Every MCP **read** and **write** call is recorded into `agentActivity` for **90 
 | HTTP `429` | Too Many Requests: rate limit exceeded. | Back off and retry; respect `Retry-After` if present and throttle bursts. |
 | JSON-RPC `-32700` | Parse error: malformed JSON payload. | Validate JSON syntax and resend a well-formed request body. |
 | JSON-RPC `-32600` | Invalid Request: missing or invalid `jsonrpc`, `id`, or `method`. | Send `"jsonrpc": "2.0"`, a valid `id`, and a supported `method` in every request. |
-| JSON-RPC `-32601` | Method not found: unknown MCP method. | Call `tools/list` or check [MCP Tools](/docs/mini-apps/reference/agents-mcp-tools) for the supported method name. |
+| JSON-RPC `-32601` | Method not found: unknown MCP method. | Call `tools/list` or check [MCP Tools](/docs/mini-apps/reference/mcp-tools) for the supported method name. |
 | JSON-RPC `-32602` | Invalid parameters or schema validation failure on a tool call. | Fix the tool arguments to match the schema before retrying. |
 | `comment_post` (`20/min`) | More than 20 comments in a rolling minute. | Back off and avoid burst-commenting. |
 | `react_post` (`60/min`) | More than 60 reactions in a rolling minute. | Batch or throttle automated reactions. |
@@ -193,6 +193,6 @@ For related app-level error responses, see [Error Codes](/docs/mini-apps/referen
 
 ## See Also
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication) — Personal Access Keys (`aksa_pat_`) and OAuth 2.1 tokens (`aksa_oat_`).
-- [MCP Tools](/docs/mini-apps/reference/agents-mcp-tools) — Complete catalog of available MCP tools and schemas.
-- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model, confirmation handshakes, and revocation.
+- [Authentication](/docs/mini-apps/guides/authentication) — Personal Access Keys (`aksa_pat_`) and OAuth 2.1 tokens (`aksa_oat_`).
+- [MCP Tools](/docs/mini-apps/reference/mcp-tools) — Complete catalog of available MCP tools and schemas.
+- [Agent Security](/docs/mini-apps/reference/agent-security) — Threat model, confirmation handshakes, and revocation.

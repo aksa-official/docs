@@ -87,28 +87,28 @@ AksaMini.close();
 ## Notes
 
 > [!CHECKPOINT] Save Before Closing
-> Flush any pending writes with [storage.set](/docs/mini-apps/bridge/method-storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
+> Flush any pending writes with [storage.set](/docs/mini-apps/bridge/storage-set) and await [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) before calling `ui.close`. The host may tear down the WebView immediately after acknowledging the request.
 
 > [!TIP] Guard Against Double Taps
 > Disable your Done or Close button as soon as `ui.close` is called so rapid taps do not queue duplicate requests or trigger rate-limit error `4290`.
 
 - Calling `ui.close` outside Aksa is a no-op with `AksaMini.close()`, or rejects with `code: "no_host"` when using `window.aksa.request` directly.
-- See [storage.set](/docs/mini-apps/bridge/method-storage-set), [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin), and [Error Codes](/docs/mini-apps/reference/error-codes).
+- See [storage.set](/docs/mini-apps/bridge/storage-set), [actions.checkIn](/docs/mini-apps/bridge/actions-checkin), and [Error Codes](/docs/mini-apps/reference/error-codes).
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

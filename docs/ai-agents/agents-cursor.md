@@ -96,9 +96,9 @@ An HTTP `401` means the key is missing, expired, or revoked—re-copy it from th
 
 ## Related
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication) — Personal Access Keys and OAuth 2.1 tokens.
+- [Authentication](/docs/mini-apps/guides/authentication) — Personal Access Keys and OAuth 2.1 tokens.
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools) — All 42 tools with parameters and confirmation rules.
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — Envelope format, errors, and rate limits.
 - [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts) — Resources and guided prompts.
 - [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) — Every envelope from creation to review.
-- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model and revocation.
+- [Agent Security](/docs/mini-apps/reference/agent-security) — Threat model and revocation.

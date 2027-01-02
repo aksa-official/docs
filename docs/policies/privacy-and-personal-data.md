@@ -12,7 +12,7 @@ Aksa mini apps are designed around data minimization. By default, your app recei
 
 | Data | Scope required | Status |
 |---|---|---|
-| Per-app pseudonymous `userId` | None (open via [context.get](/docs/mini-apps/bridge/method-context-get)) | Available |
+| Per-app pseudonymous `userId` | None (open via [context.get](/docs/mini-apps/bridge/context-get)) | Available |
 | Display name, username, photo | `profile.basic` | Not open yet |
 | Account email address | `profile.email` (verified developer) | Not open yet |
 
@@ -20,7 +20,7 @@ The pseudonymous `userId` is stable for your app, means nothing in any other app
 
 ## Email, Only With Consent
 
-Email is available only through [profile.getEmail](/docs/mini-apps/bridge/method-profile-getemail), which requires the `profile.email` scope and a **verified** developer account. That scope is not open yet while sensitive permissions roll out step by step.
+Email is available only through [profile.getEmail](/docs/mini-apps/bridge/profile-getemail), which requires the `profile.email` scope and a **verified** developer account. That scope is not open yet while sensitive permissions roll out step by step.
 
 - The consent screen names your app.
 - Users can revoke consent at any time; revoking deletes the consent record immediately and removes the email from your dashboard.
@@ -48,4 +48,4 @@ Mini apps run on a separate origin, receive no Aksa cookies, and have isolated p
 
 - [Developer Policy](/docs/mini-apps/policies/developer-policy)
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes)
-- [profile.getEmail](/docs/mini-apps/bridge/method-profile-getemail)
+- [profile.getEmail](/docs/mini-apps/bridge/profile-getemail)

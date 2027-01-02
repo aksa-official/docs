@@ -105,7 +105,7 @@ if (ctx.actionId) {
 ```
 
 > [!CHECKPOINT] Guard Optional Fields
-> Always check `if (ctx.actionId)` before calling [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin). Treat `userId: null` as the normal case while `profile.basic` is closed.
+> Always check `if (ctx.actionId)` before calling [actions.checkIn](/docs/mini-apps/bridge/actions-checkin). Treat `userId: null` as the normal case while `profile.basic` is closed.
 
 > [!TIP] Cache Startup Context Once
 > Call `context.get` once when your app boots and keep the result in memory. Re-calling it on every screen change or button tap wastes your rate limit and can trigger `4290`.
@@ -117,25 +117,25 @@ if (ctx.actionId) {
 
 ## See Also
 
-- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge protocol version on startup.
-- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in using `ctx.actionId`.
-- [profile.get](/docs/mini-apps/bridge/method-profile-get) — Reserved scope that will unlock `userId`.
+- [bridge.version](/docs/mini-apps/bridge/bridge-version) — Check the host bridge protocol version on startup.
+- [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) — Record a check-in using `ctx.actionId`.
+- [profile.get](/docs/mini-apps/bridge/profile-get) — Reserved scope that will unlock `userId`.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes and retry guidance.
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

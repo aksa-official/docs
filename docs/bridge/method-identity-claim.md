@@ -100,18 +100,18 @@ async function fetchSignedIdentity() {
 ```
 
 > [!TIP] Keep Your App Working Offline Or Without A Backend
-> Only request `identity.claim` when your own server actually needs to verify a caller. Most habit and check-in apps need only local storage and [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin).
+> Only request `identity.claim` when your own server actually needs to verify a caller. Most habit and check-in apps need only local storage and [actions.checkIn](/docs/mini-apps/bridge/actions-checkin).
 
 ## Notes
 
-- Runs under the same user consent as [profile.get](/docs/mini-apps/bridge/method-profile-get).
+- Runs under the same user consent as [profile.get](/docs/mini-apps/bridge/profile-get).
 - While the server signing route is inactive, `{ claim: null }` is the expected response—do not treat it as a fatal error.
 - Calls to your own backend require declaring the origin in `data.network.allow` in your manifest, which is reviewed during submission.
 
 ## See Also
 
-- [profile.get](/docs/mini-apps/bridge/method-profile-get) — Reads name, username, and photo under the same `profile.basic` consent.
-- [context.get](/docs/mini-apps/bridge/method-context-get) — Launch context and per-app `userId`.
+- [profile.get](/docs/mini-apps/bridge/profile-get) — Reads name, username, and photo under the same `profile.basic` consent.
+- [context.get](/docs/mini-apps/bridge/context-get) — Launch context and per-app `userId`.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full bridge error code reference.
 

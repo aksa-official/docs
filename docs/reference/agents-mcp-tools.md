@@ -154,5 +154,5 @@ Tools marked **409 confirmation_required** return a structured preview on the fi
 
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol)
 - [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prompts)
-- [Agent Security](/docs/mini-apps/reference/agents-security)
+- [Agent Security](/docs/mini-apps/reference/agent-security)
 - [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas)
