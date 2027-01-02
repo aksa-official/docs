@@ -93,12 +93,12 @@ await AksaMini.store.remove("draft");
 ```
 
 > [!NOTE] Idempotent Cleanup
-> Calling `storage.remove` on an unset key returns `{ ok: true }`. Use it freely when resetting drafts or pruning old records to free up quota for [storage.set](/docs/mini-apps/bridge/method-storage-set).
+> Calling `storage.remove` on an unset key returns `{ ok: true }`. Use it freely when resetting drafts or pruning old records to free up quota for [storage.set](/docs/mini-apps/bridge/storage-set).
 
 ## See Also
 
-- [storage.get](/docs/mini-apps/bridge/method-storage-get) — Read a stored value before deciding whether to remove it.
-- [storage.set](/docs/mini-apps/bridge/method-storage-set) — Write or overwrite a value in on-device storage.
+- [storage.get](/docs/mini-apps/bridge/storage-get) — Read a stored value before deciding whether to remove it.
+- [storage.set](/docs/mini-apps/bridge/storage-set) — Write or overwrite a value in on-device storage.
 - [Storage And Context](/docs/mini-apps/bridge/storage-and-context) — Overview of isolated per-app storage and quotas.
 
 > [!TIP] Clear In-Memory State After Removal
@@ -106,18 +106,18 @@ await AksaMini.store.remove("draft");
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

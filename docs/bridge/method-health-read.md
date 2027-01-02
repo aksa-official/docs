@@ -96,11 +96,11 @@ async function readDailySteps() {
 
 ## See Also
 
-- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a completed daily check-in after logging steps.
-- [storage.set](/docs/mini-apps/bridge/method-storage-set) — Persist manually logged step counts locally on the device.
+- [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) — Record a completed daily check-in after logging steps.
+- [storage.set](/docs/mini-apps/bridge/storage-set) — Persist manually logged step counts locally on the device.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling sensitive health and activity data.
 
 ## Used By
 
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
+- Daily Steps

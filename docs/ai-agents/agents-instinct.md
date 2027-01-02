@@ -44,6 +44,6 @@ Instinct always asks for your explicit yes (`409 confirmation_required`) before:
 
 ## Related
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [Authentication](/docs/mini-apps/guides/authentication)
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools)
-- [Agent Security](/docs/mini-apps/reference/agents-security)
+- [Agent Security](/docs/mini-apps/reference/agent-security)

@@ -121,4 +121,4 @@ Open **Aksa mobile app -> Settings -> Connect Your Agent -> Connected** and revo
 > [!CHECKPOINT] Verify Your Connection
 > After connecting, run a read-only call such as `tools/list` or `get_me` (HTTP `200`) and confirm the request appears in **Settings -> Agent Activity**.
 
-See [MCP Protocol](/docs/mini-apps/reference/agents-mcp-protocol) for the JSON-RPC wire format and [Agent Security](/docs/mini-apps/reference/agent-security) for security best practices.
+See [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) for the JSON-RPC wire format and [Agent Security](/docs/mini-apps/reference/agent-security) for security best practices.

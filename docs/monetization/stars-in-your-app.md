@@ -82,7 +82,7 @@ try {
 }
 ```
 
-For the full method specification, see [stars.spend](/docs/mini-apps/bridge/method-stars-spend).
+For the full method specification, see [stars.spend](/docs/mini-apps/bridge/stars-spend).
 
 > [!NOTE] The Host Owns The Sheet
 > The page passes empty params and the host owns the confirmation sheet, the preset amounts, and the server call. Always keep your app fully usable when `stars.spend` returns `ok: false` or `4200`.

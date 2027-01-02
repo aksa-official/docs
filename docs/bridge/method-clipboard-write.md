@@ -110,28 +110,28 @@ const copied = await AksaMini.copy(shareLink);
 ## Notes
 
 - Only call `clipboard.write` from an explicit user gesture such as a **Copy** button tap. Never copy silently on page load.
-- For sharing links or text to other apps, prefer [share.open](/docs/mini-apps/bridge/method-share-open) instead of the clipboard.
+- For sharing links or text to other apps, prefer [share.open](/docs/mini-apps/bridge/share-open) instead of the clipboard.
 
 ## See Also
 
-- [share.open](/docs/mini-apps/bridge/method-share-open) — Open the native share sheet for links and text.
+- [share.open](/docs/mini-apps/bridge/share-open) — Open the native share sheet for links and text.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full list of bridge error codes including `4200` and `4290`.
 - [aksa-mini.js](/docs/mini-apps/bridge/aksa-mini-js) — Helper wrapper exposing `AksaMini.copy()`.
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

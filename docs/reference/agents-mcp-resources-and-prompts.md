@@ -121,5 +121,5 @@ The response is the guided workflow as a message list your agent follows step by
 
 - [MCP Protocol](/docs/mini-apps/reference/mcp-protocol) — Envelope format, confirmation handshake, errors, and rate limits.
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools) — All 42 tools with parameters and confirmation rules.
-- [Agent Security](/docs/mini-apps/reference/agents-security) — Threat model, confirmation handshakes, and revocation.
+- [Agent Security](/docs/mini-apps/reference/agent-security) — Threat model, confirmation handshakes, and revocation.
 - [Build & Ship A Mini App End To End](/docs/mini-apps/examples/build-ship-a-mini-app-end-to-end) — The `build_mini_app` workflow shown call by call.

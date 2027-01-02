@@ -95,11 +95,11 @@ async function getUserLocation() {
 
 ## See Also
 
-- [permissions.request](/docs/mini-apps/bridge/method-permissions-request) — Request open scopes explicitly from a user action.
+- [permissions.request](/docs/mini-apps/bridge/permissions-request) — Request open scopes explicitly from a user action.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling location and personal data.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 
 ## Used By
 
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
+- Sholat Tracker

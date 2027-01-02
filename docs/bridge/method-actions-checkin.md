@@ -128,31 +128,31 @@ await AksaMini.checkIn({ actionId: ctx.actionId, score: 12, summary: "Finished t
 > Disable your submit button while `actions.checkIn` is pending so rapid taps do not hit the `4290` rate limit or create duplicate Room messages.
 
 > [!CHECKPOINT] Before Shipping Check-Ins
-> - Read `actionId` from [context.get](/docs/mini-apps/bridge/method-context-get) rather than hard-coding it.
+> - Read `actionId` from [context.get](/docs/mini-apps/bridge/context-get) rather than hard-coding it.
 > - Pass a plain object for `proofData` (never an array) and keep `summary` under 280 characters.
 > - Treat `ok: true` without `messageId` as normal when the app is launched outside a Room.
 
 ## See Also
 
 - [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in) for the full launch-to-check-in flow.
-- [context.get](/docs/mini-apps/bridge/method-context-get) to read the active `actionId` and `roomId`.
+- [context.get](/docs/mini-apps/bridge/context-get) to read the active `actionId` and `roomId`.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) to declare `actions.checkin` in `manifest.json`.
 - [Error Codes](/docs/mini-apps/reference/error-codes) for every bridge error envelope.
 
 ## Used By
 
-- [Bible Daily](/docs/mini-apps/examples/bible-daily)
-- [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle)
-- [Daily Steps](/docs/mini-apps/examples/daily-steps)
-- [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter)
+- Bible Daily
+- Daily Puzzle
+- Daily Steps
+- Dzikir Counter
 - [Focus Timer](/docs/mini-apps/examples/focus-timer)
-- [Gratitude Journal](/docs/mini-apps/examples/gratitude-journal)
-- [Mantra Japa](/docs/mini-apps/examples/mantra-japa)
-- [Metta Meditation](/docs/mini-apps/examples/metta-meditation)
-- [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily)
-- [Reading Log](/docs/mini-apps/examples/reading-log)
-- [Rosary Daily](/docs/mini-apps/examples/rosary-daily)
-- [Sedekah Log](/docs/mini-apps/examples/sedekah-log)
-- [Sholat Tracker](/docs/mini-apps/examples/sholat-tracker)
-- [Water Intake](/docs/mini-apps/examples/water-intake)
-- [WhatsApp Check-In](/docs/mini-apps/examples/whatsapp-check-in)
+- Gratitude Journal
+- Mantra Japa
+- Metta Meditation
+- Qur'an Daily
+- Reading Log
+- Rosary Daily
+- Sedekah Log
+- Sholat Tracker
+- Water Intake
+- WhatsApp Check-In

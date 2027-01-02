@@ -88,7 +88,7 @@ async function addReminderToCalendar() {
 - Use [bridge.version](/docs/mini-apps/bridge/bridge-version) and [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) to keep reserved-method fallbacks resilient.
 
 > [!TIP] Offer A Manual Fallback
-> Until `calendar.addEvent` ships, provide a copyable event summary or plain-text schedule using [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) so users can still save reminders without leaving your app.
+> Until `calendar.addEvent` ships, provide a copyable event summary or plain-text schedule using [clipboard.write](/docs/mini-apps/bridge/clipboard-write) so users can still save reminders without leaving your app.
 
 > [!CHECKPOINT] Before Using Calendar Actions
 > - Do not block core app flows on `calendar.addEvent` while it returns `4200`.
@@ -96,8 +96,8 @@ async function addReminderToCalendar() {
 
 ## See Also
 
-- [clipboard.write](/docs/mini-apps/bridge/method-clipboard-write) — Copy event details as a fallback while `calendar.addEvent` is reserved.
-- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [clipboard.write](/docs/mini-apps/bridge/clipboard-write) — Copy event details as a fallback while `calendar.addEvent` is reserved.
+- [bridge.version](/docs/mini-apps/bridge/bridge-version) — Check the host bridge version before calling newer methods.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully) — Patterns for handling `4001` and `4200` errors.
 

@@ -79,4 +79,4 @@ Executable `tools/call` examples covering all 24 Aksa Action proof types, Undo p
 > - Replace the example `manifest.id` with your own unique lowercase slug (2–48 chars).
 > - Run `check_mini_app` or **App Checker** before submitting so `errors` is empty.
 
-See also [Bridge SDK Overview](/docs/mini-apps/bridge/bridge-overview), [Aksa MCP Overview](/docs/mini-apps/ai-agents/ai-agents-overview), and [Automatic Checks](/docs/mini-apps/reference/automatic-checks).
+See also [Bridge SDK Overview](/docs/mini-apps/bridge/bridge-sdk-overview), [Aksa MCP Overview](/docs/mini-apps/guides/ai-agents-overview), and [Automatic Checks](/docs/mini-apps/reference/automatic-checks).

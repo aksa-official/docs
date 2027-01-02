@@ -38,6 +38,6 @@ Every `create_action` runs in 1 step with 1-tap Undo in **Agent Activity**. Sens
 
 ## Related
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [Authentication](/docs/mini-apps/guides/authentication)
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools)
-- [Agent Security](/docs/mini-apps/reference/agents-security)
+- [Agent Security](/docs/mini-apps/reference/agent-security)

@@ -66,10 +66,10 @@ When you add the Loop to an app that already has users, pass a `seed` that count
 
 | Your app is | One round is | Example |
 |---|---|---|
-| A reading or recitation | One passage read | [Qur'an Daily](/docs/mini-apps/examples/qur-an-daily) |
-| A practice with a count | One finished set | [Dzikir Counter](/docs/mini-apps/examples/dzikir-counter) |
-| A puzzle | One solved puzzle | [Daily Puzzle](/docs/mini-apps/examples/daily-puzzle) |
-| A daily target | One day the target is met | [Water Intake](/docs/mini-apps/examples/water-intake) |
+| A reading or recitation | One passage read | Qur'an Daily |
+| A practice with a count | One finished set | Dzikir Counter |
+| A puzzle | One solved puzzle | Daily Puzzle |
+| A daily target | One day the target is met | Water Intake |
 
 ## Rules For Your Content
 

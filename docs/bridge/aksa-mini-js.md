@@ -179,7 +179,7 @@ AksaMini.ready(function () {
 > - `AksaMini.call` handles `"no_host"` first, then `4001`, `4200`, and `4290` without showing raw error messages.
 > - Permission-gated features check the per-scope answer (`granted` \| `denied` \| `unavailable`).
 
-See also [Error Codes](/docs/mini-apps/reference/error-codes), [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully), [Bridge Overview](/docs/mini-apps/bridge/bridge-overview), [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), and [Storage And Context](/docs/mini-apps/bridge/storage-and-context).
+See also [Error Codes](/docs/mini-apps/reference/error-codes), [Handle Errors Gracefully](/docs/mini-apps/guides/handle-errors-gracefully), [Bridge Overview](/docs/mini-apps/bridge/bridge-sdk-overview), [Actions And Check-In](/docs/mini-apps/bridge/actions-and-check-in), and [Storage And Context](/docs/mini-apps/bridge/storage-and-context).
 
 ## Download And Use It
 

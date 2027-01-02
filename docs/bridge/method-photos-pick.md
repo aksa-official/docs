@@ -95,8 +95,8 @@ async function selectPhotos() {
 
 ## See Also
 
-- [camera.takePhoto](/docs/mini-apps/bridge/method-camera-takephoto) — Capture a new photo directly with the device camera.
-- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in without requiring photo access.
+- [camera.takePhoto](/docs/mini-apps/bridge/camera-takephoto) — Capture a new photo directly with the device camera.
+- [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) — Record a check-in without requiring photo access.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling user media and personal data.
 

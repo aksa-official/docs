@@ -57,6 +57,6 @@ See [MCP Resources And Prompts](/docs/mini-apps/reference/mcp-resources-and-prom
 
 ## Related
 
-- [Authentication](/docs/mini-apps/ai-agents/agents-authentication)
+- [Authentication](/docs/mini-apps/guides/authentication)
 - [MCP Tools](/docs/mini-apps/reference/mcp-tools)
-- [Agent Security](/docs/mini-apps/reference/agents-security)
+- [Agent Security](/docs/mini-apps/reference/agent-security)

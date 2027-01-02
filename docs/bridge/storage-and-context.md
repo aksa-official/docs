@@ -14,9 +14,9 @@ Your app gets its own isolated storage space on the person's device. Another min
 
 | Method | Scope | What it does |
 |---|---|---|
-| [`storage.get`](/docs/mini-apps/bridge/method-storage-get) | Open | Reads a stored string value by key. |
-| [`storage.set`](/docs/mini-apps/bridge/method-storage-set) | Open | Writes a string value by key. |
-| [`storage.remove`](/docs/mini-apps/bridge/method-storage-remove) | Open | Deletes a stored key and its value. |
+| [`storage.get`](/docs/mini-apps/bridge/storage-get) | Open | Reads a stored string value by key. |
+| [`storage.set`](/docs/mini-apps/bridge/storage-set) | Open | Writes a string value by key. |
+| [`storage.remove`](/docs/mini-apps/bridge/storage-remove) | Open | Deletes a stored key and its value. |
 
 All three storage methods are **open methods**: no scope declaration in `manifest.json` and no permission prompt.
 
@@ -133,9 +133,9 @@ All three storage methods share the same key rules: keys must match `^[A-Za-z0-9
 
 | Method | `key` | `value` | Invalid or missing params | Quota full |
 |---|---|---|---|---|
-| [`storage.get`](/docs/mini-apps/bridge/method-storage-get) | 1 to 128 characters: `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-` | Not accepted | Rejects with `-32602` (Invalid params) | Read-only; an unset key resolves `{ value: null }` |
-| [`storage.set`](/docs/mini-apps/bridge/method-storage-set) | Same | String, up to 65,536 characters | Rejects with `-32602` (Invalid params) | Resolves `{ ok: false, reason: "quota" }` |
-| [`storage.remove`](/docs/mini-apps/bridge/method-storage-remove) | Same | Not accepted | Rejects with `-32602` (Invalid params) | Resolves `{ ok: true }`, even when the key is absent |
+| [`storage.get`](/docs/mini-apps/bridge/storage-get) | 1 to 128 characters: `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-` | Not accepted | Rejects with `-32602` (Invalid params) | Read-only; an unset key resolves `{ value: null }` |
+| [`storage.set`](/docs/mini-apps/bridge/storage-set) | Same | String, up to 65,536 characters | Rejects with `-32602` (Invalid params) | Resolves `{ ok: false, reason: "quota" }` |
+| [`storage.remove`](/docs/mini-apps/bridge/storage-remove) | Same | Not accepted | Rejects with `-32602` (Invalid params) | Resolves `{ ok: true }`, even when the key is absent |
 
 - **Total quota:** About 256 KB of text across all keys for one app. `storage.set` resolves normally with `{ ok: false, reason: "quota" }` when a write would exceed it—it does not throw. Prune old keys or history and retry; see [Limits And Quotas](/docs/mini-apps/reference/limits-and-quotas) for a TypeScript example.
 - **Bridge message ceiling:** One bridge message is 64 KB. Keep serialized values comfortably below 65,536 characters (especially with multi-byte Unicode) so the full JSON-RPC request fits.
@@ -192,7 +192,7 @@ await window.aksa.request({
 
 ## Context
 
-Call [`context.get`](/docs/mini-apps/bridge/method-context-get) when your app loads to learn who launched it and from where.
+Call [`context.get`](/docs/mini-apps/bridge/context-get) when your app loads to learn who launched it and from where.
 
 ```json
 // Request: context.get
@@ -234,9 +234,9 @@ Three additional open methods help your app hand control back to the person with
 
 | Method | What it does |
 |---|---|
-| [`share.open`](/docs/mini-apps/bridge/method-share-open) | Opens the device share sheet with text up to 16,384 characters. |
-| [`clipboard.write`](/docs/mini-apps/bridge/method-clipboard-write) | Copies text (up to 16,384 characters) to the clipboard. |
-| [`ui.close`](/docs/mini-apps/bridge/method-ui-close) | Closes the mini app WebView and returns to Aksa. |
+| [`share.open`](/docs/mini-apps/bridge/share-open) | Opens the device share sheet with text up to 16,384 characters. |
+| [`clipboard.write`](/docs/mini-apps/bridge/clipboard-write) | Copies text (up to 16,384 characters) to the clipboard. |
+| [`ui.close`](/docs/mini-apps/bridge/ui-close) | Closes the mini app WebView and returns to Aksa. |
 
 > [!CHECKPOINT] Before You Submit
 > Confirm your app uses `storage.*` (never `localStorage`), serializes values to strings within 65,536 characters, checks `result.ok === false` for full quota, and handles `context.get` returning `actionId: null` when opened outside an Action.

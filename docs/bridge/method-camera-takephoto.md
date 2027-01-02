@@ -94,8 +94,8 @@ async function captureProofPhoto() {
 
 ## See Also
 
-- [photos.pick](/docs/mini-apps/bridge/method-photos-pick) — Let the user pick existing photos instead of capturing a new one.
-- [actions.checkIn](/docs/mini-apps/bridge/method-actions-checkin) — Record a check-in without requiring camera access.
+- [photos.pick](/docs/mini-apps/bridge/photos-pick) — Let the user pick existing photos instead of capturing a new one.
+- [actions.checkIn](/docs/mini-apps/bridge/actions-checkin) — Record a check-in without requiring camera access.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Full scope rollout table and review rules.
 - [Privacy And Personal Data](/docs/mini-apps/policies/privacy-and-personal-data) — Rules for handling user media and personal data.
 

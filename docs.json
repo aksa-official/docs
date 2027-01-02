@@ -209,7 +209,9 @@
     "docs/examples/timer-family-recipes.md",
     "docs/guides/build-a-daily-content-app.md",
     "docs/guides/build-your-first-app.md",
+    "docs/guides/contributor-flow.md",
     "docs/guides/debugging-and-troubleshooting.md",
+    "docs/guides/developer-studio.md",
     "docs/guides/guides-overview.md",
     "docs/guides/handle-errors-gracefully.md",
     "docs/guides/listing-your-app.md",
@@ -217,9 +219,11 @@
     "docs/guides/make-your-app-repeatable.md",
     "docs/guides/production-readiness.md",
     "docs/guides/review-and-publishing.md",
+    "docs/guides/what-is-a-mini-app.md",
     "docs/monetization/bank-account-and-requests.md",
     "docs/monetization/earning-stars.md",
     "docs/monetization/holding-period-and-payouts.md",
+    "docs/monetization/monetization-and-stars.md",
     "docs/monetization/monetization-overview.md",
     "docs/monetization/payout-statuses-and-refunds.md",
     "docs/monetization/stars-in-your-app.md",
@@ -237,7 +241,10 @@
     "docs/reference/automatic-checks.md",
     "docs/reference/error-codes.md",
     "docs/reference/limits-and-quotas.md",
+    "docs/reference/manifest.md",
     "docs/reference/reference-overview.md",
+    "docs/reference/security-rules.md",
+    "docs/reference/user-identity-and-email.md",
     "docs/reference/webhook-signatures.md"
   ]
 }

@@ -74,7 +74,7 @@ try {
 ```
 
 > [!TIP] Use Calendar Reminders As A Fallback
-> While `notifications` is reserved, offer [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) when a user taps a reminder button so they still get a working reminder without a dead end.
+> While `notifications` is reserved, offer [calendar.addEvent](/docs/mini-apps/bridge/calendar-addevent) when a user taps a reminder button so they still get a working reminder without a dead end.
 
 > [!CHECKPOINT] Before Requesting Notifications
 > - Do not declare `notifications` in `manifest.json` while the scope is closed—submissions that include it are rejected.
@@ -82,15 +82,15 @@ try {
 
 ## Notes
 
-- Do not make core features depend on this method while it returns `4200`. Check [bridge.version](/docs/mini-apps/bridge/method-bridge-version) and handle `4200` gracefully.
+- Do not make core features depend on this method while it returns `4200`. Check [bridge.version](/docs/mini-apps/bridge/bridge-version) and handle `4200` gracefully.
 - When it ships, the first call opens a consent sheet and users can revoke it anytime in **Settings > Connected Apps**.
 - Requires a verified developer account.
 
 ## See Also
 
-- [notifications.status](/docs/mini-apps/bridge/method-notifications-status) — Check whether notifications are already enabled.
-- [calendar.addEvent](/docs/mini-apps/bridge/method-calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
-- [bridge.version](/docs/mini-apps/bridge/method-bridge-version) — Check the host bridge version before calling newer methods.
+- [notifications.status](/docs/mini-apps/bridge/notifications-status) — Check whether notifications are already enabled.
+- [calendar.addEvent](/docs/mini-apps/bridge/calendar-addevent) — Reminder fallback you can use while `notifications` is closed.
+- [bridge.version](/docs/mini-apps/bridge/bridge-version) — Check the host bridge version before calling newer methods.
 - [Permissions And Scopes](/docs/mini-apps/bridge/permissions-and-scopes) — Which scopes are open for developer apps today.
 - [Error Codes](/docs/mini-apps/reference/error-codes) — Full reference for `4001`, `4200`, and `4290`.
 
