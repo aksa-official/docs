@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aksa-official/docs/blob/main/docs/reference/manifest.schema.json",
+  "title": "Aksa Mini App manifest",
+  "description": "JSON Schema for manifest.json, mirroring the field-rules table in docs/reference/manifest.md. The server-side checkMiniAppSubmission checks remain the source of truth.",
+  "type": "object",
+  "properties": {
+    "manifestVersion": {
+      "const": 1,
+      "description": "The number 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,47}$",
+      "description": "2 to 48 lowercase letters, digits and dashes, starting with a letter or digit. It is the app's address and cannot change."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "1 to 30 characters."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "1 to 60 characters."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "10 to 300 characters."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Three numbers like 1.0.0. Each submission needs a new version."
+    },
+    "category": {
+      "enum": [
+        "faith",
+        "health",
+        "productivity",
+        "learning",
+        "mind",
+        "finance",
+        "social",
+        "other"
+      ],
+      "description": "One of the eight categories."
+    },
+    "entry": {
+      "const": "index.html",
+      "description": "Exactly index.html: one file, 2 MB at most."
+    },
+    "icon": {
+      "type": "string",
+      "description": "Optional metadata. Your logo is uploaded in Developer Studio, not declared here."
+    },
+    "ageRating": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99,
+      "description": "A whole number from 0 to 99. Optional in a draft; a version without a rating is rejected and is never served."
+    },
+    "url": {
+      "type": "string",
+      "description": "Optional metadata."
+    },
+    "bridge": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1,
+          "description": "The number 1."
+        },
+        "scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "actions.checkin",
+              "calendar.write",
+              "profile.basic",
+              "profile.email",
+              "camera",
+              "photos.pick",
+              "location.foreground",
+              "contacts.pick",
+              "notifications",
+              "health.read"
+            ]
+          },
+          "description": "A list of known scopes, no duplicates. It may be empty."
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "bridge.version",
+              "context.get",
+              "permissions.request",
+              "ui.close",
+              "report.open",
+              "storage.get",
+              "storage.set",
+              "storage.remove",
+              "share.open",
+              "clipboard.write",
+              "actions.checkIn",
+              "stars.spend",
+              "profile.get",
+              "identity.claim",
+              "profile.getEmail",
+              "camera.takePhoto",
+              "photos.pick",
+              "location.getCurrent",
+              "contacts.pick",
+              "notifications.status",
+              "notifications.subscribe",
+              "health.read",
+              "calendar.addEvent"
+            ]
+          },
+          "description": "The methods your page calls. Each must exist, and each scoped method needs its scope in bridge.scopes."
+        }
+      },
+      "required": ["version", "scopes"],
+      "description": "Required. Declares which bridge version you speak and which scopes you use."
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "1 to 60 characters."
+        },
+        "minMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180,
+          "description": "A whole number from 1 to 180."
+        },
+        "roomName": {
+          "type": "string",
+          "description": "Free text, not checked."
+        },
+        "proof": {
+          "type": "string",
+          "description": "Free text, not checked."
+        }
+      },
+      "required": ["title", "minMinutes"],
+      "description": "Optional. If action is set, title and minMinutes are required."
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "network": {
+          "description": "\"none\", or { \"allow\": [\"https://api.example.com\"] } with https origins only. Each origin is reviewed.",
+          "oneOf": [
+            { "const": "none" },
+            {
+              "type": "object",
+              "properties": {
+                "allow": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^https://[A-Za-z0-9.-]+$",
+                    "description": "An https origin like https://api.example.com: a host only, no http and no path."
+                  }
+                }
+              },
+              "required": ["allow"]
+            }
+          ]
+        },
+        "bundled": {
+          "type": "array",
+          "description": "A list of what you embed. Not checked."
+        }
+      },
+      "description": "Optional. Declares what your page embeds and which origins it may call."
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "author",
+    "description",
+    "version",
+    "category",
+    "entry",
+    "bridge"
+  ]
+}
